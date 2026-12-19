@@ -1,5 +1,6 @@
 import { scopeProjectRef } from "@t3tools/client-runtime/environment";
 import type { BoardColumn, EnvironmentId, ProjectId } from "@t3tools/contracts";
+import { boardPromptForCard } from "@t3tools/shared/boardPrompt";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -8,7 +9,7 @@ import { cn } from "~/lib/utils";
 import type { TeamAgentStatus, TeamCard, TeamClient } from "~/team/teamClient";
 import { teamActions, useTeamBoard } from "~/team/teamState";
 
-import { boardPromptForCard, positionBefore } from "./board.logic";
+import { positionBefore } from "./board.logic";
 import { BoardColumns, type BoardItem, type BoardItemActions } from "./BoardColumns";
 import { ThreadStatusLink } from "./ThreadStatusLink";
 
@@ -81,6 +82,10 @@ export function TeamBoard({
     linked: card.claimed_by === userId && card.claimed_thread?.startsWith(threadPrefix) === true,
     claimed: card.claimed_by !== null,
     claimedByMe: card.claimed_by === userId,
+    role: null,
+    dependsOn: [],
+    waitingOn: [],
+    autopilotNote: null,
   }));
   const positionIn = (column: BoardColumn, beforeId: string | null, movingId: string | null) =>
     positionBefore(
@@ -117,7 +122,8 @@ export function TeamBoard({
       const card = byId.get(item.id);
       if (card) void sendToChat(card);
     },
-    edit: (id, title, body) => run(teamActions.updateCard(api, id, { title, body })),
+    edit: (id, { title, body }) => run(teamActions.updateCard(api, id, { title, body })),
+    dependencyOptions: null,
     unlink: (id) =>
       run(teamActions.updateCard(api, id, { claimed_thread: null, agent_status: null })),
     remove: (id) => run(teamActions.deleteCard(api, id)),

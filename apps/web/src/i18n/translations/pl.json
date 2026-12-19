@@ -7455,6 +7455,8 @@
   "c4a57796810f295b": "Otwórz przepływy pracy",
   "85409ca587990be9": "Otwórz tablicę",
   "43a56ef0f48bf3de": "Zapisz pomysł",
+  "d442dd52cd54bc7f": "Otwórz pamięć projektu",
+  "2a109bf4fda9f8a6": "Zapisz w pamięci projektu",
   "62d68f4364cc053d": "Otwórz zespoły",
   "cb786d50180baabf": "Otwórz użycie",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
@@ -10368,29 +10370,53 @@
   "984c25ffcae69300": "Dodaj backend",
   "08570ee0982df89d": "Parowanie...",
   "3bbae7c96b6cbfc3": "Otwórz aplikację",
+  "6481c522dbe2a6c6": "Nie udało się zmienić autopilota.",
+  "6542082dbf08c475": "Karty uruchomione jednocześnie",
+  "625de2d152f5e7b9": [["count"], " naraz"],
+  "40afb47e0dbc94b2": "Autopilot",
+  "110c7d821799d64a": "Uruchamia karty Do zrobienia z przypisaną rolą, gdy karty, na które czekają, są gotowe, używając domyślnego modelu projektu w folderze projektu. Ukończona karta trafia do Przeglądu. Karta, która nie powiedzie się dwa razy, trafia do planisty do przerobienia.",
   "016a481c2175139c": "Pomysły",
   "e28620d739dabd57": "Do zrobienia",
   "9f6c523d5c8281ea": "W toku",
   "80eea8bf570080ab": "Przegląd",
+  "02a71092f364ea98": "Planista",
+  "1c218380789bcb33": "Wykonawca",
+  "638f736034fd91fa": "Recenzent",
+  "f6ef30b777ec048c": "Tester",
   "8bd7c4a230951341": "Tablica",
   "962ef6f788b3f19c": "Projekt tablicy",
   "346cadf6447df05a": "Czyja tablica",
   "ca21270e3b19e30b": "Tylko ja",
   "2f46c6ffeb780840": "Zgłoszenia są aktualne.",
   "eaea4e99ea3c132b": ["Ze zgłoszeń: dodano ", ["added"], ", przeniesiono ", ["moved"], "."],
+  "c018002de52478f7": [
+    "Autopilot poddał się po ",
+    ["attempts"],
+    " nieudanych próbach; edytuj kartę, aby spróbować ponownie. ",
+    ["reason"]
+  ],
+  "55d27c201477f442": ["Autopilot: ", ["reason"]],
   "794f843e12bfb3c7": "Nie udało się wczytać tablicy.",
   "39341771533db88f": "Wczytywanie tablicy…",
+  "0329976d38342cac": "Widok tablicy",
   "a7cc482525651d5c": "Zapisz pomysł…",
   "1aa8ed6d5ef93be5": "Nowy pomysł",
+  "a40011077fcdf007": ["Czeka na: ", ["cards"]],
   "6758bb9254e55b59": "Szczegóły dla agenta",
+  "ba8341d11497781a": "Rola",
+  "b643a6ad9466a0f3": "Dowolna rola",
   "81a8067b4922e7f8": "Akcje karty",
   "21e7e9eb8d7b76c5": ["Przenieś do: ", ["column"]],
+  "3e5b634d8229bc5a": "Dowolna rola",
+  "1bc0e22e015aff1c": "Czeka na",
   "fd0a7c2b18ce228b": "Nierozpoczęte",
   "f1f55521bea76543": "Tablica",
   "4c601b6079fe9398": "Tylko ja",
   "27db937cba80a4da": "Zespoły",
   "818fd31203b589aa": "Dodaj projekt, aby utworzyć tablicę.",
   "9548567b28be32fb": "Ten projekt nie ma zdalnego repozytorium Git, więc nie może udostępniać tablicy. Najpierw wypchnij go na GitHub lub inny serwis.",
+  "8e41daacd72f6c87": "Kolumny",
+  "185e29153da33222": "Graf",
   "bf8ee537babe09ec": "Synchronizuj zgłoszenia",
   "19bd1fde961f22c9": "Przejęta",
   "663111506a08082c": ["Nie udało się wczytać tablicy zespołu: ", ["reason"]],
@@ -14157,6 +14183,18 @@
   "98ee8f5ba993e3fd": "Odtwórz wideo",
   "0d28925bafe62ee3": "Otwórz oryginał",
   "9dbc2a4add6ed9b7": "Pobierz wideo",
+  "1c75967574ab0a7c": "Architektura",
+  "26513657dce1e711": "Schemat",
+  "feeb8c6611af90ce": "API",
+  "a90bd1dd783aa9d9": "Konwencja",
+  "e6a26e148e451b3e": "Decyzja",
+  "f2ca00ea7f7f40c0": "Znany błąd",
+  "41c78e5f7adb11e2": "Pamięć projektu",
+  "60386aa369bf984d": "Projekt pamięci",
+  "90decb374641be20": "Nie udało się wczytać pamięci.",
+  "0031633220e30c99": "Wczytywanie pamięci…",
+  "761e6c9ce4f8b647": "Szukaj w pamięci…",
+  "926cd2a9f18c0e54": "Szukaj w pamięci",
   "19a6b04527769b10": "Brak ładunku data URL.",
   "b8c60be2df7aa20e": "Nie udało się zdekodować tych osadzonych multimediów.",
   "314c87d544d027f4": ["Nie udało się pobrać pliku (HTTP ", ["status"], ")."],
@@ -14180,6 +14218,11 @@
   "8eacea665a81477b": "Nieskonfigurowany",
   "2fd5c6bab62300f4": "Aktualizuj",
   "c1e424b1544bf550": "Szczegóły",
+  "de2ced9ef41f355a": "Tagi, oddzielone przecinkami",
+  "a9c744b211a180ea": "Tagi",
+  "a080582b0b529b95": "Pamięć projektu",
+  "a5c14ad8949265f7": "Dodaj projekt, aby zacząć jego pamięć.",
+  "dc5f8105de16b624": "Czego ludzie i agenci dowiedzieli się o tym projekcie. Agenci przeszukują ją przed przeglądaniem kodu i zapisują to, co trudno było znaleźć.",
   "5104a3fd52b9baa2": ["Skonfiguruj ", ["agent"]],
   "263bbf1f89b24081": ["Instalowanie · ", ["downloaded"], " z ", ["total"], " MB"],
   "dda722035074c27b": ["Krok ", ["step"], " z ", ["total"]],
@@ -18245,6 +18288,9 @@
   "eeeb6efeefa936bb": "Odłącz wątek",
   "aba29e77e52bca46": "Usuń",
   "066217798e6896ad": "Agent",
+  "35366eab5516d473": "Karty od kolumny Do zrobienia dalej pojawiają się tutaj, ułożone według tego, na co czekają. Poproś agenta o zaplanowanie pracy albo dodaj kartom zależności podczas edycji.",
+  "a697d09d9d25dd04": "Gotowa",
+  "ee2e4562ff3c6874": "Czeka",
   "3b20ef0670ae4b0b": "Komputer przez SSH",
   "121ccffacb6b8c6d": "Symulatory Expo",
   "130b55a1410a8030": "Pula Simlock (alfa)",
@@ -24185,6 +24231,10 @@
   "1f234f546c8cb9d5": "Wszystkie workflowy",
   "1678039af0cea7ea": "Rodzaj pytania",
   "543a3951db444a35": "Wszystkie rodzaje",
+  "0f327733a630d9b3": "Akcje wpisu",
+  "50f85e78ad469bd6": "Czego dotyczy",
+  "b8280dcc9dac7ca8": "Tytuł",
+  "5f186eebdb7e5ccf": "Fakt, decyzja lub obejście, ze ścieżkami plików, gdy pomagają",
   "a38e1ea592180dcf": "Kolejność",
   "ac0aa5d12ede894b": "Wczytywanie uruchomień workflowów",
   "cbffef669b8d6c8f": "Jeszcze się nie uruchomiło.",
@@ -24275,6 +24325,9 @@
   "4af0894e3bf41cce": "Wczytywanie uruchomienia…",
   "5d8d278ff828102d": "Wszystkie workflowy",
   "3b0f1659172107e4": "Wszystkie rodzaje",
+  "b983f33e0b8e2d68": "Nowy wpis",
+  "5ed0945642a1c755": "Nic jeszcze nie zapisano. Agenci dodają wpisy, poznając projekt, możesz też dodać wpis samodzielnie.",
+  "55ccd3515bc69f64": "Brak pasujących wpisów.",
   "33f61ceb98a7f91d": "Od najstarszych",
   "fafb84c35e1cd95d": "Od najnowszych",
   "5609160185fd6322": [
@@ -25510,6 +25563,78 @@
         "few": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"],
         "many": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"],
         "other": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zaplanowano pracę na tablicy ", ["count"], " raz"],
+        "few": ["Zaplanowano pracę na tablicy ", ["count"], " razy"],
+        "many": ["Zaplanowano pracę na tablicy ", ["count"], " razy"],
+        "other": ["Zaplanowano pracę na tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zaplanować pracę na tablicy ", ["count"], " raz"],
+        "few": ["Próbowano zaplanować pracę na tablicy ", ["count"], " razy"],
+        "many": ["Próbowano zaplanować pracę na tablicy ", ["count"], " razy"],
+        "other": ["Próbowano zaplanować pracę na tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Przeszukano pamięć projektu ", ["count"], " raz"],
+        "few": ["Przeszukano pamięć projektu ", ["count"], " razy"],
+        "many": ["Przeszukano pamięć projektu ", ["count"], " razy"],
+        "other": ["Przeszukano pamięć projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano przeszukać pamięć projektu ", ["count"], " raz"],
+        "few": ["Próbowano przeszukać pamięć projektu ", ["count"], " razy"],
+        "many": ["Próbowano przeszukać pamięć projektu ", ["count"], " razy"],
+        "other": ["Próbowano przeszukać pamięć projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zapisano w pamięci projektu ", ["count"], " raz"],
+        "few": ["Zapisano w pamięci projektu ", ["count"], " razy"],
+        "many": ["Zapisano w pamięci projektu ", ["count"], " razy"],
+        "other": ["Zapisano w pamięci projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zapisać w pamięci projektu ", ["count"], " raz"],
+        "few": ["Próbowano zapisać w pamięci projektu ", ["count"], " razy"],
+        "many": ["Próbowano zapisać w pamięci projektu ", ["count"], " razy"],
+        "other": ["Próbowano zapisać w pamięci projektu ", ["count"], " razy"]
       }
     ]
   ],

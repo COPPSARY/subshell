@@ -14520,6 +14520,66 @@
       }
     ]
   ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Arbeit auf dem Board ", ["count"], "-mal geplant"],
+        "other": ["Arbeit auf dem Board ", ["count"], "-mal geplant"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Arbeit auf dem Board zu planen (", ["count"], "-mal)"],
+        "other": ["Versucht, Arbeit auf dem Board zu planen (", ["count"], "-mal)"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Projektgedächtnis ", ["count"], "-mal durchsucht"],
+        "other": ["Projektgedächtnis ", ["count"], "-mal durchsucht"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, das Projektgedächtnis zu durchsuchen (", ["count"], "-mal)"],
+        "other": ["Versucht, das Projektgedächtnis zu durchsuchen (", ["count"], "-mal)"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "-mal im Projektgedächtnis gespeichert"],
+        "other": [["count"], "-mal im Projektgedächtnis gespeichert"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, im Projektgedächtnis zu speichern (", ["count"], "-mal)"],
+        "other": ["Versucht, im Projektgedächtnis zu speichern (", ["count"], "-mal)"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

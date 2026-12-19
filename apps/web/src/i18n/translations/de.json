@@ -6792,6 +6792,8 @@
   "c4a57796810f295b": "Workflows öffnen",
   "85409ca587990be9": "Board öffnen",
   "43a56ef0f48bf3de": "Idee festhalten",
+  "d442dd52cd54bc7f": "Projektgedächtnis öffnen",
+  "2a109bf4fda9f8a6": "Im Projektgedächtnis speichern",
   "62d68f4364cc053d": "Teams öffnen",
   "cb786d50180baabf": "Nutzung öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
@@ -9468,29 +9470,53 @@
   "984c25ffcae69300": "Backend hinzufügen",
   "08570ee0982df89d": "Wird gekoppelt...",
   "3bbae7c96b6cbfc3": "App öffnen",
+  "6481c522dbe2a6c6": "Autopilot konnte nicht geändert werden.",
+  "6542082dbf08c475": "Gleichzeitig laufende Karten",
+  "625de2d152f5e7b9": [["count"], " gleichzeitig"],
+  "40afb47e0dbc94b2": "Autopilot",
+  "110c7d821799d64a": "Startet To-do-Karten mit einer Rolle, sobald die Karten, auf die sie warten, erledigt sind – mit dem Standardmodell des Projekts im Projektordner. Eine fertige Karte wandert nach Review. Eine Karte, die zweimal scheitert, geht zur Überarbeitung an einen Planer.",
   "016a481c2175139c": "Ideen",
   "e28620d739dabd57": "Zu erledigen",
   "9f6c523d5c8281ea": "In Arbeit",
   "80eea8bf570080ab": "Prüfen",
+  "02a71092f364ea98": "Planung",
+  "1c218380789bcb33": "Umsetzung",
+  "638f736034fd91fa": "Review",
+  "f6ef30b777ec048c": "Test",
   "8bd7c4a230951341": "Board",
   "962ef6f788b3f19c": "Board-Projekt",
   "346cadf6447df05a": "Wessen Board",
   "ca21270e3b19e30b": "Nur ich",
   "2f46c6ffeb780840": "Issues sind aktuell.",
   "eaea4e99ea3c132b": [["added"], " hinzugefügt, ", ["moved"], " aus Issues verschoben."],
+  "c018002de52478f7": [
+    "Autopilot hat nach ",
+    ["attempts"],
+    " fehlgeschlagenen Versuchen aufgegeben; bearbeite die Karte, um es erneut zu versuchen. ",
+    ["reason"]
+  ],
+  "55d27c201477f442": ["Autopilot: ", ["reason"]],
   "794f843e12bfb3c7": "Das Board konnte nicht geladen werden.",
   "39341771533db88f": "Board wird geladen…",
+  "0329976d38342cac": "Board-Ansicht",
   "a7cc482525651d5c": "Idee festhalten…",
   "1aa8ed6d5ef93be5": "Neue Idee",
+  "a40011077fcdf007": ["Wartet auf ", ["cards"]],
   "6758bb9254e55b59": "Details für den Agenten",
+  "ba8341d11497781a": "Rolle",
+  "b643a6ad9466a0f3": "Beliebige Rolle",
   "81a8067b4922e7f8": "Kartenaktionen",
   "21e7e9eb8d7b76c5": ["Verschieben nach ", ["column"]],
+  "3e5b634d8229bc5a": "Beliebige Rolle",
+  "1bc0e22e015aff1c": "Wartet auf",
   "fd0a7c2b18ce228b": "Nicht gestartet",
   "f1f55521bea76543": "Board",
   "4c601b6079fe9398": "Nur ich",
   "27db937cba80a4da": "Teams",
   "818fd31203b589aa": "Füge ein Projekt hinzu, um ein Board zu beginnen.",
   "9548567b28be32fb": "Dieses Projekt hat kein Git-Remote und kann daher kein Board teilen. Pushe es zuerst zu GitHub oder einem anderen Host.",
+  "8e41daacd72f6c87": "Spalten",
+  "185e29153da33222": "Graph",
   "bf8ee537babe09ec": "Issues synchronisieren",
   "19bd1fde961f22c9": "Übernommen",
   "663111506a08082c": ["Team-Board konnte nicht geladen werden: ", ["reason"]],
@@ -13175,6 +13201,18 @@
   "98ee8f5ba993e3fd": "Video abspielen",
   "0d28925bafe62ee3": "Original öffnen",
   "9dbc2a4add6ed9b7": "Video herunterladen",
+  "1c75967574ab0a7c": "Architektur",
+  "26513657dce1e711": "Schema",
+  "feeb8c6611af90ce": "API",
+  "a90bd1dd783aa9d9": "Konvention",
+  "e6a26e148e451b3e": "Entscheidung",
+  "f2ca00ea7f7f40c0": "Bekannter Fehler",
+  "41c78e5f7adb11e2": "Projektgedächtnis",
+  "60386aa369bf984d": "Projekt des Gedächtnisses",
+  "90decb374641be20": "Das Gedächtnis konnte nicht geladen werden.",
+  "0031633220e30c99": "Gedächtnis wird geladen…",
+  "761e6c9ce4f8b647": "Gedächtnis durchsuchen…",
+  "926cd2a9f18c0e54": "Gedächtnis durchsuchen",
   "19a6b04527769b10": "Nutzdaten der Data-URL fehlen.",
   "b8c60be2df7aa20e": "Dieses eingebettete Medium konnte nicht decodiert werden.",
   "314c87d544d027f4": ["Die Datei konnte nicht abgerufen werden (HTTP ", ["status"], ")."],
@@ -13198,6 +13236,11 @@
   "8eacea665a81477b": "Nicht eingerichtet",
   "2fd5c6bab62300f4": "Aktualisieren",
   "c1e424b1544bf550": "Details",
+  "de2ced9ef41f355a": "Tags, durch Kommas getrennt",
+  "a9c744b211a180ea": "Tags",
+  "a080582b0b529b95": "Projektgedächtnis",
+  "a5c14ad8949265f7": "Füge ein Projekt hinzu, um sein Gedächtnis zu beginnen.",
+  "dc5f8105de16b624": "Was Menschen und Agents über dieses Projekt gelernt haben. Agents durchsuchen es, bevor sie den Code erkunden, und speichern, was schwer zu finden war.",
   "5104a3fd52b9baa2": [["agent"], " einrichten"],
   "263bbf1f89b24081": ["Wird installiert · ", ["downloaded"], " von ", ["total"], " MB"],
   "dda722035074c27b": ["Schritt ", ["step"], " von ", ["total"]],
@@ -16896,6 +16939,9 @@
   "eeeb6efeefa936bb": "Thread trennen",
   "aba29e77e52bca46": "Löschen",
   "066217798e6896ad": "Agent",
+  "35366eab5516d473": "Karten ab „Zu erledigen“ erscheinen hier, angeordnet nach dem, worauf sie warten. Bitte einen Agent, Arbeit zu planen, oder gib Karten beim Bearbeiten Abhängigkeiten.",
+  "a697d09d9d25dd04": "Bereit",
+  "ee2e4562ff3c6874": "Wartet",
   "3b20ef0670ae4b0b": "Rechner über SSH",
   "121ccffacb6b8c6d": "Expo-Simulatoren",
   "130b55a1410a8030": "Simlock-Pool (Alpha)",
@@ -22584,6 +22630,10 @@
   "1f234f546c8cb9d5": "Alle Workflows",
   "1678039af0cea7ea": "Art der Frage",
   "543a3951db444a35": "Alle Arten",
+  "0f327733a630d9b3": "Eintragsaktionen",
+  "50f85e78ad469bd6": "Worum es geht",
+  "b8280dcc9dac7ca8": "Titel",
+  "5f186eebdb7e5ccf": "Der Fakt, die Entscheidung oder der Workaround, wo hilfreich mit Dateipfaden",
   "a38e1ea592180dcf": "Reihenfolge",
   "ac0aa5d12ede894b": "Workflow-Läufe werden geladen",
   "cbffef669b8d6c8f": "Noch nie gelaufen.",
@@ -22670,6 +22720,9 @@
   "4af0894e3bf41cce": "Lauf wird geladen…",
   "5d8d278ff828102d": "Alle Workflows",
   "3b0f1659172107e4": "Alle Arten",
+  "b983f33e0b8e2d68": "Neuer Eintrag",
+  "5ed0945642a1c755": "Noch nichts gespeichert. Agents fügen Einträge hinzu, während sie das Projekt kennenlernen, oder du fügst selbst einen hinzu.",
+  "55ccd3515bc69f64": "Keine Einträge gefunden.",
   "33f61ceb98a7f91d": "Älteste zuerst",
   "fafb84c35e1cd95d": "Neueste zuerst",
   "5609160185fd6322": [
@@ -23872,6 +23925,66 @@
       {
         "one": ["Versucht, Board-Karten ", ["count"], "-mal zu aktualisieren"],
         "other": ["Versucht, Board-Karten ", ["count"], "-mal zu aktualisieren"]
+      }
+    ]
+  ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Arbeit auf dem Board ", ["count"], "-mal geplant"],
+        "other": ["Arbeit auf dem Board ", ["count"], "-mal geplant"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Arbeit auf dem Board zu planen (", ["count"], "-mal)"],
+        "other": ["Versucht, Arbeit auf dem Board zu planen (", ["count"], "-mal)"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Projektgedächtnis ", ["count"], "-mal durchsucht"],
+        "other": ["Projektgedächtnis ", ["count"], "-mal durchsucht"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, das Projektgedächtnis zu durchsuchen (", ["count"], "-mal)"],
+        "other": ["Versucht, das Projektgedächtnis zu durchsuchen (", ["count"], "-mal)"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "-mal im Projektgedächtnis gespeichert"],
+        "other": [["count"], "-mal im Projektgedächtnis gespeichert"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, im Projektgedächtnis zu speichern (", ["count"], "-mal)"],
+        "other": ["Versucht, im Projektgedächtnis zu speichern (", ["count"], "-mal)"]
       }
     ]
   ],

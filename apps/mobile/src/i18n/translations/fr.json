@@ -14524,6 +14524,66 @@
       }
     ]
   ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Travail planifié sur le tableau ", ["count"], " fois"],
+        "other": ["Travail planifié sur le tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de planifier le travail sur le tableau ", ["count"], " fois"],
+        "other": ["Tentative de planifier le travail sur le tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Mémoire du projet consultée ", ["count"], " fois"],
+        "other": ["Mémoire du projet consultée ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de consulter la mémoire du projet ", ["count"], " fois"],
+        "other": ["Tentative de consulter la mémoire du projet ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Enregistré dans la mémoire du projet ", ["count"], " fois"],
+        "other": ["Enregistré dans la mémoire du projet ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative d’enregistrer dans la mémoire du projet ", ["count"], " fois"],
+        "other": ["Tentative d’enregistrer dans la mémoire du projet ", ["count"], " fois"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

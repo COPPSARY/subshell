@@ -157,7 +157,9 @@ import * as NativeChildWorkQuery from "./orchestration-v2/NativeChildWorkQuery.t
 import * as ServerConfig from "./config.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
 import * as HomeWidgets from "./homeWidgets.ts";
+import * as BoardAutopilot from "./board/BoardAutopilot.ts";
 import * as Board from "./board/BoardService.ts";
+import * as Memory from "./memory/MemoryService.ts";
 import { syncBoardIssues } from "./board/syncBoardIssues.ts";
 import * as Keybindings from "./keybindings.ts";
 import * as ExternalLauncher from "./process/externalLauncher.ts";
@@ -3377,6 +3379,8 @@ const layerWsRpc = (
         const scheduledTasks = yield* ScheduledTasks.ScheduledTaskService;
         const homeWidgets = yield* HomeWidgets.HomeWidgetService;
         const board = yield* Board.BoardService;
+        const boardAutopilot = yield* BoardAutopilot.BoardAutopilot;
+        const memory = yield* Memory.MemoryService;
         const workflows = yield* Workflows.Workflows;
         const workflowDefinitions = yield* WorkflowRuntime.WorkflowDefinitions;
         // The service's messages are built from its own attributes, so they are safe to send.
@@ -3999,6 +4003,21 @@ const layerWsRpc = (
           [WS_METHODS.boardSyncIssues]: (input) =>
             Effect.annotateCurrentSpan({ "project.id": input.projectId }).pipe(
               Effect.andThen(syncBoardIssues(input.projectId)),
+            ),
+          [WS_METHODS.boardSetAutopilot]: (input) =>
+            Effect.annotateCurrentSpan({ "project.id": input.projectId }).pipe(
+              Effect.andThen(boardAutopilot.setSettings(input)),
+            ),
+          [WS_METHODS.memorySubscribe]: (input) => memory.subscribe(input.projectId),
+          [WS_METHODS.memoryCreateEntry]: (input) =>
+            memory.createEntry({ ...input, createdBy: "user" }),
+          [WS_METHODS.memoryUpdateEntry]: (input) =>
+            Effect.annotateCurrentSpan({ "memory_entry.id": input.id }).pipe(
+              Effect.andThen(memory.updateEntry(input)),
+            ),
+          [WS_METHODS.memoryDeleteEntry]: (input) =>
+            Effect.annotateCurrentSpan({ "memory_entry.id": input.id }).pipe(
+              Effect.andThen(memory.deleteEntry(input.id)),
             ),
           [WS_METHODS.boardDeleteCard]: (input) =>
             Effect.annotateCurrentSpan({ "board_card.id": input.id }).pipe(

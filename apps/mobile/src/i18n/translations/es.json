@@ -14483,6 +14483,66 @@
       }
     ]
   ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Trabajo planificado en el tablero ", ["count"], " vez"],
+        "other": ["Trabajo planificado en el tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó planificar trabajo en el tablero ", ["count"], " vez"],
+        "other": ["Intentó planificar trabajo en el tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Buscó en la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Buscó en la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó buscar en la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Intentó buscar en la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Guardó en la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Guardó en la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó guardar en la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Intentó guardar en la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

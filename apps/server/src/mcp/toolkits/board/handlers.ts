@@ -1,6 +1,7 @@
 import {
   type BoardError,
   BoardCreateCardInput,
+  BoardPlanInput,
   BoardUpdateCardInput,
   OrchestratorMcpFailure,
   type ProjectId,
@@ -40,6 +41,7 @@ const resolveProject = Effect.fn("BoardToolkit.resolveProject")(function* (
 
 const decodeCreate = Schema.decodeUnknownEffect(BoardCreateCardInput);
 const decodeUpdate = Schema.decodeUnknownEffect(BoardUpdateCardInput);
+const decodePlan = Schema.decodeUnknownEffect(BoardPlanInput);
 
 export const layer = McpToolAccess.toLayer(BoardToolkit, {
   t3_board_list: McpToolAccess.reads(({ projectId }) =>
@@ -49,7 +51,7 @@ export const layer = McpToolAccess.toLayer(BoardToolkit, {
     }),
   ),
   t3_board_add_card: McpToolAccess.writes(
-    ({ title, body, column, projectId }) =>
+    ({ title, body, column, role, dependsOn, projectId }) =>
       Effect.gen(function* () {
         const board = yield* Board.BoardService;
         const input = yield* decodeCreate({
@@ -57,7 +59,13 @@ export const layer = McpToolAccess.toLayer(BoardToolkit, {
           title,
           ...(body === undefined ? {} : { body }),
           ...(column === undefined ? {} : { column }),
-        }).pipe(Effect.mapError(() => invalid("The title must be 1–200 characters.")));
+          ...(role === undefined ? {} : { role }),
+          ...(dependsOn === undefined ? {} : { dependsOn }),
+        }).pipe(
+          Effect.mapError(() =>
+            invalid("The title must be 1–200 characters, with at most 20 dependencies."),
+          ),
+        );
         const card = yield* board
           .createCard({ ...input, createdBy: "agent" })
           .pipe(Effect.mapError(toFailure));
@@ -70,10 +78,33 @@ export const layer = McpToolAccess.toLayer(BoardToolkit, {
       Effect.gen(function* () {
         const board = yield* Board.BoardService;
         const input = yield* decodeUpdate(params).pipe(
-          Effect.mapError(() => invalid("A title must be 1–200 characters.")),
+          Effect.mapError(() =>
+            invalid("A title must be 1–200 characters, with at most 20 dependencies."),
+          ),
         );
         const card = yield* board.updateCard(input).pipe(Effect.mapError(toFailure));
         return { card };
+      }),
+    { linkedCallers },
+  ),
+  t3_board_plan: McpToolAccess.writes(
+    ({ tasks, projectId }) =>
+      Effect.gen(function* () {
+        const board = yield* Board.BoardService;
+        const input = yield* decodePlan({
+          projectId: yield* resolveProject(projectId),
+          tasks,
+        }).pipe(
+          Effect.mapError(() =>
+            invalid(
+              "Give 1–30 tasks, each with a key of at most 40 characters and a title of 1–200.",
+            ),
+          ),
+        );
+        const cards = yield* board
+          .plan({ ...input, createdBy: "agent" })
+          .pipe(Effect.mapError(toFailure));
+        return { cards };
       }),
     { linkedCallers },
   ),

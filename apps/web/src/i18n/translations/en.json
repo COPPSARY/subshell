@@ -6589,6 +6589,8 @@
   "c4a57796810f295b": "Open workflows",
   "85409ca587990be9": "Open board",
   "43a56ef0f48bf3de": "Capture an idea",
+  "d442dd52cd54bc7f": "Open project memory",
+  "2a109bf4fda9f8a6": "Save to project memory",
   "62d68f4364cc053d": "Open teams",
   "cb786d50180baabf": "Open usage",
   "43bf8f748f083289": "Focus Next Workspace Area",
@@ -9239,29 +9241,53 @@
   "984c25ffcae69300": "Add backend",
   "08570ee0982df89d": "Pairing...",
   "3bbae7c96b6cbfc3": "Open app",
+  "6481c522dbe2a6c6": "Could not change autopilot.",
+  "6542082dbf08c475": "Cards running at once",
+  "625de2d152f5e7b9": [["count"], " at a time"],
+  "40afb47e0dbc94b2": "Autopilot",
+  "110c7d821799d64a": "Starts To do cards that have a role once the cards they wait on are done, using the project's default model in the project folder. A finished card moves to Review. A card that fails twice is handed to a planner to rework.",
   "016a481c2175139c": "Ideas",
   "e28620d739dabd57": "To do",
   "9f6c523d5c8281ea": "In progress",
   "80eea8bf570080ab": "Review",
+  "02a71092f364ea98": "Planner",
+  "1c218380789bcb33": "Builder",
+  "638f736034fd91fa": "Reviewer",
+  "f6ef30b777ec048c": "Tester",
   "8bd7c4a230951341": "Board",
   "962ef6f788b3f19c": "Board project",
   "346cadf6447df05a": "Whose board",
   "ca21270e3b19e30b": "Only me",
   "2f46c6ffeb780840": "Issues are up to date.",
   "eaea4e99ea3c132b": [["added"], " added, ", ["moved"], " moved from issues."],
+  "c018002de52478f7": [
+    "Autopilot gave up after ",
+    ["attempts"],
+    " failed tries; edit the card to retry. ",
+    ["reason"]
+  ],
+  "55d27c201477f442": ["Autopilot: ", ["reason"]],
   "794f843e12bfb3c7": "Could not load the board.",
   "39341771533db88f": "Loading board…",
+  "0329976d38342cac": "Board view",
   "a7cc482525651d5c": "Capture an idea…",
   "1aa8ed6d5ef93be5": "New idea",
+  "a40011077fcdf007": ["Waiting on ", ["cards"]],
   "6758bb9254e55b59": "Details for the agent",
+  "ba8341d11497781a": "Role",
+  "b643a6ad9466a0f3": "Any role",
   "81a8067b4922e7f8": "Card actions",
   "21e7e9eb8d7b76c5": ["Move to ", ["column"]],
+  "3e5b634d8229bc5a": "Any role",
+  "1bc0e22e015aff1c": "Waits on",
   "fd0a7c2b18ce228b": "Not started",
   "f1f55521bea76543": "Board",
   "4c601b6079fe9398": "Only me",
   "27db937cba80a4da": "Teams",
   "818fd31203b589aa": "Add a project to start a board.",
   "9548567b28be32fb": "This project has no Git remote, so it cannot share a board. Push it to GitHub or another host first.",
+  "8e41daacd72f6c87": "Columns",
+  "185e29153da33222": "Graph",
   "bf8ee537babe09ec": "Sync issues",
   "19bd1fde961f22c9": "Claimed",
   "663111506a08082c": ["Could not load the team board: ", ["reason"]],
@@ -12835,6 +12861,18 @@
   "98ee8f5ba993e3fd": "Play video",
   "0d28925bafe62ee3": "Open original",
   "9dbc2a4add6ed9b7": "Download video",
+  "1c75967574ab0a7c": "Architecture",
+  "26513657dce1e711": "Schema",
+  "feeb8c6611af90ce": "API",
+  "a90bd1dd783aa9d9": "Convention",
+  "e6a26e148e451b3e": "Decision",
+  "f2ca00ea7f7f40c0": "Known bug",
+  "41c78e5f7adb11e2": "Project memory",
+  "60386aa369bf984d": "Memory project",
+  "90decb374641be20": "Could not load the memory.",
+  "0031633220e30c99": "Loading memory…",
+  "761e6c9ce4f8b647": "Search memory…",
+  "926cd2a9f18c0e54": "Search memory",
   "19a6b04527769b10": "Missing data URL payload.",
   "b8c60be2df7aa20e": "This inline media could not be decoded.",
   "314c87d544d027f4": ["The file could not be fetched (HTTP ", ["status"], ")."],
@@ -12858,6 +12896,11 @@
   "8eacea665a81477b": "Not set up",
   "2fd5c6bab62300f4": "Update",
   "c1e424b1544bf550": "Details",
+  "de2ced9ef41f355a": "Tags, separated by commas",
+  "a9c744b211a180ea": "Tags",
+  "a080582b0b529b95": "Project memory",
+  "a5c14ad8949265f7": "Add a project to start its memory.",
+  "dc5f8105de16b624": "What people and agents learned about this project. Agents search it before exploring the code, and save what was hard to find.",
   "5104a3fd52b9baa2": ["Set up ", ["agent"]],
   "263bbf1f89b24081": ["Installing · ", ["downloaded"], " of ", ["total"], " MB"],
   "dda722035074c27b": ["Step ", ["step"], " of ", ["total"]],
@@ -16617,6 +16660,9 @@
   "eeeb6efeefa936bb": "Unlink thread",
   "aba29e77e52bca46": "Delete",
   "066217798e6896ad": "Agent",
+  "35366eab5516d473": "Cards in To do and later show here, laid out by what they wait on. Ask an agent to plan work, or give cards dependencies when you edit them.",
+  "a697d09d9d25dd04": "Ready",
+  "ee2e4562ff3c6874": "Waiting",
   "3b20ef0670ae4b0b": "Machine over SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Simlock pool (alpha)",
@@ -22219,6 +22265,10 @@
   "1f234f546c8cb9d5": "All workflows",
   "1678039af0cea7ea": "Kind of question",
   "543a3951db444a35": "All kinds",
+  "0f327733a630d9b3": "Entry actions",
+  "50f85e78ad469bd6": "What it is about",
+  "b8280dcc9dac7ca8": "Title",
+  "5f186eebdb7e5ccf": "The fact, decision or workaround, with file paths where useful",
   "a38e1ea592180dcf": "Order",
   "ac0aa5d12ede894b": "Loading workflow runs",
   "cbffef669b8d6c8f": "Has not run yet.",
@@ -22305,6 +22355,9 @@
   "4af0894e3bf41cce": "Loading the run…",
   "5d8d278ff828102d": "All workflows",
   "3b0f1659172107e4": "All kinds",
+  "b983f33e0b8e2d68": "New entry",
+  "5ed0945642a1c755": "Nothing saved yet. Agents add entries as they learn the project, or add one yourself.",
+  "55ccd3515bc69f64": "No entries match.",
   "33f61ceb98a7f91d": "Oldest first",
   "fafb84c35e1cd95d": "Newest first",
   "5609160185fd6322": [
@@ -23496,6 +23549,66 @@
       {
         "one": ["Tried to update a board card ", ["count"], " time"],
         "other": ["Tried to update board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Planned work on the board ", ["count"], " time"],
+        "other": ["Planned work on the board ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to plan work on the board ", ["count"], " time"],
+        "other": ["Tried to plan work on the board ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched project memory ", ["count"], " time"],
+        "other": ["Searched project memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search project memory ", ["count"], " time"],
+        "other": ["Tried to search project memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Saved to project memory ", ["count"], " time"],
+        "other": ["Saved to project memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to save to project memory ", ["count"], " time"],
+        "other": ["Tried to save to project memory ", ["count"], " times"]
       }
     ]
   ],

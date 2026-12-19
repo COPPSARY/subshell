@@ -1738,6 +1738,10 @@ export function createServerEnvironmentAtoms<R, E>(
       label: "environment-data:server:board:live",
       tag: WS_METHODS.boardSubscribe,
     }),
+    memoryLive: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
+      label: "environment-data:server:memory:live",
+      tag: WS_METHODS.memorySubscribe,
+    }),
     // A cold transcript scan is measured in seconds, so persist settled daily summaries
     // locally and keep results warm across window switches and revisits. Automatic reads
     // allow the server to reuse a recent superset scan; explicit Refresh forces a fresh scan.
@@ -2121,6 +2125,30 @@ export function createServerEnvironmentAtoms<R, E>(
     syncBoardIssues: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:server:board:sync-issues",
       tag: WS_METHODS.boardSyncIssues,
+      scheduler: configScheduler,
+      concurrency: configConcurrency,
+    }),
+    createMemoryEntry: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:memory:create-entry",
+      tag: WS_METHODS.memoryCreateEntry,
+      scheduler: configScheduler,
+      concurrency: configConcurrency,
+    }),
+    updateMemoryEntry: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:memory:update-entry",
+      tag: WS_METHODS.memoryUpdateEntry,
+      scheduler: configScheduler,
+      concurrency: configConcurrency,
+    }),
+    deleteMemoryEntry: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:memory:delete-entry",
+      tag: WS_METHODS.memoryDeleteEntry,
+      scheduler: configScheduler,
+      concurrency: configConcurrency,
+    }),
+    setBoardAutopilot: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:board:set-autopilot",
+      tag: WS_METHODS.boardSetAutopilot,
       scheduler: configScheduler,
       concurrency: configConcurrency,
     }),

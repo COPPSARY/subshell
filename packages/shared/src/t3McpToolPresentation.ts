@@ -63,6 +63,9 @@ export type T3McpToolSummaryAction =
   | "board-list"
   | "board-add"
   | "board-update"
+  | "board-plan"
+  | "memory-search"
+  | "memory-write"
   | "mcp-server-list"
   | "mcp-server-update"
   | "mcp-server-remove"
@@ -459,6 +462,9 @@ const T3_MCP_TOOL_DEFINITIONS = {
   t3_board_list: tool(["List", "Listing", "Listed", "board cards"], "board-list"),
   t3_board_add_card: tool(["Add", "Adding", "Added", "a board card"], "board-add"),
   t3_board_update_card: tool(["Update", "Updating", "Updated", "a board card"], "board-update"),
+  t3_board_plan: tool(["Plan", "Planning", "Planned", "work on the board"], "board-plan"),
+  t3_memory_search: tool(["Search", "Searching", "Searched", "project memory"], "memory-search"),
+  t3_memory_write: tool(["Save", "Saving", "Saved", "to project memory"], "memory-write"),
   t3_widget_list: tool(["List", "Listing", "Listed", "Home Screen widgets"], "widget-list"),
   t3_widget_delete: tool(
     ["Delete", "Deleting", "Deleted", "a Home Screen widget"],

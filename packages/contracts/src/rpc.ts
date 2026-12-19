@@ -509,10 +509,22 @@ import {
   BoardError,
   BoardListInput,
   BoardListResult,
+  BoardAutopilotSettings,
+  BoardSetAutopilotInput,
   BoardSyncIssuesInput,
   BoardSyncIssuesResult,
   BoardUpdateCardInput,
 } from "./board.ts";
+import {
+  MemoryCreateEntryInput,
+  MemoryDeleteEntryInput,
+  MemoryDeleteEntryResult,
+  MemoryEntry,
+  MemoryError,
+  MemoryListInput,
+  MemoryListResult,
+  MemoryUpdateEntryInput,
+} from "./projectMemory.ts";
 import {
   SecretRequestAnswerInput,
   SecretRequestError,
@@ -735,6 +747,11 @@ export const WS_METHODS = {
   boardUpdateCard: "board.updateCard",
   boardDeleteCard: "board.deleteCard",
   boardSyncIssues: "board.syncIssues",
+  boardSetAutopilot: "board.setAutopilot",
+  memorySubscribe: "memory.subscribe",
+  memoryCreateEntry: "memory.createEntry",
+  memoryUpdateEntry: "memory.updateEntry",
+  memoryDeleteEntry: "memory.deleteEntry",
   scheduledTasksUpsert: "scheduledTasks.upsert",
   scheduledTasksSetEnabled: "scheduledTasks.setEnabled",
   scheduledTasksDelete: "scheduledTasks.delete",
@@ -2750,6 +2767,37 @@ const WsBoardDeleteCardRpc = Rpc.make(WS_METHODS.boardDeleteCard, {
   error: Schema.Union([BoardError, EnvironmentAuthorizationError]),
 });
 
+const WsBoardSetAutopilotRpc = Rpc.make(WS_METHODS.boardSetAutopilot, {
+  payload: BoardSetAutopilotInput,
+  success: BoardAutopilotSettings,
+  error: Schema.Union([BoardError, EnvironmentAuthorizationError]),
+});
+
+const WsMemorySubscribeRpc = Rpc.make(WS_METHODS.memorySubscribe, {
+  payload: MemoryListInput,
+  success: MemoryListResult,
+  error: Schema.Union([MemoryError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const WsMemoryCreateEntryRpc = Rpc.make(WS_METHODS.memoryCreateEntry, {
+  payload: MemoryCreateEntryInput,
+  success: MemoryEntry,
+  error: Schema.Union([MemoryError, EnvironmentAuthorizationError]),
+});
+
+const WsMemoryUpdateEntryRpc = Rpc.make(WS_METHODS.memoryUpdateEntry, {
+  payload: MemoryUpdateEntryInput,
+  success: MemoryEntry,
+  error: Schema.Union([MemoryError, EnvironmentAuthorizationError]),
+});
+
+const WsMemoryDeleteEntryRpc = Rpc.make(WS_METHODS.memoryDeleteEntry, {
+  payload: MemoryDeleteEntryInput,
+  success: MemoryDeleteEntryResult,
+  error: Schema.Union([MemoryError, EnvironmentAuthorizationError]),
+});
+
 const WsBoardSyncIssuesRpc = Rpc.make(WS_METHODS.boardSyncIssues, {
   payload: BoardSyncIssuesInput,
   success: BoardSyncIssuesResult,
@@ -2924,6 +2972,11 @@ export const WsRpcGroup = RpcGroup.make(
   WsBoardUpdateCardRpc,
   WsBoardDeleteCardRpc,
   WsBoardSyncIssuesRpc,
+  WsBoardSetAutopilotRpc,
+  WsMemorySubscribeRpc,
+  WsMemoryCreateEntryRpc,
+  WsMemoryUpdateEntryRpc,
+  WsMemoryDeleteEntryRpc,
   WsScheduledTasksUpsertRpc,
   WsScheduledTasksSetEnabledRpc,
   WsScheduledTasksDeleteRpc,

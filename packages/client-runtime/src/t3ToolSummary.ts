@@ -1712,6 +1712,75 @@ export function summarizeT3ToolCalls(
           );
       break;
     }
+    case "board-plan": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Planned work on the board ${{ count }} time`,
+                other: part`Planned work on the board ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to plan work on the board ${{ count }} time`,
+                other: part`Tried to plan work on the board ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
+    case "memory-search": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Searched project memory ${{ count }} time`,
+                other: part`Searched project memory ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to search project memory ${{ count }} time`,
+                other: part`Tried to search project memory ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
+    case "memory-write": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Saved to project memory ${{ count }} time`,
+                other: part`Saved to project memory ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to save to project memory ${{ count }} time`,
+                other: part`Tried to save to project memory ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
     case "widget-delete": {
       const count = selected.length;
       label = done
