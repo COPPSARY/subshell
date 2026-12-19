@@ -11,7 +11,17 @@ import {
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { AsyncResult } from "effect/reactivity";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { BotIcon, EllipsisIcon, KanbanIcon } from "lucide-react";
+import {
+  BotIcon,
+  CircleCheckIcon,
+  EllipsisIcon,
+  KanbanIcon,
+  MessageSquarePlusIcon,
+} from "lucide-react";
+
+import { IssueGlyph } from "~/components/issue/issuePresentation";
+import { RefreshIcon } from "~/components/ui/refresh-icon";
+import { useIssuesSupported } from "~/state/environments";
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
 
 import { AppRouteModal, AppRouteModalClose } from "~/components/AppRouteModal";
@@ -132,8 +142,29 @@ function ProjectBoard({
   const create = useAtomCommand(serverEnvironment.createBoardCard, { label: "board card create" });
   const update = useAtomCommand(serverEnvironment.updateBoardCard, { label: "board card update" });
   const remove = useAtomCommand(serverEnvironment.deleteBoardCard, { label: "board card delete" });
+  const syncIssues = useAtomCommand(serverEnvironment.syncBoardIssues, {
+    label: "board issue sync",
+  });
+  const issuesSupported = useIssuesSupported();
   const newThread = useNewThreadHandler();
   const [dragging, setDragging] = useState<BoardCardId | null>(null);
+  const [syncing, setSyncing] = useState(false);
+  const [syncNote, setSyncNote] = useState<string | null>(null);
+
+  const runSync = async () => {
+    if (!canEdit || !issuesSupported) return;
+    setSyncing(true);
+    const result = await syncIssues({ environmentId, input: { projectId } });
+    setSyncing(false);
+    if (result._tag !== "Success") return;
+    const { added, moved, unavailable } = result.value;
+    setSyncNote(
+      unavailable ??
+        (added + moved === 0
+          ? gt`Issues are up to date.`
+          : gt`${{ added }} added, ${{ moved }} moved from issues.`),
+    );
+  };
 
   const data = AsyncResult.getOrElse(query, () => null);
   if (data === null) {
@@ -149,7 +180,7 @@ function ProjectBoard({
   const move = (id: BoardCardId, column: BoardColumn, beforeId: BoardCardId | null) =>
     void update({ environmentId, input: { id, column, beforeId } });
 
-  const promptAi = async (card: BoardCard) => {
+  const sendToChat = async (card: BoardCard) => {
     const started = await newThread(scopeProjectRef(environmentId, projectId), {
       prompt: boardPromptForCard(card),
     });
@@ -163,41 +194,57 @@ function ProjectBoard({
   const actions: CardActions = {
     canEdit,
     move,
-    promptAi: (card) => void promptAi(card),
+    sendToChat: (card) => void sendToChat(card),
     edit: (id, title, body) => void update({ environmentId, input: { id, title, body } }),
     unlink: (id) => void update({ environmentId, input: { id, threadId: null } }),
     remove: (id) => void remove({ environmentId, input: { id } }),
   };
 
   return (
-    <ScrollArea className="min-h-0 flex-1" scrollbarGutter>
-      <div className="flex min-h-full gap-3 p-4">
-        {BOARD_COLUMNS.map((column) => (
-          <BoardColumnView
-            key={column}
-            column={column}
-            cards={columns.get(column) ?? []}
-            environmentId={environmentId}
-            dragging={dragging}
-            setDragging={setDragging}
-            actions={actions}
-            onCapture={
-              column === "ideas" && canEdit
-                ? (title) => void create({ environmentId, input: { projectId, title } })
-                : null
-            }
-            autoFocusCapture={capture}
-          />
-        ))}
-      </div>
-    </ScrollArea>
+    <>
+      {issuesSupported && canEdit ? (
+        <div className="flex shrink-0 items-center justify-end gap-2 px-4 pt-3 text-muted-foreground text-xs">
+          {syncNote === null ? null : <span>{syncNote}</span>}
+          <Button
+            size="compact"
+            variant="outline"
+            disabled={syncing}
+            onClick={() => void runSync()}
+          >
+            <RefreshIcon refreshing={syncing} />
+            <T>Sync issues</T>
+          </Button>
+        </div>
+      ) : null}
+      <ScrollArea className="min-h-0 flex-1" scrollbarGutter>
+        <div className="flex min-h-full gap-3 p-4">
+          {BOARD_COLUMNS.map((column) => (
+            <BoardColumnView
+              key={column}
+              column={column}
+              cards={columns.get(column) ?? []}
+              environmentId={environmentId}
+              dragging={dragging}
+              setDragging={setDragging}
+              actions={actions}
+              onCapture={
+                column === "ideas" && canEdit
+                  ? (title) => void create({ environmentId, input: { projectId, title } })
+                  : null
+              }
+              autoFocusCapture={capture}
+            />
+          ))}
+        </div>
+      </ScrollArea>
+    </>
   );
 }
 
 interface CardActions {
   readonly canEdit: boolean;
   readonly move: (id: BoardCardId, column: BoardColumn, beforeId: BoardCardId | null) => void;
-  readonly promptAi: (card: BoardCard) => void;
+  readonly sendToChat: (card: BoardCard) => void;
   readonly edit: (id: BoardCardId, title: string, body: string) => void;
   readonly unlink: (id: BoardCardId) => void;
   readonly remove: (id: BoardCardId) => void;
@@ -385,8 +432,8 @@ function BoardCardView({
               <EllipsisIcon />
             </MenuTrigger>
             <MenuPopup align="end">
-              <MenuItem onClick={() => actions.promptAi(card)}>
-                <T>Prompt AI</T>
+              <MenuItem onClick={() => actions.sendToChat(card)}>
+                <T>Send to chat</T>
               </MenuItem>
               <MenuItem onClick={() => setEditing(true)}>
                 <T>Edit</T>
@@ -416,6 +463,21 @@ function BoardCardView({
         </p>
       ) : null}
       <div className="flex items-center gap-2 text-muted-foreground text-xs">
+        {card.issue ? (
+          <a
+            href={card.issue.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 tabular-nums hover:text-foreground hover:underline"
+          >
+            {card.issue.state === "closed" ? (
+              <CircleCheckIcon className="size-3" aria-hidden />
+            ) : (
+              <IssueGlyph.issue className="size-3" aria-hidden />
+            )}
+            {card.issue.displayKey}
+          </a>
+        ) : null}
         {card.createdBy === "agent" ? (
           <span className="inline-flex items-center gap-1">
             <BotIcon className="size-3" aria-hidden />
@@ -426,9 +488,9 @@ function BoardCardView({
         {card.threadId !== null ? (
           <CardThreadStatus environmentId={environmentId} card={card} />
         ) : actions.canEdit && card.column !== "done" ? (
-          <Button size="compact" variant="ghost-muted" onClick={() => actions.promptAi(card)}>
-            <BotIcon />
-            <T>Prompt AI</T>
+          <Button size="compact" variant="ghost-muted" onClick={() => actions.sendToChat(card)}>
+            <MessageSquarePlusIcon />
+            <T>Send to chat</T>
           </Button>
         ) : null}
       </div>

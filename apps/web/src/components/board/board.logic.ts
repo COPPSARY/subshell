@@ -26,11 +26,14 @@ export function insertBeforeId(
 }
 
 /** The agent gets the card's id so it can move the card itself when the work is ready. */
-export function boardPromptForCard(card: Pick<BoardCard, "id" | "title" | "body">): string {
+export function boardPromptForCard(
+  card: Pick<BoardCard, "id" | "title" | "body" | "issue">,
+): string {
   const body = card.body.trim();
   return [
     card.title,
     ...(body === "" ? [] : ["", body]),
+    ...(card.issue === null ? [] : ["", `Issue ${card.issue.displayKey}: ${card.issue.url}`]),
     "",
     `(Board card ${card.id}. Move it to review with t3_board_update_card when the work is ready.)`,
   ].join("\n");
