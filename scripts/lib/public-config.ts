@@ -5,9 +5,8 @@ import * as NodeURL from "node:url";
 import * as NodeUtil from "node:util";
 
 export interface T3CodePublicConfig {
-  readonly clerkPublishableKey: string | undefined;
-  readonly clerkJwtTemplate: string | undefined;
-  readonly clerkCliOAuthClientId: string | undefined;
+  readonly supabaseUrl: string | undefined;
+  readonly supabasePublishableKey: string | undefined;
   readonly relayUrl: string | undefined;
   readonly mobileOtlpTracesUrl: string | undefined;
   readonly mobileOtlpTracesDataset: string | undefined;
@@ -36,24 +35,18 @@ export function loadRepoEnv({
     ...rootEnv,
     ...localEnv,
     ...baseEnv,
-    ...(config.clerkPublishableKey
+    ...(config.supabaseUrl
       ? {
-          T3CODE_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
-          VITE_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
-          EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
+          T3CODE_SUPABASE_URL: config.supabaseUrl,
+          VITE_SUPABASE_URL: config.supabaseUrl,
+          EXPO_PUBLIC_SUPABASE_URL: config.supabaseUrl,
         }
       : {}),
-    ...(config.clerkJwtTemplate
+    ...(config.supabasePublishableKey
       ? {
-          T3CODE_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
-          VITE_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
-          EXPO_PUBLIC_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
-        }
-      : {}),
-    ...(config.clerkCliOAuthClientId
-      ? {
-          T3CODE_CLERK_CLI_OAUTH_CLIENT_ID: config.clerkCliOAuthClientId,
-          VITE_CLERK_CLI_OAUTH_CLIENT_ID: config.clerkCliOAuthClientId,
+          T3CODE_SUPABASE_PUBLISHABLE_KEY: config.supabasePublishableKey,
+          VITE_SUPABASE_PUBLISHABLE_KEY: config.supabasePublishableKey,
+          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: config.supabasePublishableKey,
         }
       : {}),
     ...(config.relayUrl
@@ -103,22 +96,17 @@ export function loadRepoEnv({
 
 function resolvePublicConfig(...sources: readonly Environment[]): T3CodePublicConfig {
   return {
-    clerkPublishableKey: firstNonEmpty(
+    supabaseUrl: firstNonEmpty(
       sources,
-      "T3CODE_CLERK_PUBLISHABLE_KEY",
-      "VITE_CLERK_PUBLISHABLE_KEY",
-      "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY",
+      "T3CODE_SUPABASE_URL",
+      "VITE_SUPABASE_URL",
+      "EXPO_PUBLIC_SUPABASE_URL",
     ),
-    clerkJwtTemplate: firstNonEmpty(
+    supabasePublishableKey: firstNonEmpty(
       sources,
-      "T3CODE_CLERK_JWT_TEMPLATE",
-      "VITE_CLERK_JWT_TEMPLATE",
-      "EXPO_PUBLIC_CLERK_JWT_TEMPLATE",
-    ),
-    clerkCliOAuthClientId: firstNonEmpty(
-      sources,
-      "T3CODE_CLERK_CLI_OAUTH_CLIENT_ID",
-      "VITE_CLERK_CLI_OAUTH_CLIENT_ID",
+      "T3CODE_SUPABASE_PUBLISHABLE_KEY",
+      "VITE_SUPABASE_PUBLISHABLE_KEY",
+      "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
     ),
     relayUrl: firstNonEmpty(sources, "T3CODE_RELAY_URL", "VITE_T3CODE_RELAY_URL"),
     mobileOtlpTracesUrl: firstNonEmpty(

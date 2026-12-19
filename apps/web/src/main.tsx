@@ -6,6 +6,7 @@ import "@fontsource-variable/inter";
 import "./index.css";
 
 import { trackKeyboardLayout } from "./keyboardLayout";
+import { takeCloudAuthCallbackCode } from "./cloud/cloudAuthCallback";
 import { hasCloudPublicConfig, resolveCloudPublicConfig } from "./cloud/publicConfig";
 import { isElectron } from "./env";
 import { startAppServices } from "./appInit";
@@ -16,19 +17,26 @@ import { chunkLoadState } from "./lib/chunkReloadGuard";
 const stopTrackingKeyboardLayout = trackKeyboardLayout();
 import.meta.hot?.dispose(stopTrackingKeyboardLayout);
 
+const cloudAuthCallbackCode = takeCloudAuthCallbackCode();
 const router = startAppServices();
 
 const cloudConfig = resolveCloudPublicConfig();
-const { clerkPublishableKey } = cloudConfig;
+const { supabaseUrl, supabasePublishableKey } = cloudConfig;
 
 const app = <AppRoot router={router} />;
 
-// Split by runtime to keep Clerk out of local startup and clerk-js out of browser builds.
-const managedAuthShellModule = hasCloudPublicConfig(cloudConfig)
-  ? isElectron
-    ? import("./components/clerk/ElectronManagedAuthShell")
-    : import("./components/clerk/BrowserManagedAuthShell")
-  : null;
+// Keeps the Supabase auth client out of local startup when this build has no SubShell Connect.
+const managedAuthShellModule =
+  hasCloudPublicConfig(cloudConfig) && supabaseUrl && supabasePublishableKey
+    ? import("./components/clerk/ManagedAuthShell").then((module) => ({
+        Shell: module.default,
+        auth: module.createCloudAuth({
+          url: supabaseUrl,
+          publishableKey: supabasePublishableKey,
+          callbackCode: cloudAuthCallbackCode,
+        }),
+      }))
+    : null;
 
 const initialRouteLoad = router.load();
 if (isElectron) {
@@ -41,7 +49,7 @@ if (isElectron) {
 }
 
 export const startup = Promise.all([
-  managedAuthShellModule?.then((module) => module.default) ?? null,
+  managedAuthShellModule,
   // Chained so settings have usually hydrated; English resolves without a chunk load.
   initialRouteLoad.then(whenLocaleReady),
 ])
@@ -50,8 +58,8 @@ export const startup = Promise.all([
     if (chunkLoadState.reloadScheduled) return;
     ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
       <React.StrictMode>
-        {ManagedAuthShell && clerkPublishableKey ? (
-          <ManagedAuthShell publishableKey={clerkPublishableKey}>{app}</ManagedAuthShell>
+        {ManagedAuthShell ? (
+          <ManagedAuthShell.Shell auth={ManagedAuthShell.auth}>{app}</ManagedAuthShell.Shell>
         ) : (
           app
         )}

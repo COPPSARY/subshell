@@ -1,13 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { connectCliAuthRoutesEnabled } from "../cloud/connectCliAuth";
-import { ConnectCliAuthorizeSurface } from "../components/cloud/ConnectCliAuthSurface";
-
+// SubShell CLI sign-in goes straight to Supabase and back to its loopback port.
 export const Route = createFileRoute("/connect")({
   beforeLoad: () => {
-    if (!connectCliAuthRoutesEnabled()) {
-      throw redirect({ to: "/", replace: true });
-    }
+    throw redirect({ to: "/", replace: true });
   },
-  component: ConnectCliAuthorizeSurface,
 });

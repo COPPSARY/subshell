@@ -1,6 +1,6 @@
 # T3 Connect
 
-T3 Connect uses Clerk for cloud identity. The relay manages environment links, bootstrap
+SubShell Connect uses Supabase Auth (Google) for cloud identity. The relay manages environment links, bootstrap
 credentials, and managed tunnel allocations. Regular HTTP and WebSocket traffic goes directly from
 clients to the environment's tunnel hostname—the relay Worker is not in the data path.
 
@@ -11,7 +11,7 @@ traces. Opt-in offline holding stores raw webhook requests in a per-link Durable
 ([`HookInboxObject.ts`](../../infra/relay/src/hooks/HookInboxObject.ts)) rather than Queues or
 Postgres because held requests need per-link ordering, retry timing, and larger payload limits.
 
-Deployment and Clerk configuration live in the [Connect setup runbook](../operations/02_connect-setup.md).
+Deployment and Supabase configuration live in the [Connect setup runbook](../operations/02_connect-setup.md).
 
 ## The relay is a trusted broker
 
@@ -80,16 +80,17 @@ a new request. This keeps a past approval from restoring a link after the user r
 
 ## T3 Chat plan cap link
 
-T3 Chat uses WorkOS rather than Clerk, so accounts link by user consent via a shared secret. T3 Chat
+T3 Chat has its own identity provider, so accounts link by user consent via a shared secret. T3 Chat
 owns the link and plan state; the relay stores no copy and queries T3 Chat only when an account hits
 its default cap for a new environment, failing closed to the default cap without disrupting existing
 slots.
 
 ## OAuth traps
 
-- Interactive clients use Clerk session-template JWTs; the headless CLI uses a public PKCE OAuth
-  client with no secret. The relay must accept both.
-- Loopback CLI login starts on the hosted `/connect` page so sign-in finishes before Clerk's
-  authorize endpoint (going straight to authorize drops parameters across sign-in redirects).
-- SSH and headless sessions use Clerk's OAuth device authorization grant directly against Clerk's
-  token endpoint, which must stay enabled on the CLI OAuth application.
+- Every client, including the CLI, holds a Supabase access token and exchanges it at the relay for
+  DPoP-bound relay tokens; the relay verifies it against the project's JWKS and rejects anonymous
+  sessions. Supabase has no device authorization grant, so a headless CLI has the person paste the
+  loopback return address back; only that process holds the PKCE verifier the code needs.
+- Desktop cannot finish Google sign-in inside its custom-scheme window. It opens the system browser
+  and returns on the `t3code://app/?subshell_auth=1` deep link, which the main process loads back
+  into the window so the renderer redeems the code with its stored verifier.

@@ -7378,7 +7378,6 @@
   "1fa714c0c7855545": "Tus agentes se ejecutan en tu equipo.",
   "87265e3805b94798": "Tus agentes se ejecutan en tu equipo. Inicia SubShell allí primero.",
   "0e2f68b7c6915c72": "Abrir Entornos",
-  "6b4bbecf3df324fa": "Reintentar inicio de sesión",
   "83be7aade7ff6360": "Sesión iniciada",
   "ec21b232e0eacd4a": "Iniciar sesión",
   "665d27df5960e6b2": "Esperando a tu equipo…",
@@ -9237,8 +9236,6 @@
   "f3232d0fa98c4014": "Cierra esta página y vuelve a iniciar sesión desde tu agente.",
   "47ab21883dc618d5": "Abre esta página en su propia ventana",
   "9da717fbc5b08a6d": "Por tu seguridad, los inicios de sesión de agentes no se pueden aprobar dentro de otro sitio.",
-  "292e4d639a9c548c": "No se pudo cargar el inicio de sesión",
-  "faebada1503a1b29": "No se cargó el inicio de sesión de SubShell Connect. Comprueba tu conexión y vuelve a intentarlo.",
   "8083855caa76e0e9": "Inicio de sesión del agente",
   "cd3d2b41a41c084e": "Conectando con SubShell Connect",
   "c676da8becd21c5a": "Un momento mientras se carga tu cuenta.",
@@ -11785,59 +11782,10 @@
     "."
   ],
   "3bd17825c03a079e": "Quitar de este dispositivo",
-  "926e2de6a10714f0": [
-    "Vincula una cuenta de pago de T3 Chat para tener más túneles de SubShell Connect: hasta ",
-    ["pro"],
-    " con Pro y ",
-    ["premier"],
-    " con Premier."
-  ],
-  "b585750ca136f35d": "No vinculado",
-  "9a17753b519411c1": "Confirmas el vínculo en t3.chat.",
-  "1cfb37b6d2f91c9e": "Desvinculando…",
-  "924e0352121dc0b3": "Desvincular",
+  "ca4c9a2f87404e30": "Equipos",
+  "6fc59e5fca573881": "Cuenta de SubShell Connect",
   "e544353b2d8a5979": "Abriendo…",
   "7a4db055ee56bc24": "Vincular T3 Chat",
-  "047c980f665d118c": [
-    "Premier · hasta ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " túneles"
-  ],
-  "4b8588ed7561704f": [
-    "Pro · hasta ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " túneles.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Mejora en T3 Chat"
-    },
-    " ",
-    "a Premier para tener ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Mejora en T3 Chat"
-    },
-    " ",
-    "para tener más túneles"
-  ],
-  "c62b030942233a2e": "No se pudo cargar el vínculo con T3 Chat",
-  "b6525d5e2b90a93f": "Este servidor de SubShell Connect no permite vincular T3 Chat.",
   "ac298836b1483a1a": [
     "Confirma en",
     " ",
@@ -11848,7 +11796,6 @@
     },
     " y selecciona Actualizar."
   ],
-  "be0ec5b5af61eec6": "Reintentar SubShell Connect",
   "fd076f0f04602553": "Iniciar sesión en SubShell Connect",
   "e6c774f715d65012": "Fecha de vinculación no disponible",
   "94faa9bf76c95da8": ["Vinculado el ", ["date"]],
@@ -11902,13 +11849,6 @@
   "b7839c9072cf0aa7": "Añadir ruta",
   "b807c0ec8ad11835": "Añadir",
   "c246e33dafd359cc": "Añadir",
-  "6e9c8c936d00accd": "Solicitud de autorización",
-  "574d77de110f6229": "Este enlace de conexión está incompleto",
-  "44a4ac4b96c80f53": "Al enlace le falta su solicitud de autorización. Vuelve a ejecutar `t3 connect` en tu terminal y abre la URL que se acaba de imprimir.",
-  "07f8d431b51259fc": "Autorización del navegador",
-  "4875506ed308b0d1": "Conectando tu terminal",
-  "68ad4215355230e7": "Redirigiendo para autorizar SubShell Connect para tu CLI…",
-  "ed42a0caeef1819c": "Inicia sesión para seguir autorizando SubShell Connect para tu CLI.",
   "b3a5fbbe45a4bf16": "Publicar",
   "08f25beb431e8577": "Conectar dispositivos",
   "9725cc5f343377b5": "SubShell Connect activado",
@@ -17721,6 +17661,7 @@
   "e1c2c3bd84d7bcd7": "Esta app no está conectada a ninguna de las máquinas que elegiste.",
   "c2553b323479499a": "Esta app no conoce otras máquinas. Añádelas primero en Entornos.",
   "18b1d4d42b945b34": "Máquinas",
+  "9c25cb074d8f049f": "Clientes móviles",
   "03860d65c4052ab5": "Comprobando qué máquinas ya están vinculadas…",
   "6ae265d3fb660da8": "No se pudieron cargar los entornos vinculados",
   "0b6c86f601844b68": "No hay entornos vinculados",
@@ -18155,6 +18096,7 @@
   "50c877d9fa8db3ec": "Copiar enlace de inicio de sesión",
   "663df6ba60de573b": "Abrir documentación",
   "78a1a02732fc74e8": "Cerrar sesión",
+  "328103f698ca1709": "Cuenta de SubShell Connect",
   "cc3ba9e67fbfaf2b": [
     "Introduce el código",
     " ",
@@ -19956,8 +19898,6 @@
   "f3884f4e29e50718": "Iniciar sesión con GitHub",
   "f932a5c20cca3fa7": "Inicia sesión abajo para disfrutar de la mejor experiencia",
   "4ce0ed431793c08c": "Iniciar sesión con Google",
-  "ac1c9d60f51adb0b": "Iniciar sesión con correo electrónico",
-  "02b46c0369b573ca": "Iniciar sesión con una llave de acceso",
   "0bf62ec4a057e34d": "No se pudo iniciar sesión",
   "32597d36fc24d5f2": "Inténtalo de nuevo u omítelo por ahora.",
   "c97e21dd6897fa79": [
@@ -23584,15 +23524,15 @@
   "66825eec862c9c1c": "Activa solo lo que quieras probar. Puedes desactivar cualquiera de ellas aquí más adelante.",
   "454bb336dd9f898e": "Volver",
   "0cba1f5dd57f69fe": "Entendido",
-  "a94d37b106f629c7": [
-    "Comparte un hilo con un invitado que lo ve en directo en un navegador y envía mensajes que tú apruebas. Requiere SubShell Connect: inicia sesión y vincula esta máquina en",
+  "6dbf3c23686f9b0b": [
+    "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs SubShell Connect: link this machine in",
     " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "Compartir y acceso"
+      "c": "Sharing & access"
     },
-    ". Al desactivarlo se detienen todos los enlaces de invitado."
+    ". Turning it off stops every guest link."
   ],
   "81ad9489bfd5e1e6": [
     "Permite que el panel Dispositivo alquile simuladores y emuladores de tu propio",

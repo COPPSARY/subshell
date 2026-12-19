@@ -1133,8 +1133,8 @@ export interface DesktopBridge {
   restoreBundledFrontend?: () => Promise<void>;
   chooseCustomFrontend?: () => Promise<void>;
   readonly connectConfig?: {
-    readonly clerkPublishableKey: string;
-    readonly clerkJwtTemplate: string;
+    readonly supabaseUrl: string;
+    readonly supabasePublishableKey: string;
     readonly relayUrl: string;
   } | null;
   getAppBranding: () => DesktopAppBranding | null;

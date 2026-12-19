@@ -8125,7 +8125,6 @@
   "1fa714c0c7855545": "Twoi agenci działają na Twoim komputerze.",
   "87265e3805b94798": "Twoi agenci działają na Twoim komputerze. Najpierw uruchom SubShell tam.",
   "0e2f68b7c6915c72": "Otwórz Środowiska",
-  "6b4bbecf3df324fa": "Ponów logowanie",
   "83be7aade7ff6360": "Zalogowano",
   "ec21b232e0eacd4a": "Zaloguj się",
   "665d27df5960e6b2": "Czekanie na Twój komputer…",
@@ -10219,8 +10218,6 @@
   "f3232d0fa98c4014": "Zamknij tę stronę i rozpocznij logowanie ponownie ze swojego agenta.",
   "47ab21883dc618d5": "Otwórz tę stronę w osobnym oknie",
   "9da717fbc5b08a6d": "Dla Twojego bezpieczeństwa logowania agentów nie mogą być zatwierdzane wewnątrz innej strony.",
-  "292e4d639a9c548c": "Nie udało się wczytać logowania",
-  "faebada1503a1b29": "Logowanie SubShell Connect nie zostało wczytane. Sprawdź połączenie, a następnie spróbuj ponownie.",
   "8083855caa76e0e9": "Logowanie agenta",
   "cd3d2b41a41c084e": "Łączenie z SubShell Connect",
   "c676da8becd21c5a": "Chwila, Twoje konto się wczytuje.",
@@ -12867,59 +12864,10 @@
     "."
   ],
   "3bd17825c03a079e": "Usuń z tego urządzenia",
-  "926e2de6a10714f0": [
-    "Powiąż płatne konto T3 Chat, aby mieć więcej tuneli SubShell Connect: do ",
-    ["pro"],
-    " z Pro, ",
-    ["premier"],
-    " z Premier."
-  ],
-  "b585750ca136f35d": "Niepowiązane",
-  "9a17753b519411c1": "Powiązanie potwierdzisz na t3.chat.",
-  "1cfb37b6d2f91c9e": "Odwiązywanie…",
-  "924e0352121dc0b3": "Odwiąż",
+  "ca4c9a2f87404e30": "Komputery",
+  "6fc59e5fca573881": "Konto SubShell Connect",
   "e544353b2d8a5979": "Otwieranie…",
   "7a4db055ee56bc24": "Powiąż T3 Chat",
-  "047c980f665d118c": [
-    "Premier · do ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tuneli"
-  ],
-  "4b8588ed7561704f": [
-    "Pro · do ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tuneli.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Ulepsz w T3 Chat"
-    },
-    " ",
-    "do Premier za ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Ulepsz w T3 Chat"
-    },
-    " ",
-    "po więcej tuneli"
-  ],
-  "c62b030942233a2e": "Nie udało się wczytać powiązania T3 Chat",
-  "b6525d5e2b90a93f": "Ten serwer SubShell Connect nie obsługuje powiązania z T3 Chat.",
   "ac298836b1483a1a": [
     "Potwierdź na",
     " ",
@@ -12930,7 +12878,6 @@
     },
     ", a potem wybierz Odśwież."
   ],
-  "be0ec5b5af61eec6": "Ponów SubShell Connect",
   "fd076f0f04602553": "Zaloguj się do SubShell Connect",
   "e6c774f715d65012": "Data powiązania niedostępna",
   "94faa9bf76c95da8": ["Powiązano ", ["date"]],
@@ -12984,13 +12931,6 @@
   "b7839c9072cf0aa7": "Dodaj trasę",
   "b807c0ec8ad11835": "Dodaj",
   "c246e33dafd359cc": "Dodaj",
-  "6e9c8c936d00accd": "Prośba o autoryzację",
-  "574d77de110f6229": "Ten link połączenia jest niekompletny",
-  "44a4ac4b96c80f53": "W tym linku brakuje prośby o autoryzację. Uruchom ponownie \\`t3 connect\\` w terminalu i otwórz świeżo wypisany adres URL.",
-  "07f8d431b51259fc": "Autoryzacja w przeglądarce",
-  "4875506ed308b0d1": "Łączenie Twojego terminala",
-  "68ad4215355230e7": "Przekierowanie, aby autoryzować SubShell Connect dla Twojego CLI…",
-  "ed42a0caeef1819c": "Zaloguj się, aby kontynuować autoryzację SubShell Connect dla Twojego CLI.",
   "b3a5fbbe45a4bf16": "Publikuj",
   "08f25beb431e8577": "Połącz urządzenia",
   "9725cc5f343377b5": "SubShell Connect włączone",
@@ -19185,6 +19125,7 @@
   "e1c2c3bd84d7bcd7": "Ta aplikacja nie jest połączona z żadnym z wybranych komputerów.",
   "c2553b323479499a": "Ta aplikacja nie zna innych komputerów. Najpierw dodaj je w sekcji Środowiska.",
   "18b1d4d42b945b34": "Komputery",
+  "9c25cb074d8f049f": "Klienci mobilni",
   "03860d65c4052ab5": "Sprawdzanie, które komputery są już powiązane…",
   "6ae265d3fb660da8": "Nie udało się wczytać powiązanych środowisk",
   "0b6c86f601844b68": "Brak powiązanych środowisk",
@@ -19616,6 +19557,7 @@
   "50c877d9fa8db3ec": "Skopiuj link logowania",
   "663df6ba60de573b": "Otwórz dokumentację",
   "78a1a02732fc74e8": "Wyloguj się",
+  "328103f698ca1709": "Konto SubShell Connect",
   "cc3ba9e67fbfaf2b": [
     "Wpisz kod",
     " ",
@@ -21445,8 +21387,6 @@
   "f3884f4e29e50718": "Zaloguj się przez GitHub",
   "f932a5c20cca3fa7": "Zaloguj się poniżej, aby w pełni korzystać z aplikacji",
   "4ce0ed431793c08c": "Zaloguj się przez Google",
-  "ac1c9d60f51adb0b": "Zaloguj się przez e-mail",
-  "02b46c0369b573ca": "Zaloguj się kluczem dostępu",
   "0bf62ec4a057e34d": "Nie udało się zalogować",
   "32597d36fc24d5f2": "Spróbuj ponownie lub pomiń na razie.",
   "c97e21dd6897fa79": [
@@ -25257,15 +25197,15 @@
   "66825eec862c9c1c": "Włącz tylko to, co chcesz wypróbować. Każdą z nich możesz później wyłączyć tutaj.",
   "454bb336dd9f898e": "Wróć",
   "0cba1f5dd57f69fe": "Rozumiem",
-  "a94d37b106f629c7": [
-    "Udostępnij wątek gościowi, który ogląda go na żywo w przeglądarce i wysyła wiadomości przez Ciebie zatwierdzane. Wymaga SubShell Connect: zaloguj się i powiąż ten komputer w",
+  "6dbf3c23686f9b0b": [
+    "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs SubShell Connect: link this machine in",
     " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "Udostępnianie i dostęp"
+      "c": "Sharing & access"
     },
-    ". Wyłączenie kończy wszystkie linki gości."
+    ". Turning it off stops every guest link."
   ],
   "81ad9489bfd5e1e6": [
     "Pozwól panelowi urządzeń dzierżawić symulatory i emulatory z Twojej własnej",

@@ -7240,7 +7240,6 @@
   "1fa714c0c7855545": "Your agents run on your computer.",
   "87265e3805b94798": "Your agents run on your computer. Start SubShell there first.",
   "0e2f68b7c6915c72": "Open Environments",
-  "6b4bbecf3df324fa": "Retry sign-in",
   "83be7aade7ff6360": "Signed in",
   "ec21b232e0eacd4a": "Sign in",
   "665d27df5960e6b2": "Waiting for your computer…",
@@ -9090,8 +9089,6 @@
   "f3232d0fa98c4014": "Close this page and start the sign-in again from your agent.",
   "47ab21883dc618d5": "Open this page in its own window",
   "9da717fbc5b08a6d": "For your safety, agent sign-ins cannot be approved inside another site.",
-  "292e4d639a9c548c": "Could not load sign-in",
-  "faebada1503a1b29": "SubShell Connect sign-in did not load. Check your connection, then try again.",
   "8083855caa76e0e9": "Agent sign-in",
   "cd3d2b41a41c084e": "Connecting to SubShell Connect",
   "c676da8becd21c5a": "One moment while your account loads.",
@@ -11598,59 +11595,10 @@
     "."
   ],
   "3bd17825c03a079e": "Remove from this device",
-  "926e2de6a10714f0": [
-    "Link a paid T3 Chat account for more SubShell Connect tunnels: up to ",
-    ["pro"],
-    " with Pro, ",
-    ["premier"],
-    " with Premier."
-  ],
-  "b585750ca136f35d": "Not linked",
-  "9a17753b519411c1": "You confirm the link on t3.chat.",
-  "1cfb37b6d2f91c9e": "Unlinking…",
-  "924e0352121dc0b3": "Unlink",
+  "ca4c9a2f87404e30": "Machines",
+  "6fc59e5fca573881": "SubShell Connect account",
   "e544353b2d8a5979": "Opening…",
   "7a4db055ee56bc24": "Link T3 Chat",
-  "047c980f665d118c": [
-    "Premier · up to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tunnels"
-  ],
-  "4b8588ed7561704f": [
-    "Pro · up to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tunnels.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Upgrade on T3 Chat"
-    },
-    " ",
-    "to Premier for ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Upgrade on T3 Chat"
-    },
-    " ",
-    "for more tunnels"
-  ],
-  "c62b030942233a2e": "Could not load T3 Chat link",
-  "b6525d5e2b90a93f": "This SubShell Connect server does not support T3 Chat linking.",
   "ac298836b1483a1a": [
     "Confirm on",
     " ",
@@ -11661,7 +11609,6 @@
     },
     ", then select Refresh."
   ],
-  "be0ec5b5af61eec6": "Retry SubShell Connect",
   "fd076f0f04602553": "Sign in to SubShell Connect",
   "e6c774f715d65012": "Link date unavailable",
   "94faa9bf76c95da8": ["Linked ", ["date"]],
@@ -11715,13 +11662,6 @@
   "b7839c9072cf0aa7": "Add route",
   "b807c0ec8ad11835": "Add",
   "c246e33dafd359cc": "Add",
-  "6e9c8c936d00accd": "Authorization request",
-  "574d77de110f6229": "This connect link is incomplete",
-  "44a4ac4b96c80f53": "The link is missing its authorization request. Re-run `t3 connect` in your terminal and open the freshly printed URL.",
-  "07f8d431b51259fc": "Browser authorization",
-  "4875506ed308b0d1": "Connecting your terminal",
-  "68ad4215355230e7": "Redirecting to authorize SubShell Connect for your CLI…",
-  "ed42a0caeef1819c": "Sign in to continue authorizing SubShell Connect for your CLI.",
   "b3a5fbbe45a4bf16": "Publish",
   "08f25beb431e8577": "Connect devices",
   "9725cc5f343377b5": "SubShell Connect enabled",
@@ -17511,6 +17451,7 @@
   "e1c2c3bd84d7bcd7": "This app is not connected to any of the machines you picked.",
   "c2553b323479499a": "This app knows no other machines. Add them under Environments first.",
   "18b1d4d42b945b34": "Machines",
+  "9c25cb074d8f049f": "Mobile clients",
   "03860d65c4052ab5": "Checking which machines are already linked…",
   "6ae265d3fb660da8": "Could not load linked environments",
   "0b6c86f601844b68": "No linked environments",
@@ -17934,6 +17875,7 @@
   "50c877d9fa8db3ec": "Copy sign-in link",
   "663df6ba60de573b": "Open docs",
   "78a1a02732fc74e8": "Sign out",
+  "328103f698ca1709": "SubShell Connect account",
   "cc3ba9e67fbfaf2b": [
     "Enter code",
     " ",
@@ -19730,8 +19672,6 @@
   "f3884f4e29e50718": "Sign in with GitHub",
   "f932a5c20cca3fa7": "Sign in below for the best experience",
   "4ce0ed431793c08c": "Sign in with Google",
-  "ac1c9d60f51adb0b": "Sign in with email",
-  "02b46c0369b573ca": "Sign in with a passkey",
   "0bf62ec4a057e34d": "Could not sign in",
   "32597d36fc24d5f2": "Try again, or skip for now.",
   "c97e21dd6897fa79": [
@@ -23271,8 +23211,8 @@
   "66825eec862c9c1c": "Turn on only what you want to try. You can turn any of them off here later.",
   "454bb336dd9f898e": "Go back",
   "0cba1f5dd57f69fe": "I understand",
-  "a94d37b106f629c7": [
-    "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs SubShell Connect: sign in and link this machine in",
+  "6dbf3c23686f9b0b": [
+    "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs SubShell Connect: link this machine in",
     " ",
     {
       "t": "Link",
