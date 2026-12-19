@@ -1,78 +1,79 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeProjectRef } from "@t3tools/client-runtime/environment";
 import {
-  BOARD_COLUMNS,
   type BoardCard,
   type BoardCardId,
-  type BoardColumn,
   type EnvironmentId,
   type ProjectId,
+  repositoryGroupingKeyOf,
 } from "@t3tools/contracts";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { AsyncResult } from "effect/reactivity";
-import { msg, T, useGT, useMessages } from "gt-react";
-import {
-  BotIcon,
-  CircleCheckIcon,
-  EllipsisIcon,
-  KanbanIcon,
-  MessageSquarePlusIcon,
-} from "lucide-react";
-
-import { IssueGlyph } from "~/components/issue/issuePresentation";
-import { RefreshIcon } from "~/components/ui/refresh-icon";
-import { useIssuesSupported } from "~/state/environments";
-import { useRef, useState, type DragEvent, type FormEvent } from "react";
+import { T, useGT } from "gt-react";
+import { KanbanIcon, UsersIcon } from "lucide-react";
+import { useState } from "react";
 
 import { AppRouteModal, AppRouteModalClose } from "~/components/AppRouteModal";
-import { resolveThreadStatusPill } from "~/components/Sidebar.logic";
 import { Button } from "~/components/ui/button";
-import { Input } from "~/components/ui/input";
-import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "~/components/ui/menu";
-import { ScrollArea } from "~/components/ui/scroll-area";
+import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
   Select,
   SelectItem,
   SelectPopup,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select";
-import { Textarea } from "~/components/ui/textarea";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
-import { cn } from "~/lib/utils";
+import { useIssuesSupported } from "~/state/environments";
+import { useProjects } from "~/state/entities";
 import { serverEnvironment } from "~/state/server";
-import { useProjects, useQuietThreadShell } from "~/state/entities";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { buildThreadRouteParams } from "~/threadRoutes";
+import { useTeamSession, useTeams } from "~/team/teamState";
 
-import { boardPromptForCard, insertBeforeId } from "./board.logic";
+import { boardPromptForCard } from "./board.logic";
+import { BoardColumns, type BoardItem, type BoardItemActions } from "./BoardColumns";
+import { TeamBoard } from "./TeamBoard";
+import { ThreadStatusLink } from "./ThreadStatusLink";
 
-const COLUMN_LABELS: Record<BoardColumn, string> = {
-  ideas: msg("Ideas"),
-  todo: msg("To do"),
-  in_progress: msg("In progress"),
-  review: msg("Review"),
-  done: msg("Done"),
-};
-
-const CARD_DRAG_TYPE = "application/x-subshell-board-card";
+const LOCAL_SOURCE = "local";
 
 export function BoardPage() {
   const gt = useGT();
   const search = useSearch({ from: "/_chat/board" });
   const navigate = useNavigate({ from: "/board" });
+  const session = useTeamSession();
+  const teams = useTeams(session);
   const projects = useProjects().filter((project) => !project.archivedAt && !project.isScratch);
   const project =
     projects.find(
       (candidate) =>
         candidate.environmentId === search.environmentId && candidate.id === search.projectId,
     ) ?? projects[0];
+  const team = teams.teams.find((candidate) => candidate.id === search.team) ?? null;
+  const repoKey = project?.repositoryIdentity
+    ? repositoryGroupingKeyOf(project.repositoryIdentity)
+    : null;
 
   const selectProject = (key: string | null) => {
     const next = projects.find((candidate) => projectKey(candidate) === key);
     if (next === undefined) return;
     void navigate({
-      search: { environmentId: next.environmentId, projectId: next.id },
+      search: (previous) => ({
+        ...previous,
+        environmentId: next.environmentId,
+        projectId: next.id,
+      }),
+      replace: true,
+    });
+  };
+  const selectSource = (source: string | null) => {
+    if (source === null) return;
+    void navigate({
+      search: (previous) => {
+        const { team: _team, ...rest } = previous;
+        return source === LOCAL_SOURCE ? rest : { ...rest, team: source };
+      },
       replace: true,
     });
   };
@@ -103,20 +104,65 @@ export function BoardPage() {
               </SelectPopup>
             </Select>
           ) : null}
+          {session ? (
+            <Select value={team?.id ?? LOCAL_SOURCE} onValueChange={selectSource}>
+              <SelectTrigger aria-label={gt`Whose board`} className="w-44" size="xs">
+                <SelectValue>{team ? team.name : gt`Only me`}</SelectValue>
+              </SelectTrigger>
+              <SelectPopup>
+                <SelectItem value={LOCAL_SOURCE} label={gt`Only me`}>
+                  <T>Only me</T>
+                </SelectItem>
+                {teams.teams.length > 0 ? <SelectSeparator /> : null}
+                {teams.teams.map((candidate) => (
+                  <SelectItem key={candidate.id} value={candidate.id} label={candidate.name}>
+                    {candidate.name}
+                  </SelectItem>
+                ))}
+              </SelectPopup>
+            </Select>
+          ) : null}
           <div className="flex-1" />
+          <Button
+            size="compact"
+            variant="ghost-muted"
+            onClick={() => void navigate({ to: "/team" })}
+          >
+            <UsersIcon />
+            <T>Teams</T>
+          </Button>
           <AppRouteModalClose />
         </header>
-        {project ? (
+        {!project ? (
+          <p className="p-6 text-muted-foreground text-sm">
+            <T>Add a project to start a board.</T>
+          </p>
+        ) : team && session ? (
+          repoKey ? (
+            <TeamBoard
+              key={`${team.id}:${projectKey(project)}`}
+              session={session}
+              teamId={team.id}
+              repoKey={repoKey}
+              environmentId={project.environmentId}
+              projectId={project.id}
+              capture={search.capture === true}
+            />
+          ) : (
+            <p className="p-6 text-muted-foreground text-sm">
+              <T>
+                This project has no Git remote, so it cannot share a board. Push it to GitHub or
+                another host first.
+              </T>
+            </p>
+          )
+        ) : (
           <ProjectBoard
             key={projectKey(project)}
             environmentId={project.environmentId}
             projectId={project.id}
             capture={search.capture === true}
           />
-        ) : (
-          <p className="p-6 text-muted-foreground text-sm">
-            <T>Add a project to start a board.</T>
-          </p>
         )}
       </div>
     </AppRouteModal>
@@ -147,7 +193,6 @@ function ProjectBoard({
   });
   const issuesSupported = useIssuesSupported();
   const newThread = useNewThreadHandler();
-  const [dragging, setDragging] = useState<BoardCardId | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [syncNote, setSyncNote] = useState<string | null>(null);
 
@@ -174,15 +219,22 @@ function ProjectBoard({
       </p>
     );
   }
-  const columns = new Map<BoardColumn, BoardCard[]>(BOARD_COLUMNS.map((column) => [column, []]));
-  for (const card of data.cards) columns.get(card.column)?.push(card);
-
-  const move = (id: BoardCardId, column: BoardColumn, beforeId: BoardCardId | null) =>
-    void update({ environmentId, input: { id, column, beforeId } });
+  const byId = new Map(data.cards.map((card) => [card.id as string, card]));
+  const items: BoardItem[] = data.cards.map((card) => ({
+    id: card.id,
+    column: card.column,
+    title: card.title,
+    body: card.body,
+    issue: card.issue,
+    byAgent: card.createdBy === "agent",
+    linked: card.threadId !== null,
+    claimed: false,
+    claimedByMe: false,
+  }));
 
   const sendToChat = async (card: BoardCard) => {
     const started = await newThread(scopeProjectRef(environmentId, projectId), {
-      prompt: boardPromptForCard(card),
+      prompt: boardPromptForCard({ ...card, localCardId: card.id }),
     });
     if (started === null) return;
     await update({
@@ -191,13 +243,30 @@ function ProjectBoard({
     });
   };
 
-  const actions: CardActions = {
+  const id = (value: string) => value as BoardCardId;
+  const actions: BoardItemActions = {
     canEdit,
-    move,
-    sendToChat: (card) => void sendToChat(card),
-    edit: (id, title, body) => void update({ environmentId, input: { id, title, body } }),
-    unlink: (id) => void update({ environmentId, input: { id, threadId: null } }),
-    remove: (id) => void remove({ environmentId, input: { id } }),
+    move: (cardId, column, beforeId) =>
+      void update({
+        environmentId,
+        input: { id: id(cardId), column, beforeId: beforeId === null ? null : id(beforeId) },
+      }),
+    sendToChat: (item) => {
+      const card = byId.get(item.id);
+      if (card) void sendToChat(card);
+    },
+    edit: (cardId, title, body) =>
+      void update({ environmentId, input: { id: id(cardId), title, body } }),
+    unlink: (cardId) => void update({ environmentId, input: { id: id(cardId), threadId: null } }),
+    remove: (cardId) => void remove({ environmentId, input: { id: id(cardId) } }),
+    claim: null,
+    release: null,
+    renderStatus: (item) => {
+      const threadId = byId.get(item.id)?.threadId;
+      return threadId ? (
+        <ThreadStatusLink environmentId={environmentId} threadId={threadId} />
+      ) : null;
+    },
   };
 
   return (
@@ -216,322 +285,12 @@ function ProjectBoard({
           </Button>
         </div>
       ) : null}
-      <ScrollArea className="min-h-0 flex-1" scrollbarGutter>
-        <div className="flex min-h-full gap-3 p-4">
-          {BOARD_COLUMNS.map((column) => (
-            <BoardColumnView
-              key={column}
-              column={column}
-              cards={columns.get(column) ?? []}
-              environmentId={environmentId}
-              dragging={dragging}
-              setDragging={setDragging}
-              actions={actions}
-              onCapture={
-                column === "ideas" && canEdit
-                  ? (title) => void create({ environmentId, input: { projectId, title } })
-                  : null
-              }
-              autoFocusCapture={capture}
-            />
-          ))}
-        </div>
-      </ScrollArea>
-    </>
-  );
-}
-
-interface CardActions {
-  readonly canEdit: boolean;
-  readonly move: (id: BoardCardId, column: BoardColumn, beforeId: BoardCardId | null) => void;
-  readonly sendToChat: (card: BoardCard) => void;
-  readonly edit: (id: BoardCardId, title: string, body: string) => void;
-  readonly unlink: (id: BoardCardId) => void;
-  readonly remove: (id: BoardCardId) => void;
-}
-
-function BoardColumnView({
-  column,
-  cards,
-  environmentId,
-  dragging,
-  setDragging,
-  actions,
-  onCapture,
-  autoFocusCapture,
-}: {
-  readonly column: BoardColumn;
-  readonly cards: ReadonlyArray<BoardCard>;
-  readonly environmentId: EnvironmentId;
-  readonly dragging: BoardCardId | null;
-  readonly setDragging: (id: BoardCardId | null) => void;
-  readonly actions: CardActions;
-  readonly onCapture: ((title: string) => void) | null;
-  readonly autoFocusCapture: boolean;
-}) {
-  const m = useMessages();
-  const gt = useGT();
-  const [dropBefore, setDropBefore] = useState<BoardCardId | null | undefined>(undefined);
-  const listRef = useRef<HTMLDivElement>(null);
-
-  const onDragOver = (event: DragEvent<HTMLDivElement>) => {
-    if (dragging === null || !actions.canEdit) return;
-    event.preventDefault();
-    const elements = [...(listRef.current?.querySelectorAll<HTMLElement>("[data-card-id]") ?? [])];
-    setDropBefore(
-      insertBeforeId(
-        elements.map((element) => {
-          const rect = element.getBoundingClientRect();
-          return { id: element.dataset.cardId as BoardCardId, midY: rect.top + rect.height / 2 };
-        }),
-        event.clientY,
-      ),
-    );
-  };
-
-  const onDrop = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const id = event.dataTransfer.getData(CARD_DRAG_TYPE) as BoardCardId;
-    const before = dropBefore ?? null;
-    setDropBefore(undefined);
-    setDragging(null);
-    if (id && before !== id) actions.move(id, column, before);
-  };
-
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const input = event.currentTarget.elements.namedItem("title") as HTMLInputElement;
-    const title = input.value.trim();
-    if (title === "" || onCapture === null) return;
-    onCapture(title.slice(0, 200));
-    input.value = "";
-  };
-
-  return (
-    <section
-      aria-label={m(COLUMN_LABELS[column])}
-      className={cn(
-        "flex min-w-52 flex-1 basis-0 flex-col rounded-xl bg-muted/40 p-2",
-        dropBefore !== undefined && "ring-1 ring-ring/40",
-      )}
-      onDragOver={onDragOver}
-      onDragLeave={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setDropBefore(undefined);
-        }
-      }}
-      onDrop={onDrop}
-    >
-      <h2 className="flex items-center justify-between px-1.5 pb-2 font-medium text-muted-foreground text-xs">
-        <span>{m(COLUMN_LABELS[column])}</span>
-        <span className="tabular-nums">{cards.length}</span>
-      </h2>
-      {onCapture ? (
-        <form onSubmit={submit} className="pb-2">
-          <Input
-            name="title"
-            size="sm"
-            maxLength={200}
-            autoFocus={autoFocusCapture}
-            placeholder={gt`Capture an idea…`}
-            aria-label={gt`New idea`}
-          />
-        </form>
-      ) : null}
-      <div ref={listRef} className="flex flex-col gap-2">
-        {cards.map((card) => (
-          <div key={card.id}>
-            {dropBefore === card.id ? <DropMarker /> : null}
-            <BoardCardView
-              card={card}
-              environmentId={environmentId}
-              actions={actions}
-              onDragStart={() => setDragging(card.id)}
-              onDragEnd={() => {
-                setDragging(null);
-                setDropBefore(undefined);
-              }}
-            />
-          </div>
-        ))}
-        {dropBefore === null ? <DropMarker /> : null}
-      </div>
-    </section>
-  );
-}
-
-function DropMarker() {
-  return <div className="mb-2 h-0.5 rounded-full bg-primary" aria-hidden />;
-}
-
-function BoardCardView({
-  card,
-  environmentId,
-  actions,
-  onDragStart,
-  onDragEnd,
-}: {
-  readonly card: BoardCard;
-  readonly environmentId: EnvironmentId;
-  readonly actions: CardActions;
-  readonly onDragStart: () => void;
-  readonly onDragEnd: () => void;
-}) {
-  const gt = useGT();
-  const m = useMessages();
-  const [editing, setEditing] = useState(false);
-
-  if (editing) {
-    return (
-      <form
-        data-card-id={card.id}
-        className="flex flex-col gap-2 rounded-lg border bg-background p-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const form = event.currentTarget.elements;
-          const title = (form.namedItem("title") as HTMLInputElement).value.trim();
-          const body = (form.namedItem("body") as HTMLTextAreaElement).value;
-          if (title !== "") actions.edit(card.id, title.slice(0, 200), body);
-          setEditing(false);
-        }}
-      >
-        <Input name="title" size="sm" defaultValue={card.title} maxLength={200} autoFocus />
-        <Textarea name="body" defaultValue={card.body} placeholder={gt`Details for the agent`} />
-        <div className="flex justify-end gap-1">
-          <Button type="button" size="compact" variant="ghost" onClick={() => setEditing(false)}>
-            <T>Cancel</T>
-          </Button>
-          <Button type="submit" size="compact">
-            <T>Save</T>
-          </Button>
-        </div>
-      </form>
-    );
-  }
-
-  return (
-    <article
-      data-card-id={card.id}
-      draggable={actions.canEdit}
-      onDragStart={(event) => {
-        event.dataTransfer.setData(CARD_DRAG_TYPE, card.id);
-        event.dataTransfer.effectAllowed = "move";
-        onDragStart();
-      }}
-      onDragEnd={onDragEnd}
-      className="flex flex-col gap-1.5 rounded-lg border bg-background p-2.5 shadow-xs/5"
-    >
-      <div className="flex items-start gap-1.5">
-        <p className="min-w-0 flex-1 break-words text-sm">{card.title}</p>
-        {actions.canEdit ? (
-          <Menu>
-            <MenuTrigger
-              render={<Button size="icon-xs" variant="ghost-muted" />}
-              aria-label={gt`Card actions`}
-            >
-              <EllipsisIcon />
-            </MenuTrigger>
-            <MenuPopup align="end">
-              <MenuItem onClick={() => actions.sendToChat(card)}>
-                <T>Send to chat</T>
-              </MenuItem>
-              <MenuItem onClick={() => setEditing(true)}>
-                <T>Edit</T>
-              </MenuItem>
-              <MenuSeparator />
-              {BOARD_COLUMNS.filter((column) => column !== card.column).map((column) => (
-                <MenuItem key={column} onClick={() => actions.move(card.id, column, null)}>
-                  {gt`Move to ${{ column: m(COLUMN_LABELS[column]) }}`}
-                </MenuItem>
-              ))}
-              <MenuSeparator />
-              {card.threadId !== null ? (
-                <MenuItem onClick={() => actions.unlink(card.id)}>
-                  <T>Unlink thread</T>
-                </MenuItem>
-              ) : null}
-              <MenuItem variant="destructive" onClick={() => actions.remove(card.id)}>
-                <T>Delete</T>
-              </MenuItem>
-            </MenuPopup>
-          </Menu>
-        ) : null}
-      </div>
-      {card.body ? (
-        <p className="line-clamp-3 whitespace-pre-wrap break-words text-muted-foreground text-xs">
-          {card.body}
-        </p>
-      ) : null}
-      <div className="flex items-center gap-2 text-muted-foreground text-xs">
-        {card.issue ? (
-          <a
-            href={card.issue.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 tabular-nums hover:text-foreground hover:underline"
-          >
-            {card.issue.state === "closed" ? (
-              <CircleCheckIcon className="size-3" aria-hidden />
-            ) : (
-              <IssueGlyph.issue className="size-3" aria-hidden />
-            )}
-            {card.issue.displayKey}
-          </a>
-        ) : null}
-        {card.createdBy === "agent" ? (
-          <span className="inline-flex items-center gap-1">
-            <BotIcon className="size-3" aria-hidden />
-            <T>Agent</T>
-          </span>
-        ) : null}
-        <div className="flex-1" />
-        {card.threadId !== null ? (
-          <CardThreadStatus environmentId={environmentId} card={card} />
-        ) : actions.canEdit && card.column !== "done" ? (
-          <Button size="compact" variant="ghost-muted" onClick={() => actions.sendToChat(card)}>
-            <MessageSquarePlusIcon />
-            <T>Send to chat</T>
-          </Button>
-        ) : null}
-      </div>
-    </article>
-  );
-}
-
-function CardThreadStatus({
-  environmentId,
-  card,
-}: {
-  readonly environmentId: EnvironmentId;
-  readonly card: BoardCard;
-}) {
-  const m = useMessages();
-  const gt = useGT();
-  const navigate = useNavigate();
-  const ref = card.threadId === null ? null : scopeThreadRef(environmentId, card.threadId);
-  const thread = useQuietThreadShell(ref);
-  if (ref === null) return null;
-  if (thread === null) {
-    return <span>{gt`Not started`}</span>;
-  }
-  const pill = resolveThreadStatusPill({ thread });
-  const label = pill ? m(pill.label) : gt`Idle`;
-  return (
-    <button
-      type="button"
-      className={cn(
-        "inline-flex max-w-36 items-center gap-1.5 truncate rounded-sm hover:underline",
-        pill?.colorClass,
-      )}
-      aria-label={`${label}: ${thread.title}`}
-      onClick={() =>
-        void navigate({ to: "/$environmentId/$threadId", params: buildThreadRouteParams(ref) })
-      }
-    >
-      <span
-        className={cn("size-1.5 shrink-0 rounded-full", pill?.dotClass ?? "bg-muted-foreground")}
+      <BoardColumns
+        items={items}
+        actions={actions}
+        onCapture={(title) => void create({ environmentId, input: { projectId, title } })}
+        autoFocusCapture={capture}
       />
-      <span className="truncate">{label}</span>
-    </button>
+    </>
   );
 }
