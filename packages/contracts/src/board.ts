@@ -23,7 +23,7 @@ export type BoardRole = typeof BoardRole.Type;
 export const BOARD_ROLES: ReadonlyArray<BoardRole> = BoardRole.literals;
 
 /** Enough for a real plan; a card waiting on more than this should be split. */
-export const BOARD_MAX_DEPENDENCIES = 20;
+const BOARD_MAX_DEPENDENCIES = 20;
 const DependsOn = Schema.Array(BoardCardId).check(Schema.isMaxLength(BOARD_MAX_DEPENDENCIES));
 
 const CardTitle = TrimmedNonEmptyString.check(Schema.isMaxLength(200));
@@ -115,10 +115,10 @@ export const BoardUpdateCardInput = Schema.Struct({
 });
 export type BoardUpdateCardInput = typeof BoardUpdateCardInput.Type;
 
-export const BOARD_PLAN_MAX_TASKS = 30;
+const BOARD_PLAN_MAX_TASKS = 30;
 
 /** One task of a plan. `key` names it within the plan so other tasks can depend on it. */
-export const BoardPlanTask = Schema.Struct({
+const BoardPlanTask = Schema.Struct({
   key: TrimmedNonEmptyString.check(Schema.isMaxLength(40)),
   title: CardTitle,
   body: Schema.optional(CardBody),
@@ -128,7 +128,6 @@ export const BoardPlanTask = Schema.Struct({
     Schema.Array(TrimmedNonEmptyString).check(Schema.isMaxLength(BOARD_MAX_DEPENDENCIES)),
   ),
 });
-export type BoardPlanTask = typeof BoardPlanTask.Type;
 
 export const BoardPlanInput = Schema.Struct({
   projectId: ProjectId,

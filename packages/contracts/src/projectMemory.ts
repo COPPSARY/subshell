@@ -25,7 +25,7 @@ export const MEMORY_KINDS: ReadonlyArray<MemoryKind> = MemoryKind.literals;
 
 export const MEMORY_TITLE_MAX = 200;
 export const MEMORY_BODY_MAX = 4_000;
-export const MEMORY_TAGS_MAX = 8;
+const MEMORY_TAGS_MAX = 8;
 
 const EntryTitle = TrimmedNonEmptyString.check(Schema.isMaxLength(MEMORY_TITLE_MAX));
 const EntryBody = TrimmedNonEmptyString.check(Schema.isMaxLength(MEMORY_BODY_MAX));

@@ -133,9 +133,7 @@ const decodeDependsOn = Schema.decodeEffect(DependsOnJson);
 const encodeDependsOn = (ids: ReadonlyArray<BoardCardId>) => JSON.stringify([...new Set(ids)]);
 
 /** A card that, by following `dependsOn`, leads back to itself, or `null` when there is none. */
-export function findDependencyCycle(
-  edges: ReadonlyMap<string, ReadonlyArray<string>>,
-): string | null {
+function findDependencyCycle(edges: ReadonlyMap<string, ReadonlyArray<string>>): string | null {
   const state = new Map<string, "visiting" | "done">();
   const visit = (id: string): string | null => {
     const seen = state.get(id);

@@ -73,7 +73,7 @@ const words = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? 
  * Ranks entries by how many query words they contain, weighting a title or tag hit above a body
  * hit. Entries that match no word are left out.
  */
-export function rankMemoryEntries(
+function rankMemoryEntries(
   entries: ReadonlyArray<MemoryEntry>,
   query: string,
   limit = SEARCH_LIMIT,
