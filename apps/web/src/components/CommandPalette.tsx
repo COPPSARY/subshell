@@ -68,6 +68,7 @@ import {
   BugIcon,
   ChartNoAxesColumnIcon,
   KanbanIcon,
+  UsersIcon,
   LightbulbIcon,
   CheckIcon,
   ChevronRightIcon,
@@ -2117,6 +2118,17 @@ function OpenCommandPaletteDialog(props: {
     icon: <LightbulbIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
       await navigate({ to: "/board", search: { ...boardSearch, capture: true } });
+    },
+  });
+
+  actionItems.push({
+    kind: "action",
+    value: "action:team",
+    searchTerms: ["team", "teams", "invite", "members", "workspace", "collaborate", "share board"],
+    title: gt`Open teams`,
+    icon: <UsersIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/team" });
     },
   });
 
