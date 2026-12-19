@@ -34,6 +34,8 @@
     "@pierre/trees": "catalog:",
     "@pierre/words": "file:deps/pierre-words-0.2.2-t3.8-5c62bf54.tgz",
     "@supabase/auth-js": "catalog:",
+    "@supabase/postgrest-js": "catalog:",
+    "@supabase/realtime-js": "catalog:",
     "@t3tools/client-runtime": "workspace:*",
     "@t3tools/contracts": "workspace:*",
     "@t3tools/provider-core": "workspace:*",

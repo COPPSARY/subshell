@@ -51,6 +51,23 @@ const migrate = Effect.gen(function* () {
         appliedCount++;
       }
 
+      // Tables apps read with the person's own session; their migrations set their own grants
+      // and row-level security, and the relay lockdown below never touches them.
+      const clientDir = path.join(import.meta.dirname, "..", "migrations", "supabase");
+      for (const name of (yield* fs.readDirectory(clientDir)).toSorted()) {
+        const key = `supabase/${name}`;
+        const file = path.join(clientDir, name, "migration.sql");
+        if (applied.has(key) || !(yield* fs.exists(file))) continue;
+        for (const statement of (yield* fs.readFileString(file)).split(
+          "--> statement-breakpoint",
+        )) {
+          if (statement.trim()) yield* sql.unsafe(statement);
+        }
+        yield* sql`INSERT INTO relay_migrations (name) VALUES (${key})`;
+        yield* Console.log(`applied ${key}`);
+        appliedCount++;
+      }
+
       if (Option.isSome(runtimePassword)) {
         yield* sql.unsafe(`DO $$ BEGIN
           IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${RUNTIME_ROLE}') THEN

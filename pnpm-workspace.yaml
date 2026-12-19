@@ -46,6 +46,8 @@ catalog:
   "@clerk/react": 6.22.1
   "@clerk/shared": 4.53.3
   "@supabase/auth-js": 2.120.0
+  "@supabase/postgrest-js": 2.120.0
+  "@supabase/realtime-js": 2.120.0
   "@cloudflare/workers-types": 5.20261129.1
   "@distilled.cloud/axiom": 1.0.0-rc.23
   # Must match the version alchemy depends on: the relay overrides its
