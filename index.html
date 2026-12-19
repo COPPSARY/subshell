@@ -67,7 +67,12 @@ header nav a:hover,footer a:hover,.fine a:hover{color:var(--ink)}
 
 .feats{border-top:1px solid var(--line);padding-block:clamp(72px,10vw,128px)}
 .lead{max-width:620px;margin-top:18px}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,60px)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:28px}
+.group{margin-top:clamp(56px,7vw,96px)}
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px;align-items:end;padding-top:28px;border-top:1px solid var(--line)}
+.ghead small{grid-column:1/-1;color:var(--lit);font-size:14px;font-weight:500;letter-spacing:.02em}
+.ghead h3{font-size:clamp(24px,3vw,36px);line-height:1.1;letter-spacing:-.035em}
+.ghead p{max-width:460px}
 .card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:radial-gradient(90% 80% at var(--gx,50%) -10%,#12694699,#0a2a1e66 45%,transparent 75%),#0b0d0d;transition:border-color .25s}
 .card:hover{border-color:#2f6b52}
 .w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.w6{grid-column:span 6}
@@ -136,9 +141,9 @@ footer{border-top:1px solid var(--line);color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:28px}
 footer .wrap>:first-child{margin-right:auto;display:flex;align-items:center;gap:10px}
 footer small{flex-basis:100%;font-size:14px}
-@media(max-width:1000px){.w2{grid-column:span 3}.w3,.w4,.w6{grid-column:span 6}.side{display:flex}.side .art{order:0;height:auto;padding-bottom:20px}.side .cap{align-self:auto;padding-block:8px 24px}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.w2{grid-column:span 3}.w2:nth-last-child(1 of .w2):nth-child(odd of .w2){grid-column:span 6}.w4,.w6{grid-column:span 6}.side{display:flex}.side .art{order:0;height:auto;padding-bottom:20px}.side .cap{align-self:auto;padding-block:8px 24px}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){header nav{display:none}.stage{border-radius:18px}.cols{grid-template-columns:minmax(0,1fr)}.cols ul+ul{border-left:0;border-top:1px solid var(--line)}.works{gap:18px 24px}}
-@media(max-width:720px){.w2{grid-column:span 6}.art{padding:22px 18px 0}.cap{padding:16px 18px 22px}.split{grid-template-columns:minmax(0,1fr)}.w4 .art,.side .art{height:auto;padding-bottom:26px;-webkit-mask:none;mask:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles span{padding:0 14px}.road{grid-template-columns:minmax(0,1fr)}.kanban{grid-template-columns:repeat(3,minmax(0,1fr))}.kanban>div:nth-child(n+4){display:none}.kanban>div{padding:8px}}
+@media(max-width:720px){.w2,.w3{grid-column:span 6}.ghead{grid-template-columns:minmax(0,1fr)}.art{padding:22px 18px 0}.cap{padding:16px 18px 22px}.split{grid-template-columns:minmax(0,1fr)}.w4 .art,.side .art{height:auto;padding-bottom:26px;-webkit-mask:none;mask:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles span{padding:0 14px}.road{grid-template-columns:minmax(0,1fr)}.kanban{grid-template-columns:repeat(3,minmax(0,1fr))}.kanban>div:nth-child(n+4){display:none}.kanban>div{padding:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -191,7 +196,9 @@ footer small{flex-basis:100%;font-size:14px}
     <div class="wrap">
       <h2>What you get today.</h2>
       <p class="lead">All of this is in SubShell, available now for Windows.</p>
-      <div class="bento">
+      <div class="group">
+        <div class="ghead"><small>01 · Plan</small><h3>Plan the work together.</h3><p>Collect ideas and issues on one board, share it with your team and decide who takes what.</p></div>
+        <div class="bento">
         <article class="card w4">
           <div class="art" aria-hidden="true"><div class="kanban">
             <div><h4>Ideas</h4><span>Dark mode</span><span>Export to CSV</span></div>
@@ -206,18 +213,19 @@ footer small{flex-basis:100%;font-size:14px}
           <div class="art" aria-hidden="true"><ul class="ui"><li class="on"><i class="av" style="--c:#3be39a">S</i><span>Sokha</span><em>Working</em></li><li><i class="av" style="--c:#8b95f0">D</i><span>Dara</span><em>Waiting</em></li><li><i class="av" style="--c:#f6b84e">B</i><span>Bopha</span><em>Done</em></li><li class="wait"><svg aria-hidden="true"><use href="#i-Plus"/></svg><span>Invite by Google email</span></li></ul></div>
           <div class="cap"><svg aria-hidden="true"><use href="#i-Users"/></svg><div><h3>Teams.</h3> <p>Sign in with Google and invite your team. Everyone on the same repo shares one live board, claims cards and sends them to their own AI.</p></div></div>
         </article>
-        <article class="card w2">
+        <article class="card w3">
           <div class="art" aria-hidden="true"><ul class="ui"><li class="head wait"><svg aria-hidden="true"><use href="#b-github"/></svg><span>Sync issues</span></li><li class="on"><span class="ok"><svg aria-hidden="true"><use href="#i-CircleDot"/></svg></span><span>#12 Login fails on Safari</span><em>To do</em></li><li><span class="ok"><svg aria-hidden="true"><use href="#i-CircleDot"/></svg></span><span>#15 Order emails</span><em>To do</em></li><li><span class="wait"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></span><span>#9 Onboarding copy</span><em>Done</em></li></ul></div>
           <div class="cap"><svg aria-hidden="true"><use href="#i-CircleDot"/></svg><div><h3>Issues on the board.</h3> <p>Pull your GitHub issues onto the board. Open ones land in To do, closed ones in Done, each linked to its issue.</p></div></div>
         </article>
-        <article class="card w2">
+        <article class="card w3">
           <div class="art" aria-hidden="true"><ul class="steps"><li><b class="wait"><svg aria-hidden="true"><use href="#i-Send"/></svg></b><span>Send to chat</span></li><li><b class="live"></b><span>In progress · Working</span></li><li><b class="ok"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></b><span>Completed</span></li></ul></div>
           <div class="cap"><svg aria-hidden="true"><use href="#i-Send"/></svg><div><h3>Send to chat.</h3> <p>Turn a card into a new chat in one click. The card moves to In progress and shows the chat's live status.</p></div></div>
         </article>
-        <article class="card w2">
-          <div class="art" aria-hidden="true"><ul class="ui"><li><svg aria-hidden="true"><use href="#i-Bot"/></svg><span>Saved: checkout tests</span><em>To do</em></li><li><svg aria-hidden="true"><use href="#i-Bot"/></svg><span>Saved: update docs</span><em>To do</em></li><li class="on"><svg aria-hidden="true"><use href="#i-Bot"/></svg><span>Moved: checkout</span><em>Review</em></li></ul></div>
-          <div class="cap"><svg aria-hidden="true"><use href="#i-Bot"/></svg><div><h3>Agents keep it current.</h3> <p>While they work, agents save to-dos to the board and move cards, like to Review when they finish.</p></div></div>
-        </article>
+        </div>
+      </div>
+      <div class="group">
+        <div class="ghead"><small>02 · Build</small><h3>Agents do the work, side by side.</h3><p>Any card can go to any coding agent, each in its own worktree, with a browser and terminals to check its work.</p></div>
+        <div class="bento">
         <article class="card w4">
           <div class="art" aria-hidden="true"><div class="graph"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 18V50M50 34H18V50M50 34H82V50M18 60V72H50V84M82 60V72H50V84M50 60V84"/></svg><span style="left:50%;top:14%"><svg aria-hidden="true"><use href="#i-Network"/></svg>Your thread</span><span style="left:18%;top:50%"><svg aria-hidden="true"><use href="#b-claude"/></svg>Research</span><span style="left:50%;top:50%"><svg aria-hidden="true"><use href="#b-codex"/></svg>Build</span><span style="left:82%;top:50%"><svg aria-hidden="true"><use href="#b-kiro"/></svg>Review</span><span class="hot" style="left:50%;top:86%"><svg aria-hidden="true"><use href="#i-Check"/></svg>Results back</span></div></div>
           <div class="cap"><svg aria-hidden="true"><use href="#i-Network"/></svg><div><h3>Parallel agents.</h3> <p>An agent can hand tasks to other agents on any model, in their own worktree or on another machine, and gets woken when they finish.</p></div></div>
@@ -227,6 +235,23 @@ footer small{flex-basis:100%;font-size:14px}
           <div class="cap"><svg aria-hidden="true"><use href="#i-GitBranch"/></svg><div><h3>A worktree each.</h3> <p>Threads get isolated Git worktrees, with automatic cleanup that never touches unsaved work.</p></div></div>
         </article>
         <article class="card w2">
+          <div class="art" aria-hidden="true"><div class="ui web"><div class="bar"><i></i><i></i><i></i><span>localhost:3000/checkout</span></div><div class="form"><span>4242 4242 4242 4242</span><span>12 / 28</span><strong>Pay now<svg aria-hidden="true"><use href="#i-MousePointer2"/></svg></strong></div></div></div>
+          <div class="cap"><svg aria-hidden="true"><use href="#i-Globe"/></svg><div><h3>Built-in browser.</h3> <p>Agents open your dev server, click, type and take screenshots. You can annotate and record.</p></div></div>
+        </article>
+        <article class="card w2">
+          <div class="art" aria-hidden="true"><ul class="ui"><li><b class="ok"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></b><span>Setup</span><em>pnpm install</em></li><li class="on"><b class="live"></b><span>Dev server</span><em>:3000</em></li><li><b class="ok"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></b><span>Test</span><em>pnpm test</em></li><li><svg aria-hidden="true"><use href="#i-Terminal"/></svg><span>Terminal</span><em>2 open</em></li></ul></div>
+          <div class="cap"><svg aria-hidden="true"><use href="#i-Terminal"/></svg><div><h3>Terminals and project scripts.</h3> <p>Setup, dev and test scripts run per worktree, and running servers are found for you.</p></div></div>
+        </article>
+        <article class="card w2">
+          <div class="art" aria-hidden="true"><ul class="ui"><li><svg aria-hidden="true"><use href="#i-Bot"/></svg><span>Saved: checkout tests</span><em>To do</em></li><li><svg aria-hidden="true"><use href="#i-Bot"/></svg><span>Saved: update docs</span><em>To do</em></li><li class="on"><svg aria-hidden="true"><use href="#i-Bot"/></svg><span>Moved: checkout</span><em>Review</em></li></ul></div>
+          <div class="cap"><svg aria-hidden="true"><use href="#i-Bot"/></svg><div><h3>Agents keep it current.</h3> <p>While they work, agents save to-dos to the board and move cards, like to Review when they finish.</p></div></div>
+        </article>
+        </div>
+      </div>
+      <div class="group">
+        <div class="ghead"><small>03 · Ship</small><h3>Review, merge and keep it green.</h3><p>Diffs, pull requests and checks in one place, with agents that fix what breaks.</p></div>
+        <div class="bento">
+        <article class="card w2">
           <div class="art" aria-hidden="true"><div class="ui diff"><p><span>checkout.ts</span></p><p class="del">− const total = cart.sum()</p><p class="add">+ const total = cart.sum() + tax</p><p class="add">+ await stripe.charge(total)</p><p><span>3 commits · ready to merge</span></p></div></div>
           <div class="cap"><svg aria-hidden="true"><use href="#i-GitPullRequest"/></svg><div><h3>Git and pull requests.</h3> <p>Diffs per turn, commit, push, open, review and merge PRs on GitHub, GitLab, Bitbucket, Azure DevOps and more.</p></div></div>
         </article>
@@ -235,30 +260,29 @@ footer small{flex-basis:100%;font-size:14px}
           <div class="cap"><svg aria-hidden="true"><use href="#i-Eye"/></svg><div><h3>PR babysitting.</h3> <p>Ask an agent to watch a pull request. It wakes on failing checks and new review comments.</p></div></div>
         </article>
         <article class="card w2">
-          <div class="art" aria-hidden="true"><div class="ui web"><div class="bar"><i></i><i></i><i></i><span>localhost:3000/checkout</span></div><div class="form"><span>4242 4242 4242 4242</span><span>12 / 28</span><strong>Pay now<svg aria-hidden="true"><use href="#i-MousePointer2"/></svg></strong></div></div></div>
-          <div class="cap"><svg aria-hidden="true"><use href="#i-Globe"/></svg><div><h3>Built-in browser.</h3> <p>Agents open your dev server, click, type and take screenshots. You can annotate and record.</p></div></div>
-        </article>
-        <article class="card w2">
           <div class="art" aria-hidden="true"><ul class="ui"><li><b class="ok"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></b><span>Triage the issue</span></li><li><b class="ok"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></b><span>Agent writes the fix</span></li><li class="on"><b class="wait"><svg aria-hidden="true"><use href="#i-Hourglass"/></svg></b><span>Waiting for your approval</span></li><li><b class="wait"><svg aria-hidden="true"><use href="#i-CircleDashed"/></svg></b><span>Release</span></li></ul></div>
           <div class="cap"><svg aria-hidden="true"><use href="#i-Workflow"/></svg><div><h3>Workflows.</h3> <p>Durable multi-step pipelines with agents, approvals, schedules and webhooks that survive restarts.</p></div></div>
+        </article>
+        </div>
+      </div>
+      <div class="group">
+        <div class="ghead"><small>04 · Run</small><h3>Your tools, on every machine.</h3><p>Bring your MCP servers and skills, keep an eye on usage, and follow along from any device.</p></div>
+        <div class="bento">
+        <article class="card w2">
+          <div class="art" aria-hidden="true"><div class="tiles two"><span style="--c:#fff"><svg aria-hidden="true"><use href="#b-github"/></svg>GitHub</span><span style="--c:#3fcf8e"><svg aria-hidden="true"><use href="#b-supabase"/></svg>Supabase</span><span style="--c:#ff7262"><svg aria-hidden="true"><use href="#b-figma"/></svg>Figma</span><span style="--c:#8b95f0"><svg aria-hidden="true"><use href="#b-linear"/></svg>Linear</span><span style="--c:#b79cf0"><svg aria-hidden="true"><use href="#b-sentry"/></svg>Sentry</span><span><svg aria-hidden="true"><use href="#i-Plus"/></svg>Yours</span></div></div>
+          <div class="cap"><svg aria-hidden="true"><use href="#i-Plug"/></svg><div><h3>MCP servers and skills.</h3> <p>Add tools once for every agent. Secrets stay in a secret store, and skills can be hidden per machine.</p></div></div>
         </article>
         <article class="card w2">
           <div class="art" aria-hidden="true"><div class="ui"><div class="stat"><span>Last 7 days</span><strong>$41.20</strong></div><div class="bars"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:44%"></i><i style="--h:90%"></i><i style="--h:70%"></i><i style="--h:30%"></i><i style="--h:56%"></i></div></div></div>
           <div class="cap"><svg aria-hidden="true"><use href="#i-Gauge"/></svg><div><h3>Usage and limits.</h3> <p>Tokens, cache hits, estimated cost and subscription limits across every agent and machine.</p></div></div>
         </article>
         <article class="card w2">
-          <div class="art" aria-hidden="true"><div class="tiles two"><span style="--c:#fff"><svg aria-hidden="true"><use href="#b-github"/></svg>GitHub</span><span style="--c:#3fcf8e"><svg aria-hidden="true"><use href="#b-supabase"/></svg>Supabase</span><span style="--c:#ff7262"><svg aria-hidden="true"><use href="#b-figma"/></svg>Figma</span><span style="--c:#8b95f0"><svg aria-hidden="true"><use href="#b-linear"/></svg>Linear</span><span style="--c:#b79cf0"><svg aria-hidden="true"><use href="#b-sentry"/></svg>Sentry</span><span><svg aria-hidden="true"><use href="#i-Plus"/></svg>Yours</span></div></div>
-          <div class="cap"><svg aria-hidden="true"><use href="#i-Plug"/></svg><div><h3>MCP servers and skills.</h3> <p>Add tools once for every agent. Secrets stay in a secret store, and skills can be hidden per machine.</p></div></div>
-        </article>
-        <article class="card w2">
-          <div class="art" aria-hidden="true"><ul class="ui"><li><b class="ok"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></b><span>Setup</span><em>pnpm install</em></li><li class="on"><b class="live"></b><span>Dev server</span><em>:3000</em></li><li><b class="ok"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></b><span>Test</span><em>pnpm test</em></li><li><svg aria-hidden="true"><use href="#i-Terminal"/></svg><span>Terminal</span><em>2 open</em></li></ul></div>
-          <div class="cap"><svg aria-hidden="true"><use href="#i-Terminal"/></svg><div><h3>Terminals and project scripts.</h3> <p>Setup, dev and test scripts run per worktree, and running servers are found for you.</p></div></div>
-        </article>
-        <article class="card w4">
-          <div class="art" aria-hidden="true"><div class="split"><ul class="ui"><li class="on"><svg aria-hidden="true"><use href="#i-Monitor"/></svg><span>Desktop</span><em>Win, macOS, Linux</em></li><li><svg aria-hidden="true"><use href="#i-Globe"/></svg><span>Web</span><em>Any browser</em></li><li><svg aria-hidden="true"><use href="#i-Smartphone"/></svg><span>Mobile</span><em>iOS and Android</em></li></ul><ul class="ui"><li><b class="live"></b><span>Workstation</span><em>4 threads</em></li><li><b class="live"></b><span>Home server</span><em>2 threads</em></li><li><b class="idle"></b><span>Laptop</span><em>Offline</em></li></ul></div></div>
+          <div class="art" aria-hidden="true"><ul class="ui"><li class="on"><svg aria-hidden="true"><use href="#i-Monitor"/></svg><span>Desktop</span><em>Win, macOS, Linux</em></li><li><svg aria-hidden="true"><use href="#i-Globe"/></svg><span>Web</span><em>Any browser</em></li><li><svg aria-hidden="true"><use href="#i-Smartphone"/></svg><span>Mobile</span><em>iOS and Android</em></li><li><b class="live"></b><span>Home server</span><em>2 threads</em></li></ul></div>
           <div class="cap"><svg aria-hidden="true"><use href="#i-MonitorSmartphone"/></svg><div><h3>Everywhere you work.</h3> <p>Connect desktop, web and mobile to any machine over your network or Tailscale, and keep threads going after you close the app.</p></div></div>
         </article>
+        </div>
       </div>
+    </div>
     </div>
   </section>
 
