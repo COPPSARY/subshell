@@ -14403,6 +14403,66 @@
       }
     ]
   ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listou os cartões do quadro ", ["count"], " vez"],
+        "other": ["Listou os cartões do quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou listar os cartões do quadro ", ["count"], " vez"],
+        "other": ["Tentou listar os cartões do quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Adicionou um cartão ao quadro ", ["count"], " vez"],
+        "other": ["Adicionou cartões ao quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou adicionar um cartão ao quadro ", ["count"], " vez"],
+        "other": ["Tentou adicionar cartões ao quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Atualizou um cartão do quadro ", ["count"], " vez"],
+        "other": ["Atualizou cartões do quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou atualizar um cartão do quadro ", ["count"], " vez"],
+        "other": ["Tentou atualizar cartões do quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

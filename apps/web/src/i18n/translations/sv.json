@@ -6660,6 +6660,8 @@
   "6e63446be265174c": "Öppna ärenden",
   "130f094fca6dba1f": "Använd SubShell i en annan app (MCP)",
   "c4a57796810f295b": "Öppna arbetsflöden",
+  "85409ca587990be9": "Öppna tavlan",
+  "43a56ef0f48bf3de": "Anteckna en idé",
   "cb786d50180baabf": "Öppna användning",
   "43bf8f748f083289": "Fokusera nästa område i arbetsytan",
   "b67bb846c01caafa": "Fokusera föregående område i arbetsytan",
@@ -9335,6 +9337,23 @@
   "984c25ffcae69300": "Lägg till backend",
   "08570ee0982df89d": "Parkopplar...",
   "3bbae7c96b6cbfc3": "Öppna app",
+  "016a481c2175139c": "Idéer",
+  "e28620d739dabd57": "Att göra",
+  "9f6c523d5c8281ea": "Pågår",
+  "80eea8bf570080ab": "Granskning",
+  "8bd7c4a230951341": "Tavla",
+  "962ef6f788b3f19c": "Tavlans projekt",
+  "794f843e12bfb3c7": "Det gick inte att läsa in tavlan.",
+  "39341771533db88f": "Läser in tavlan…",
+  "a7cc482525651d5c": "Anteckna en idé…",
+  "1aa8ed6d5ef93be5": "Ny idé",
+  "6758bb9254e55b59": "Detaljer för agenten",
+  "81a8067b4922e7f8": "Kortåtgärder",
+  "21e7e9eb8d7b76c5": ["Flytta till ", ["column"]],
+  "fd0a7c2b18ce228b": "Inte påbörjad",
+  "f1f55521bea76543": "Tavla",
+  "818fd31203b589aa": "Lägg till ett projekt för att starta en tavla.",
+  "eacb44c59caf6df1": "Be AI",
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " min ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " h ", ["minutes"], " min"],
@@ -16701,6 +16720,9 @@
   "d12a179efc5bf053": [["platform"], " inte tillgänglig"],
   "66d57dda38bd60f6": "Inte konfigurerad på den här datorn.",
   "f5b66c481aa3e4df": "Redigera",
+  "eeeb6efeefa936bb": "Koppla bort tråden",
+  "aba29e77e52bca46": "Ta bort",
+  "066217798e6896ad": "Agent",
   "3b20ef0670ae4b0b": "Dator via SSH",
   "121ccffacb6b8c6d": "Expo-simulatorer",
   "130b55a1410a8030": "Simlock-pool (alfa)",
@@ -23521,6 +23543,66 @@
       {
         "one": ["Försökte lista hemskärmswidgetar ", ["count"], " gång"],
         "other": ["Försökte lista hemskärmswidgetar ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listade tavlans kort ", ["count"], " gång"],
+        "other": ["Listade tavlans kort ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte lista tavlans kort ", ["count"], " gång"],
+        "other": ["Försökte lista tavlans kort ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Lade till ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Lade till kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte lägga till ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Försökte lägga till kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Uppdaterade ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Uppdaterade kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte uppdatera ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Försökte uppdatera kort på tavlan ", ["count"], " gånger"]
       }
     ]
   ],

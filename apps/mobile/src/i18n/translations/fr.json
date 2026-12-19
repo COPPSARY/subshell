@@ -14464,6 +14464,66 @@
       }
     ]
   ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Cartes du tableau listées ", ["count"], " fois"],
+        "other": ["Cartes du tableau listées ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de lister les cartes du tableau ", ["count"], " fois"],
+        "other": ["Tentative de lister les cartes du tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Carte ajoutée au tableau ", ["count"], " fois"],
+        "other": ["Cartes ajoutées au tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative d’ajouter une carte au tableau ", ["count"], " fois"],
+        "other": ["Tentative d’ajouter des cartes au tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Carte du tableau mise à jour ", ["count"], " fois"],
+        "other": ["Cartes du tableau mises à jour ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de mettre à jour une carte du tableau ", ["count"], " fois"],
+        "other": ["Tentative de mettre à jour des cartes du tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

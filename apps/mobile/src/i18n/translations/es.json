@@ -14423,6 +14423,66 @@
       }
     ]
   ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listó las tarjetas del tablero ", ["count"], " vez"],
+        "other": ["Listó las tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó listar las tarjetas del tablero ", ["count"], " vez"],
+        "other": ["Intentó listar las tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Añadió una tarjeta al tablero ", ["count"], " vez"],
+        "other": ["Añadió tarjetas al tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó añadir una tarjeta al tablero ", ["count"], " vez"],
+        "other": ["Intentó añadir tarjetas al tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Actualizó una tarjeta del tablero ", ["count"], " vez"],
+        "other": ["Actualizó tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó actualizar una tarjeta del tablero ", ["count"], " vez"],
+        "other": ["Intentó actualizar tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

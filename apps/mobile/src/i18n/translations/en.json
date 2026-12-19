@@ -14186,6 +14186,66 @@
       }
     ]
   ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listed board cards ", ["count"], " time"],
+        "other": ["Listed board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to list board cards ", ["count"], " time"],
+        "other": ["Tried to list board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Added a board card ", ["count"], " time"],
+        "other": ["Added board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to add a board card ", ["count"], " time"],
+        "other": ["Tried to add board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated a board card ", ["count"], " time"],
+        "other": ["Updated board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update a board card ", ["count"], " time"],
+        "other": ["Tried to update board cards ", ["count"], " times"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

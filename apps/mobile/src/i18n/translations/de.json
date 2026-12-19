@@ -14460,6 +14460,66 @@
       }
     ]
   ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Board-Karten ", ["count"], "-mal aufgelistet"],
+        "other": ["Board-Karten ", ["count"], "-mal aufgelistet"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Board-Karten ", ["count"], "-mal aufzulisten"],
+        "other": ["Versucht, Board-Karten ", ["count"], "-mal aufzulisten"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Board-Karte ", ["count"], "-mal hinzugefügt"],
+        "other": ["Board-Karte ", ["count"], "-mal hinzugefügt"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Board-Karten ", ["count"], "-mal hinzuzufügen"],
+        "other": ["Versucht, Board-Karten ", ["count"], "-mal hinzuzufügen"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Board-Karte ", ["count"], "-mal aktualisiert"],
+        "other": ["Board-Karte ", ["count"], "-mal aktualisiert"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Board-Karten ", ["count"], "-mal zu aktualisieren"],
+        "other": ["Versucht, Board-Karten ", ["count"], "-mal zu aktualisieren"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

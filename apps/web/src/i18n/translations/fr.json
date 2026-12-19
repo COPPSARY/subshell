@@ -6764,6 +6764,8 @@
   "6e63446be265174c": "Ouvrir les tickets",
   "130f094fca6dba1f": "Utiliser SubShell dans une autre app (MCP)",
   "c4a57796810f295b": "Ouvrir les workflows",
+  "85409ca587990be9": "Ouvrir le tableau",
+  "43a56ef0f48bf3de": "Noter une idée",
   "cb786d50180baabf": "Ouvrir l’utilisation",
   "43bf8f748f083289": "Activer la zone de travail suivante",
   "b67bb846c01caafa": "Activer la zone de travail précédente",
@@ -9441,6 +9443,23 @@
   "984c25ffcae69300": "Ajouter le backend",
   "08570ee0982df89d": "Appairage...",
   "3bbae7c96b6cbfc3": "Ouvrir l’app",
+  "016a481c2175139c": "Idées",
+  "e28620d739dabd57": "À faire",
+  "9f6c523d5c8281ea": "En cours",
+  "80eea8bf570080ab": "Revue",
+  "8bd7c4a230951341": "Tableau",
+  "962ef6f788b3f19c": "Projet du tableau",
+  "794f843e12bfb3c7": "Impossible de charger le tableau.",
+  "39341771533db88f": "Chargement du tableau…",
+  "a7cc482525651d5c": "Noter une idée…",
+  "1aa8ed6d5ef93be5": "Nouvelle idée",
+  "6758bb9254e55b59": "Détails pour l’agent",
+  "81a8067b4922e7f8": "Actions de la carte",
+  "21e7e9eb8d7b76c5": ["Déplacer vers ", ["column"]],
+  "fd0a7c2b18ce228b": "Pas commencé",
+  "f1f55521bea76543": "Tableau",
+  "818fd31203b589aa": "Ajoutez un projet pour commencer un tableau.",
+  "eacb44c59caf6df1": "Demander à l’IA",
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " min ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " h ", ["minutes"], " min"],
@@ -16869,6 +16888,9 @@
   "d12a179efc5bf053": [["platform"], " non disponible"],
   "66d57dda38bd60f6": "Non configuré sur cette machine.",
   "f5b66c481aa3e4df": "Modifier",
+  "eeeb6efeefa936bb": "Dissocier le fil",
+  "aba29e77e52bca46": "Supprimer",
+  "066217798e6896ad": "Agent",
   "3b20ef0670ae4b0b": "Machine via SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Pool Simlock (alpha)",
@@ -23792,6 +23814,66 @@
       {
         "one": ["Tentative de lister les widgets de l’écran d’accueil ", ["count"], " fois"],
         "other": ["Tentative de lister les widgets de l’écran d’accueil ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Cartes du tableau listées ", ["count"], " fois"],
+        "other": ["Cartes du tableau listées ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de lister les cartes du tableau ", ["count"], " fois"],
+        "other": ["Tentative de lister les cartes du tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Carte ajoutée au tableau ", ["count"], " fois"],
+        "other": ["Cartes ajoutées au tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative d’ajouter une carte au tableau ", ["count"], " fois"],
+        "other": ["Tentative d’ajouter des cartes au tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Carte du tableau mise à jour ", ["count"], " fois"],
+        "other": ["Cartes du tableau mises à jour ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de mettre à jour une carte du tableau ", ["count"], " fois"],
+        "other": ["Tentative de mettre à jour des cartes du tableau ", ["count"], " fois"]
       }
     ]
   ],

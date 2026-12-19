@@ -6587,6 +6587,8 @@
   "6e63446be265174c": "Open issues",
   "130f094fca6dba1f": "Use SubShell in another app (MCP)",
   "c4a57796810f295b": "Open workflows",
+  "85409ca587990be9": "Open board",
+  "43a56ef0f48bf3de": "Capture an idea",
   "cb786d50180baabf": "Open usage",
   "43bf8f748f083289": "Focus Next Workspace Area",
   "b67bb846c01caafa": "Focus Previous Workspace Area",
@@ -9236,6 +9238,23 @@
   "984c25ffcae69300": "Add backend",
   "08570ee0982df89d": "Pairing...",
   "3bbae7c96b6cbfc3": "Open app",
+  "016a481c2175139c": "Ideas",
+  "e28620d739dabd57": "To do",
+  "9f6c523d5c8281ea": "In progress",
+  "80eea8bf570080ab": "Review",
+  "8bd7c4a230951341": "Board",
+  "962ef6f788b3f19c": "Board project",
+  "794f843e12bfb3c7": "Could not load the board.",
+  "39341771533db88f": "Loading board…",
+  "a7cc482525651d5c": "Capture an idea…",
+  "1aa8ed6d5ef93be5": "New idea",
+  "6758bb9254e55b59": "Details for the agent",
+  "81a8067b4922e7f8": "Card actions",
+  "21e7e9eb8d7b76c5": ["Move to ", ["column"]],
+  "fd0a7c2b18ce228b": "Not started",
+  "f1f55521bea76543": "Board",
+  "818fd31203b589aa": "Add a project to start a board.",
+  "eacb44c59caf6df1": "Prompt AI",
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "m ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "m"],
@@ -16579,6 +16598,9 @@
   "d12a179efc5bf053": [["platform"], " not available"],
   "66d57dda38bd60f6": "Not set up on this machine.",
   "f5b66c481aa3e4df": "Edit",
+  "eeeb6efeefa936bb": "Unlink thread",
+  "aba29e77e52bca46": "Delete",
+  "066217798e6896ad": "Agent",
   "3b20ef0670ae4b0b": "Machine over SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Simlock pool (alpha)",
@@ -23375,6 +23397,66 @@
       {
         "one": ["Tried to list Home Screen widgets ", ["count"], " time"],
         "other": ["Tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listed board cards ", ["count"], " time"],
+        "other": ["Listed board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to list board cards ", ["count"], " time"],
+        "other": ["Tried to list board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Added a board card ", ["count"], " time"],
+        "other": ["Added board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to add a board card ", ["count"], " time"],
+        "other": ["Tried to add board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated a board card ", ["count"], " time"],
+        "other": ["Updated board cards ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update a board card ", ["count"], " time"],
+        "other": ["Tried to update board cards ", ["count"], " times"]
       }
     ]
   ],

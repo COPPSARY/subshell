@@ -13571,6 +13571,60 @@
       }
     ]
   ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["보드 카드 목록 ", ["count"], "회 조회함"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["보드 카드 목록 조회 ", ["count"], "회 시도함"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["보드 카드 ", ["count"], "회 추가함"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["보드 카드 추가 ", ["count"], "회 시도함"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["보드 카드 ", ["count"], "회 업데이트함"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["보드 카드 업데이트 ", ["count"], "회 시도함"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

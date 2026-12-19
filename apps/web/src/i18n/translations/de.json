@@ -6790,6 +6790,8 @@
   "6e63446be265174c": "Issues öffnen",
   "130f094fca6dba1f": "SubShell in einer anderen App verwenden (MCP)",
   "c4a57796810f295b": "Workflows öffnen",
+  "85409ca587990be9": "Board öffnen",
+  "43a56ef0f48bf3de": "Idee festhalten",
   "cb786d50180baabf": "Nutzung öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
   "b67bb846c01caafa": "Vorherigen Arbeitsbereich fokussieren",
@@ -9465,6 +9467,23 @@
   "984c25ffcae69300": "Backend hinzufügen",
   "08570ee0982df89d": "Wird gekoppelt...",
   "3bbae7c96b6cbfc3": "App öffnen",
+  "016a481c2175139c": "Ideen",
+  "e28620d739dabd57": "Zu erledigen",
+  "9f6c523d5c8281ea": "In Arbeit",
+  "80eea8bf570080ab": "Prüfen",
+  "8bd7c4a230951341": "Board",
+  "962ef6f788b3f19c": "Board-Projekt",
+  "794f843e12bfb3c7": "Das Board konnte nicht geladen werden.",
+  "39341771533db88f": "Board wird geladen…",
+  "a7cc482525651d5c": "Idee festhalten…",
+  "1aa8ed6d5ef93be5": "Neue Idee",
+  "6758bb9254e55b59": "Details für den Agenten",
+  "81a8067b4922e7f8": "Kartenaktionen",
+  "21e7e9eb8d7b76c5": ["Verschieben nach ", ["column"]],
+  "fd0a7c2b18ce228b": "Nicht gestartet",
+  "f1f55521bea76543": "Board",
+  "818fd31203b589aa": "Füge ein Projekt hinzu, um ein Board zu beginnen.",
+  "eacb44c59caf6df1": "KI beauftragen",
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " Min. ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " Std. ", ["minutes"], " Min."],
@@ -16858,6 +16877,9 @@
   "d12a179efc5bf053": [["platform"], " nicht verfügbar"],
   "66d57dda38bd60f6": "Auf diesem Rechner nicht eingerichtet.",
   "f5b66c481aa3e4df": "Bearbeiten",
+  "eeeb6efeefa936bb": "Thread trennen",
+  "aba29e77e52bca46": "Löschen",
+  "066217798e6896ad": "Agent",
   "3b20ef0670ae4b0b": "Rechner über SSH",
   "121ccffacb6b8c6d": "Expo-Simulatoren",
   "130b55a1410a8030": "Simlock-Pool (Alpha)",
@@ -23751,6 +23773,66 @@
       {
         "one": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"],
         "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Board-Karten ", ["count"], "-mal aufgelistet"],
+        "other": ["Board-Karten ", ["count"], "-mal aufgelistet"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Board-Karten ", ["count"], "-mal aufzulisten"],
+        "other": ["Versucht, Board-Karten ", ["count"], "-mal aufzulisten"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Board-Karte ", ["count"], "-mal hinzugefügt"],
+        "other": ["Board-Karte ", ["count"], "-mal hinzugefügt"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Board-Karten ", ["count"], "-mal hinzuzufügen"],
+        "other": ["Versucht, Board-Karten ", ["count"], "-mal hinzuzufügen"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Board-Karte ", ["count"], "-mal aktualisiert"],
+        "other": ["Board-Karte ", ["count"], "-mal aktualisiert"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Board-Karten ", ["count"], "-mal zu aktualisieren"],
+        "other": ["Versucht, Board-Karten ", ["count"], "-mal zu aktualisieren"]
       }
     ]
   ],

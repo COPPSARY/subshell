@@ -6720,6 +6720,8 @@
   "6e63446be265174c": "Abrir issues",
   "130f094fca6dba1f": "Usar SubShell en otra app (MCP)",
   "c4a57796810f295b": "Abrir flujos de trabajo",
+  "85409ca587990be9": "Abrir tablero",
+  "43a56ef0f48bf3de": "Anotar una idea",
   "cb786d50180baabf": "Abrir uso",
   "43bf8f748f083289": "Enfocar la siguiente área de trabajo",
   "b67bb846c01caafa": "Enfocar el área de trabajo anterior",
@@ -9383,6 +9385,23 @@
   "984c25ffcae69300": "Añadir backend",
   "08570ee0982df89d": "Emparejando...",
   "3bbae7c96b6cbfc3": "Abrir app",
+  "016a481c2175139c": "Ideas",
+  "e28620d739dabd57": "Por hacer",
+  "9f6c523d5c8281ea": "En curso",
+  "80eea8bf570080ab": "Revisión",
+  "8bd7c4a230951341": "Tablero",
+  "962ef6f788b3f19c": "Proyecto del tablero",
+  "794f843e12bfb3c7": "No se pudo cargar el tablero.",
+  "39341771533db88f": "Cargando tablero…",
+  "a7cc482525651d5c": "Anotar una idea…",
+  "1aa8ed6d5ef93be5": "Nueva idea",
+  "6758bb9254e55b59": "Detalles para el agente",
+  "81a8067b4922e7f8": "Acciones de la tarjeta",
+  "21e7e9eb8d7b76c5": ["Mover a ", ["column"]],
+  "fd0a7c2b18ce228b": "Sin empezar",
+  "f1f55521bea76543": "Tablero",
+  "818fd31203b589aa": "Añade un proyecto para empezar un tablero.",
+  "eacb44c59caf6df1": "Pedir a la IA",
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " min ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " h ", ["minutes"], " min"],
@@ -16780,6 +16799,9 @@
   "d12a179efc5bf053": [["platform"], " no disponible"],
   "66d57dda38bd60f6": "No configurado en esta máquina.",
   "f5b66c481aa3e4df": "Editar",
+  "eeeb6efeefa936bb": "Desvincular hilo",
+  "aba29e77e52bca46": "Eliminar",
+  "066217798e6896ad": "Agente",
   "3b20ef0670ae4b0b": "Máquina por SSH",
   "121ccffacb6b8c6d": "Simuladores de Expo",
   "130b55a1410a8030": "Pool de Simlock (alfa)",
@@ -23688,6 +23710,66 @@
       {
         "one": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " vez"],
         "other": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listó las tarjetas del tablero ", ["count"], " vez"],
+        "other": ["Listó las tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó listar las tarjetas del tablero ", ["count"], " vez"],
+        "other": ["Intentó listar las tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Añadió una tarjeta al tablero ", ["count"], " vez"],
+        "other": ["Añadió tarjetas al tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó añadir una tarjeta al tablero ", ["count"], " vez"],
+        "other": ["Intentó añadir tarjetas al tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Actualizó una tarjeta del tablero ", ["count"], " vez"],
+        "other": ["Actualizó tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó actualizar una tarjeta del tablero ", ["count"], " vez"],
+        "other": ["Intentó actualizar tarjetas del tablero ", ["count"], " veces"]
       }
     ]
   ],

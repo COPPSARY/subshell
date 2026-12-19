@@ -6723,6 +6723,8 @@
   "6e63446be265174c": "Abrir issues",
   "130f094fca6dba1f": "Usar o SubShell em outro app (MCP)",
   "c4a57796810f295b": "Abrir workflows",
+  "85409ca587990be9": "Abrir quadro",
+  "43a56ef0f48bf3de": "Anotar uma ideia",
   "cb786d50180baabf": "Abrir uso",
   "43bf8f748f083289": "Focar a próxima área do workspace",
   "b67bb846c01caafa": "Focar a área anterior do workspace",
@@ -9419,6 +9421,23 @@
   "984c25ffcae69300": "Adicionar backend",
   "08570ee0982df89d": "Pareando...",
   "3bbae7c96b6cbfc3": "Abrir app",
+  "016a481c2175139c": "Ideias",
+  "e28620d739dabd57": "A fazer",
+  "9f6c523d5c8281ea": "Em andamento",
+  "80eea8bf570080ab": "Revisão",
+  "8bd7c4a230951341": "Quadro",
+  "962ef6f788b3f19c": "Projeto do quadro",
+  "794f843e12bfb3c7": "Não foi possível carregar o quadro.",
+  "39341771533db88f": "Carregando quadro…",
+  "a7cc482525651d5c": "Anotar uma ideia…",
+  "1aa8ed6d5ef93be5": "Nova ideia",
+  "6758bb9254e55b59": "Detalhes para o agente",
+  "81a8067b4922e7f8": "Ações do cartão",
+  "21e7e9eb8d7b76c5": ["Mover para ", ["column"]],
+  "fd0a7c2b18ce228b": "Não iniciado",
+  "f1f55521bea76543": "Quadro",
+  "818fd31203b589aa": "Adicione um projeto para começar um quadro.",
+  "eacb44c59caf6df1": "Pedir à IA",
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "min ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "min"],
@@ -16824,6 +16843,9 @@
   "d12a179efc5bf053": [["platform"], " indisponível"],
   "66d57dda38bd60f6": "Não configurado nesta máquina.",
   "f5b66c481aa3e4df": "Editar",
+  "eeeb6efeefa936bb": "Desvincular conversa",
+  "aba29e77e52bca46": "Excluir",
+  "066217798e6896ad": "Agente",
   "3b20ef0670ae4b0b": "Máquina via SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Pool do Simlock (alfa)",
@@ -23693,6 +23715,66 @@
       {
         "one": ["Tentou listar os widgets da Tela de Início ", ["count"], " vez"],
         "other": ["Tentou listar os widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listou os cartões do quadro ", ["count"], " vez"],
+        "other": ["Listou os cartões do quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou listar os cartões do quadro ", ["count"], " vez"],
+        "other": ["Tentou listar os cartões do quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Adicionou um cartão ao quadro ", ["count"], " vez"],
+        "other": ["Adicionou cartões ao quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou adicionar um cartão ao quadro ", ["count"], " vez"],
+        "other": ["Tentou adicionar cartões ao quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Atualizou um cartão do quadro ", ["count"], " vez"],
+        "other": ["Atualizou cartões do quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou atualizar um cartão do quadro ", ["count"], " vez"],
+        "other": ["Tentou atualizar cartões do quadro ", ["count"], " vezes"]
       }
     ]
   ],

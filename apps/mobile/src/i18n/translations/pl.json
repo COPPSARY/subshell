@@ -15531,6 +15531,78 @@
       }
     ]
   ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wyświetlono listę kart tablicy ", ["count"], " raz"],
+        "few": ["Wyświetlono listę kart tablicy ", ["count"], " razy"],
+        "many": ["Wyświetlono listę kart tablicy ", ["count"], " razy"],
+        "other": ["Wyświetlono listę kart tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " raz"],
+        "few": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " razy"],
+        "many": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " razy"],
+        "other": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Dodano kartę do tablicy ", ["count"], " raz"],
+        "few": ["Dodano karty do tablicy ", ["count"], " razy"],
+        "many": ["Dodano karty do tablicy ", ["count"], " razy"],
+        "other": ["Dodano karty do tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano dodać kartę do tablicy ", ["count"], " raz"],
+        "few": ["Próbowano dodać karty do tablicy ", ["count"], " razy"],
+        "many": ["Próbowano dodać karty do tablicy ", ["count"], " razy"],
+        "other": ["Próbowano dodać karty do tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zaktualizowano kartę tablicy ", ["count"], " raz"],
+        "few": ["Zaktualizowano karty tablicy ", ["count"], " razy"],
+        "many": ["Zaktualizowano karty tablicy ", ["count"], " razy"],
+        "other": ["Zaktualizowano karty tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zaktualizować kartę tablicy ", ["count"], " raz"],
+        "few": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"],
+        "many": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"],
+        "other": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

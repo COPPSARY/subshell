@@ -14276,6 +14276,66 @@
       }
     ]
   ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listade tavlans kort ", ["count"], " gång"],
+        "other": ["Listade tavlans kort ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte lista tavlans kort ", ["count"], " gång"],
+        "other": ["Försökte lista tavlans kort ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Lade till ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Lade till kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte lägga till ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Försökte lägga till kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Uppdaterade ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Uppdaterade kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte uppdatera ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Försökte uppdatera kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

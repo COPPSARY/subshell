@@ -7453,6 +7453,8 @@
   "6e63446be265174c": "Otwórz zgłoszenia",
   "130f094fca6dba1f": "Użyj SubShell w innej aplikacji (MCP)",
   "c4a57796810f295b": "Otwórz przepływy pracy",
+  "85409ca587990be9": "Otwórz tablicę",
+  "43a56ef0f48bf3de": "Zapisz pomysł",
   "cb786d50180baabf": "Otwórz użycie",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
   "b67bb846c01caafa": "Przejdź do poprzedniego obszaru workspace",
@@ -10365,6 +10367,23 @@
   "984c25ffcae69300": "Dodaj backend",
   "08570ee0982df89d": "Parowanie...",
   "3bbae7c96b6cbfc3": "Otwórz aplikację",
+  "016a481c2175139c": "Pomysły",
+  "e28620d739dabd57": "Do zrobienia",
+  "9f6c523d5c8281ea": "W toku",
+  "80eea8bf570080ab": "Przegląd",
+  "8bd7c4a230951341": "Tablica",
+  "962ef6f788b3f19c": "Projekt tablicy",
+  "794f843e12bfb3c7": "Nie udało się wczytać tablicy.",
+  "39341771533db88f": "Wczytywanie tablicy…",
+  "a7cc482525651d5c": "Zapisz pomysł…",
+  "1aa8ed6d5ef93be5": "Nowy pomysł",
+  "6758bb9254e55b59": "Szczegóły dla agenta",
+  "81a8067b4922e7f8": "Akcje karty",
+  "21e7e9eb8d7b76c5": ["Przenieś do: ", ["column"]],
+  "fd0a7c2b18ce228b": "Nierozpoczęte",
+  "f1f55521bea76543": "Tablica",
+  "818fd31203b589aa": "Dodaj projekt, aby utworzyć tablicę.",
+  "eacb44c59caf6df1": "Zleć AI",
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "m ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "m"],
@@ -18207,6 +18226,9 @@
   "d12a179efc5bf053": [["platform"], " niedostępne"],
   "66d57dda38bd60f6": "Nie skonfigurowano na tym komputerze.",
   "f5b66c481aa3e4df": "Edytuj",
+  "eeeb6efeefa936bb": "Odłącz wątek",
+  "aba29e77e52bca46": "Usuń",
+  "066217798e6896ad": "Agent",
   "3b20ef0670ae4b0b": "Komputer przez SSH",
   "121ccffacb6b8c6d": "Symulatory Expo",
   "130b55a1410a8030": "Pula Simlock (alfa)",
@@ -25377,6 +25399,78 @@
         "many": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"],
         "one": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " raz"],
         "other": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wyświetlono listę kart tablicy ", ["count"], " raz"],
+        "few": ["Wyświetlono listę kart tablicy ", ["count"], " razy"],
+        "many": ["Wyświetlono listę kart tablicy ", ["count"], " razy"],
+        "other": ["Wyświetlono listę kart tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " raz"],
+        "few": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " razy"],
+        "many": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " razy"],
+        "other": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Dodano kartę do tablicy ", ["count"], " raz"],
+        "few": ["Dodano karty do tablicy ", ["count"], " razy"],
+        "many": ["Dodano karty do tablicy ", ["count"], " razy"],
+        "other": ["Dodano karty do tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano dodać kartę do tablicy ", ["count"], " raz"],
+        "few": ["Próbowano dodać karty do tablicy ", ["count"], " razy"],
+        "many": ["Próbowano dodać karty do tablicy ", ["count"], " razy"],
+        "other": ["Próbowano dodać karty do tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zaktualizowano kartę tablicy ", ["count"], " raz"],
+        "few": ["Zaktualizowano karty tablicy ", ["count"], " razy"],
+        "many": ["Zaktualizowano karty tablicy ", ["count"], " razy"],
+        "other": ["Zaktualizowano karty tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zaktualizować kartę tablicy ", ["count"], " raz"],
+        "few": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"],
+        "many": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"],
+        "other": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"]
       }
     ]
   ],
