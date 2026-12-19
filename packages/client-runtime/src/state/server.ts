@@ -2118,6 +2118,12 @@ export function createServerEnvironmentAtoms<R, E>(
       scheduler: configScheduler,
       concurrency: configConcurrency,
     }),
+    syncBoardIssues: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:board:sync-issues",
+      tag: WS_METHODS.boardSyncIssues,
+      scheduler: configScheduler,
+      concurrency: configConcurrency,
+    }),
     deleteBoardCard: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:server:board:delete-card",
       tag: WS_METHODS.boardDeleteCard,

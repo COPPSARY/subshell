@@ -509,6 +509,8 @@ import {
   BoardError,
   BoardListInput,
   BoardListResult,
+  BoardSyncIssuesInput,
+  BoardSyncIssuesResult,
   BoardUpdateCardInput,
 } from "./board.ts";
 import {
@@ -732,6 +734,7 @@ export const WS_METHODS = {
   boardCreateCard: "board.createCard",
   boardUpdateCard: "board.updateCard",
   boardDeleteCard: "board.deleteCard",
+  boardSyncIssues: "board.syncIssues",
   scheduledTasksUpsert: "scheduledTasks.upsert",
   scheduledTasksSetEnabled: "scheduledTasks.setEnabled",
   scheduledTasksDelete: "scheduledTasks.delete",
@@ -2747,6 +2750,12 @@ const WsBoardDeleteCardRpc = Rpc.make(WS_METHODS.boardDeleteCard, {
   error: Schema.Union([BoardError, EnvironmentAuthorizationError]),
 });
 
+const WsBoardSyncIssuesRpc = Rpc.make(WS_METHODS.boardSyncIssues, {
+  payload: BoardSyncIssuesInput,
+  success: BoardSyncIssuesResult,
+  error: Schema.Union([BoardError, EnvironmentAuthorizationError]),
+});
+
 const WsGuestShareCreateRpc = Rpc.make(WS_METHODS.guestShareCreate, {
   payload: GuestShareCreateInput,
   success: GuestShareCreateResult,
@@ -2914,6 +2923,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsBoardCreateCardRpc,
   WsBoardUpdateCardRpc,
   WsBoardDeleteCardRpc,
+  WsBoardSyncIssuesRpc,
   WsScheduledTasksUpsertRpc,
   WsScheduledTasksSetEnabledRpc,
   WsScheduledTasksDeleteRpc,

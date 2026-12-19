@@ -94,6 +94,7 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.boardCreateCard]: AuthOrchestrationOperateScope,
   [WS_METHODS.boardUpdateCard]: AuthOrchestrationOperateScope,
   [WS_METHODS.boardDeleteCard]: AuthOrchestrationOperateScope,
+  [WS_METHODS.boardSyncIssues]: AuthOrchestrationOperateScope,
   [WS_METHODS.scheduledTasksRunNow]: AuthOrchestrationOperateScope,
   [WS_METHODS.scheduledTasksRotateWebhookToken]: AuthOrchestrationOperateScope,
   [ORCHESTRATION_V2_WS_METHODS.stopWorkflow]: AuthOrchestrationOperateScope,

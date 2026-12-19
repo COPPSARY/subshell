@@ -19,6 +19,18 @@ export const BOARD_COLUMNS: ReadonlyArray<BoardColumn> = BoardColumn.literals;
 const CardTitle = TrimmedNonEmptyString.check(Schema.isMaxLength(200));
 const CardBody = Schema.String.check(Schema.isMaxLength(8_000));
 
+/** The tracker issue a card stands for. Its state is the tracker's, as of the last sync. */
+export const BoardCardIssue = Schema.Struct({
+  tracker: TrimmedNonEmptyString,
+  host: TrimmedNonEmptyString,
+  scope: TrimmedNonEmptyString,
+  key: TrimmedNonEmptyString,
+  displayKey: TrimmedNonEmptyString,
+  url: TrimmedNonEmptyString,
+  state: Schema.Literals(["open", "closed"]),
+});
+export type BoardCardIssue = typeof BoardCardIssue.Type;
+
 export const BoardCard = Schema.Struct({
   id: BoardCardId,
   projectId: ProjectId,
@@ -29,6 +41,7 @@ export const BoardCard = Schema.Struct({
   position: Schema.Number,
   /** The thread working on this card, once one was started from it. */
   threadId: Schema.NullOr(ThreadId),
+  issue: Schema.NullOr(BoardCardIssue),
   createdBy: Schema.Literals(["user", "agent"]),
   createdAt: IsoDateTime,
   updatedAt: IsoDateTime,
@@ -65,6 +78,17 @@ export type BoardDeleteCardInput = typeof BoardDeleteCardInput.Type;
 
 export const BoardDeleteCardResult = Schema.Struct({ id: BoardCardId });
 export type BoardDeleteCardResult = typeof BoardDeleteCardResult.Type;
+
+export const BoardSyncIssuesInput = Schema.Struct({ projectId: ProjectId });
+export type BoardSyncIssuesInput = typeof BoardSyncIssuesInput.Type;
+
+export const BoardSyncIssuesResult = Schema.Struct({
+  added: Schema.Int,
+  moved: Schema.Int,
+  /** Why the tracker could not be read, when it could not. */
+  unavailable: Schema.optional(Schema.String),
+});
+export type BoardSyncIssuesResult = typeof BoardSyncIssuesResult.Type;
 
 export class BoardError extends Schema.TaggedError<BoardError>()("BoardError", {
   message: Schema.String,
