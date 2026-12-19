@@ -1,14 +1,18 @@
 import {
   BoardCard,
   BoardCardId,
+  BoardCardIssue,
   type BoardColumn,
   type BoardCreateCardInput,
   BoardError,
   type BoardListResult,
+  type BoardSyncIssuesResult,
   type BoardUpdateCardInput,
+  type IssueSummary,
   type ProjectId,
 } from "@t3tools/contracts";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -21,6 +25,7 @@ import * as Stream from "effect/Stream";
 
 /** Enough for any real backlog; stops a looping agent from filling the table. */
 const MAX_CARDS_PER_PROJECT = 500;
+const AUTO_SYNC_INTERVAL_MS = 60_000;
 
 export class BoardService extends Context.Service<
   BoardService,
@@ -34,6 +39,17 @@ export class BoardService extends Context.Service<
     readonly deleteCard: (
       id: BoardCardId,
     ) => Effect.Effect<{ readonly id: BoardCardId }, BoardError>;
+    /**
+     * Brings the board in line with the tracker's recent issues: an open issue not yet on the
+     * board becomes a To do card, a closed one moves its card to Done, and a reopened one moves
+     * it back to To do. Cards are never deleted and the tracker is never written.
+     */
+    /** True at most once a minute per project: whether opening its board should pull the tracker. */
+    readonly claimAutoSync: (projectId: ProjectId) => Effect.Effect<boolean>;
+    readonly syncIssues: (
+      projectId: ProjectId,
+      issues: ReadonlyArray<IssueSummary>,
+    ) => Effect.Effect<Omit<BoardSyncIssuesResult, "unavailable">, BoardError>;
   }
 >()("t3/board/BoardService") {}
 
@@ -45,12 +61,30 @@ const Row = Schema.Struct({
   body: Schema.String,
   position: Schema.Number,
   threadId: Schema.NullOr(Schema.String),
+  issueJson: Schema.NullOr(Schema.String),
   createdBy: Schema.String,
   createdAt: Schema.String,
   updatedAt: Schema.String,
 });
-const decodeCards = Schema.decodeUnknownEffect(Schema.Array(BoardCard));
+const { issue: _issue, ...storedCardFields } = BoardCard.fields;
+const StoredCard = Schema.Struct({
+  ...storedCardFields,
+  issueJson: Schema.NullOr(Schema.fromJsonString(BoardCardIssue)),
+});
+const decodeStoredCards = Schema.decodeUnknownEffect(Schema.Array(StoredCard));
+const decodeCards = (rows: unknown) =>
+  decodeStoredCards(rows).pipe(
+    Effect.map((cards) =>
+      cards.map(({ issueJson, ...card }): BoardCard => ({ ...card, issue: issueJson })),
+    ),
+  );
+const IssueJson = Schema.fromJsonString(BoardCardIssue);
+const encodeIssue = Schema.encodeSync(IssueJson);
+const decodeIssue = Schema.decodeEffect(IssueJson);
 const decodeRows = Schema.decodeUnknownEffect(Schema.Array(Row));
+
+const issueIdentity = (issue: Pick<BoardCardIssue, "tracker" | "host" | "scope" | "key">) =>
+  `${issue.tracker}\u0000${issue.host}\u0000${issue.scope}\u0000${issue.key}`;
 
 const fail = (message: string, extra?: { cardId?: BoardCardId; cause?: unknown }) =>
   new BoardError({ message, ...extra });
@@ -65,7 +99,7 @@ const make = Effect.gen(function* () {
 
   const selectCards = (projectId: ProjectId) => sql`
     SELECT card_id AS "id", project_id AS "projectId", board_column AS "column", title, body,
-      position, thread_id AS "threadId", created_by AS "createdBy", created_at AS "createdAt",
+      position, thread_id AS "threadId", issue_json AS "issueJson", created_by AS "createdBy", created_at AS "createdAt",
       updated_at AS "updatedAt"
     FROM board_cards
     WHERE project_id = ${projectId}
@@ -101,7 +135,7 @@ const make = Effect.gen(function* () {
   const readCard = (id: BoardCardId) =>
     sql`
       SELECT card_id AS "id", project_id AS "projectId", board_column AS "column", title, body,
-        position, thread_id AS "threadId", created_by AS "createdBy", created_at AS "createdAt",
+        position, thread_id AS "threadId", issue_json AS "issueJson", created_by AS "createdBy", created_at AS "createdAt",
         updated_at AS "updatedAt"
       FROM board_cards WHERE card_id = ${id}
     `.pipe(Effect.flatMap(decodeRows));
@@ -225,7 +259,109 @@ const make = Effect.gen(function* () {
     },
   );
 
-  return BoardService.of({ list, subscribe, createCard, updateCard, deleteCard });
+  const lastAutoSync = new Map<ProjectId, number>();
+  const claimAutoSync: BoardService["Service"]["claimAutoSync"] = (projectId) =>
+    Effect.map(Clock.currentTimeMillis, (now) => {
+      const last = lastAutoSync.get(projectId);
+      if (last !== undefined && now - last < AUTO_SYNC_INTERVAL_MS) return false;
+      lastAutoSync.set(projectId, now);
+      return true;
+    });
+
+  const syncIssues: BoardService["Service"]["syncIssues"] = Effect.fn("BoardService.syncIssues")(
+    function* (projectId, issues) {
+      const now = DateTime.formatIso(yield* DateTime.now);
+      const ids = yield* Effect.forEach(issues, () => random.uuidV4());
+      const write = Effect.gen(function* () {
+        const rows = yield* sql<{ id: string; column: string; issueJson: string | null }>`
+          SELECT card_id AS "id", board_column AS "column", issue_json AS "issueJson"
+          FROM board_cards WHERE project_id = ${projectId}
+        `;
+        const linked = new Map<
+          string,
+          { id: BoardCardId; column: string; issue: BoardCardIssue }
+        >();
+        for (const row of rows) {
+          if (row.issueJson === null) continue;
+          const issue = yield* decodeIssue(row.issueJson);
+          linked.set(issueIdentity(issue), {
+            id: BoardCardId.make(row.id),
+            column: row.column,
+            issue,
+          });
+        }
+        let total = rows.length;
+        let added = 0;
+        let moved = 0;
+        let changed = false;
+        for (const [index, summary] of issues.entries()) {
+          const issue: BoardCardIssue = {
+            tracker: summary.tracker,
+            host: summary.host,
+            scope: summary.scope,
+            key: summary.key,
+            displayKey: summary.displayKey,
+            url: summary.url,
+            state: summary.state.category,
+          };
+          const existing = linked.get(issueIdentity(issue));
+          if (existing === undefined) {
+            if (issue.state === "closed" || total >= MAX_CARDS_PER_PROJECT) continue;
+            const position = yield* positionIn(projectId, "todo", null, null);
+            yield* sql`
+              INSERT INTO board_cards (card_id, project_id, board_column, title, body, position,
+                thread_id, issue_json, created_by, created_at, updated_at)
+              VALUES (${`board-card:${ids[index]}`}, ${projectId}, ${"todo"},
+                ${summary.title.slice(0, 200)}, ${""}, ${position}, NULL, ${encodeIssue(issue)},
+                ${"user"}, ${now}, ${now})
+            `;
+            total += 1;
+            added += 1;
+            changed = true;
+            continue;
+          }
+          // A reopened issue leaves Done; an open card someone moved to Done by hand stays there.
+          const target =
+            issue.state === "closed"
+              ? "done"
+              : existing.issue.state === "closed" && existing.column === "done"
+                ? "todo"
+                : existing.column;
+          const sameIssue = encodeIssue(issue) === encodeIssue(existing.issue);
+          if (target === existing.column && sameIssue) continue;
+          const position =
+            target === existing.column
+              ? undefined
+              : yield* positionIn(projectId, target as BoardColumn, null, existing.id);
+          yield* sql`
+            UPDATE board_cards
+            SET issue_json = ${encodeIssue(issue)}, board_column = ${target},
+              position = COALESCE(${position ?? null}, position), updated_at = ${now}
+            WHERE card_id = ${existing.id}
+          `;
+          if (target !== existing.column) moved += 1;
+          changed = true;
+        }
+        return { added, moved, changed };
+      });
+      const result = yield* sql.withTransaction(write).pipe(
+        Effect.mapError((cause) => fail("Could not sync issues onto the board.", { cause })),
+        Effect.tap(({ changed }) => (changed ? notifyChanged(projectId) : Effect.void)),
+        Effect.uninterruptible,
+      );
+      return { added: result.added, moved: result.moved };
+    },
+  );
+
+  return BoardService.of({
+    list,
+    subscribe,
+    createCard,
+    updateCard,
+    deleteCard,
+    claimAutoSync,
+    syncIssues,
+  });
 });
 
 export const layer = Layer.effect(BoardService, make);

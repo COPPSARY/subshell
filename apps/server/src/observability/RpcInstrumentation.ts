@@ -135,6 +135,7 @@ const RPC_AGGREGATES = {
   [WS_METHODS.boardCreateCard]: "board",
   [WS_METHODS.boardUpdateCard]: "board",
   [WS_METHODS.boardDeleteCard]: "board",
+  [WS_METHODS.boardSyncIssues]: "board",
   [WS_METHODS.scheduledTasksUpsert]: "scheduledTasks",
   [WS_METHODS.scheduledTasksSetEnabled]: "scheduledTasks",
   [WS_METHODS.scheduledTasksDelete]: "scheduledTasks",

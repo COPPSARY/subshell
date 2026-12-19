@@ -12,6 +12,7 @@ export default Effect.gen(function* () {
       body TEXT NOT NULL,
       position REAL NOT NULL,
       thread_id TEXT,
+      issue_json TEXT,
       created_by TEXT NOT NULL,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
