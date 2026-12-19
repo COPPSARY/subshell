@@ -26,8 +26,8 @@ const supabaseUrl = repoEnv.T3CODE_SUPABASE_URL?.trim();
 const supabasePublishableKey = repoEnv.T3CODE_SUPABASE_PUBLISHABLE_KEY?.trim();
 const relayUrl = repoEnv.T3CODE_RELAY_URL?.trim();
 const connectConfig: DesktopBridge["connectConfig"] =
-  supabaseUrl && supabasePublishableKey && relayUrl
-    ? { supabaseUrl, supabasePublishableKey, relayUrl }
+  supabaseUrl && supabasePublishableKey
+    ? { supabaseUrl, supabasePublishableKey, relayUrl: relayUrl || null }
     : null;
 const publicConfigDefine = {
   __T3CODE_BUILD_CONNECT_CONFIG__: JSON.stringify(connectConfig),

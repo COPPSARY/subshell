@@ -7,7 +7,7 @@ import "./index.css";
 
 import { trackKeyboardLayout } from "./keyboardLayout";
 import { takeCloudAuthCallbackCode } from "./cloud/cloudAuthCallback";
-import { hasCloudPublicConfig, resolveCloudPublicConfig } from "./cloud/publicConfig";
+import { hasCloudSignInConfig, resolveCloudPublicConfig } from "./cloud/publicConfig";
 import { isElectron } from "./env";
 import { startAppServices } from "./appInit";
 import { AppRoot } from "./AppRoot";
@@ -27,7 +27,7 @@ const app = <AppRoot router={router} />;
 
 // Keeps the Supabase auth client out of local startup when this build has no SubShell Connect.
 const managedAuthShellModule =
-  hasCloudPublicConfig(cloudConfig) && supabaseUrl && supabasePublishableKey
+  hasCloudSignInConfig(cloudConfig) && supabaseUrl && supabasePublishableKey
     ? import("./components/clerk/ManagedAuthShell").then((module) => ({
         Shell: module.default,
         auth: module.createCloudAuth({

@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { hasCloudPublicConfig, resolveCloudPublicConfig } from "./publicConfig.ts";
+import {
+  hasCloudPublicConfig,
+  hasCloudSignInConfig,
+  resolveCloudPublicConfig,
+} from "./publicConfig.ts";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -36,6 +40,23 @@ describe("hasCloudPublicConfig", () => {
       relayUrl: "https://self-hosted.example.test",
     });
     expect(hasCloudPublicConfig()).toBe(true);
+  });
+
+  it("signs in with a bundled Supabase project before any relay is deployed", () => {
+    vi.stubEnv("VITE_SUPABASE_URL", "");
+    vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "");
+    vi.stubEnv("VITE_T3CODE_RELAY_URL", "");
+    vi.stubGlobal("window", {
+      desktopBridge: {
+        connectConfig: {
+          supabaseUrl: "https://project.supabase.co/",
+          supabasePublishableKey: "sb_publishable_desktop",
+          relayUrl: null,
+        },
+      },
+    });
+    expect(hasCloudSignInConfig()).toBe(true);
+    expect(hasCloudPublicConfig()).toBe(false);
   });
 
   it("rejects an insecure relay or Supabase URL", () => {

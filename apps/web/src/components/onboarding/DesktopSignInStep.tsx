@@ -4,7 +4,7 @@ import { T, useGT } from "gt-react";
 import { useState, type ReactNode } from "react";
 
 import { useCloudAuth } from "../../cloud/CloudAuthProvider";
-import { hasCloudPublicConfig } from "../../cloud/publicConfig";
+import { hasCloudSignInConfig } from "../../cloud/publicConfig";
 import { isElectron } from "../../env";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { useClientSettings, useClientSettingsHydrationStatus } from "../../hooks/useSettings";
@@ -40,7 +40,7 @@ export function DesktopSignInStep({
   if (
     !enabled ||
     !isElectron ||
-    !hasCloudPublicConfig() ||
+    !hasCloudSignInConfig() ||
     !hydrated ||
     onboardingDone ||
     connectDenied ||

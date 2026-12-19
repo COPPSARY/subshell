@@ -88,6 +88,11 @@ export function resolveRelayTracingConfig() {
     : null;
 }
 
+/** Sign-in and Teams need only Supabase; remote access also needs the relay. */
+export function hasCloudSignInConfig(config = resolveCloudPublicConfig()): boolean {
+  return Boolean(config.supabaseUrl && config.supabasePublishableKey);
+}
+
 export function hasCloudPublicConfig(config = resolveCloudPublicConfig()): boolean {
   return Boolean(config.supabaseUrl && config.supabasePublishableKey && config.relayUrl);
 }

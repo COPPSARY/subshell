@@ -1135,7 +1135,8 @@ export interface DesktopBridge {
   readonly connectConfig?: {
     readonly supabaseUrl: string;
     readonly supabasePublishableKey: string;
-    readonly relayUrl: string;
+    /** Null until the build has a relay: sign-in and Teams work without one. */
+    readonly relayUrl: string | null;
   } | null;
   getAppBranding: () => DesktopAppBranding | null;
   getDatabaseMigrationProgress?: () => Promise<DatabaseMigrationProgress | null>;

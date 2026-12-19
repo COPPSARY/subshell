@@ -1,22 +1,23 @@
 import { T, useGT } from "gt-react";
-import { LogInIcon, LogOutIcon, ServerIcon, SmartphoneIcon } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { LogInIcon, LogOutIcon, ServerIcon, SmartphoneIcon, UsersIcon } from "lucide-react";
 
 import { useCloudAuth } from "../../cloud/CloudAuthProvider";
 import { Button } from "../ui/button";
-import { hasCloudPublicConfig } from "../../cloud/publicConfig";
+import { hasCloudPublicConfig, hasCloudSignInConfig } from "../../cloud/publicConfig";
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "../ui/menu";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "../ui/sidebar";
 import { useT3ConnectAccountPage } from "./T3ConnectAccountPages";
 import { useT3ConnectAuthPrompt } from "./useT3ConnectAuthPrompt";
 
 export function T3ConnectSidebarSignIn() {
-  if (!hasCloudPublicConfig()) return null;
+  if (!hasCloudSignInConfig()) return null;
 
   return <ConfiguredT3ConnectSidebarSignIn />;
 }
 
 export function T3ConnectSidebarAvatar() {
-  if (!hasCloudPublicConfig()) return null;
+  if (!hasCloudSignInConfig()) return null;
 
   return <ConfiguredT3ConnectSidebarAvatar />;
 }
@@ -25,6 +26,8 @@ function ConfiguredT3ConnectSidebarAvatar() {
   const gt = useGT();
   const { isLoaded, isSignedIn, user, signOut } = useCloudAuth();
   const accountPage = useT3ConnectAccountPage();
+  const navigate = useNavigate();
+  const relayConfigured = hasCloudPublicConfig();
 
   if (!isLoaded || !isSignedIn) return null;
   const initial = (user?.name ?? user?.email ?? "?").slice(0, 1).toUpperCase();
@@ -58,14 +61,22 @@ function ConfiguredT3ConnectSidebarAvatar() {
             ) : null}
           </div>
           <MenuSeparator />
-          <MenuItem onClick={() => accountPage.open?.("t3-connect")}>
-            <ServerIcon />
-            <T>Machines</T>
+          <MenuItem onClick={() => void navigate({ to: "/team" })}>
+            <UsersIcon />
+            <T>Teams</T>
           </MenuItem>
-          <MenuItem onClick={() => accountPage.open?.("mobile-clients")}>
-            <SmartphoneIcon />
-            <T>Mobile clients</T>
-          </MenuItem>
+          {relayConfigured ? (
+            <>
+              <MenuItem onClick={() => accountPage.open?.("t3-connect")}>
+                <ServerIcon />
+                <T>Machines</T>
+              </MenuItem>
+              <MenuItem onClick={() => accountPage.open?.("mobile-clients")}>
+                <SmartphoneIcon />
+                <T>Mobile clients</T>
+              </MenuItem>
+            </>
+          ) : null}
           <MenuSeparator />
           <MenuItem onClick={() => void signOut()}>
             <LogOutIcon />
