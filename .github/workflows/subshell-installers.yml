@@ -38,7 +38,8 @@ jobs:
             target: dmg
             arch: arm64
           - label: Linux x64
-            runner: ubuntu-latest
+            # Linux builds stay on 24.04: its glibc 2.39 is the build's ceiling for older distros.
+            runner: ubuntu-24.04
             platform: linux
             target: AppImage
             arch: x64

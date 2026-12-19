@@ -50,7 +50,10 @@ runs:
       if: steps.vp_cache.outputs.cache-hit == 'true'
       shell: bash
       run: |
-        echo "$HOME/.vite-plus/bin" >> "$GITHUB_PATH"
+        # Windows programs (Node's spawn among them) need C:\ paths, not Git Bash's /c/ form.
+        bin="$HOME/.vite-plus/bin"
+        if command -v cygpath >/dev/null 2>&1; then bin="$(cygpath -w "$bin")"; fi
+        echo "$bin" >> "$GITHUB_PATH"
         "$HOME/.vite-plus/bin/vp" env use "${{ steps.vp.outputs.node }}"
 
     # vp gives each Node.js download attempt 10 minutes by default, so one
