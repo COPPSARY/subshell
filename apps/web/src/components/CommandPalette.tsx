@@ -67,6 +67,8 @@ import {
   BotIcon,
   BugIcon,
   ChartNoAxesColumnIcon,
+  KanbanIcon,
+  LightbulbIcon,
   CheckIcon,
   ChevronRightIcon,
   CornerLeftUpIcon,
@@ -2092,6 +2094,31 @@ function OpenCommandPaletteDialog(props: {
       },
     });
   }
+
+  const boardSearch =
+    currentProjectEnvironmentId !== null && currentProjectId !== null
+      ? { environmentId: currentProjectEnvironmentId, projectId: currentProjectId }
+      : {};
+  actionItems.push({
+    kind: "action",
+    value: "action:board",
+    searchTerms: ["board", "kanban", "todo", "to do", "tasks", "cards", "backlog", "ideas"],
+    title: gt`Open board`,
+    icon: <KanbanIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/board", search: boardSearch });
+    },
+  });
+  actionItems.push({
+    kind: "action",
+    value: "action:board-capture",
+    searchTerms: ["idea", "capture", "note", "todo", "to do", "save for later", "board"],
+    title: gt`Capture an idea`,
+    icon: <LightbulbIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/board", search: { ...boardSearch, capture: true } });
+    },
+  });
 
   actionItems.push({
     kind: "action",
