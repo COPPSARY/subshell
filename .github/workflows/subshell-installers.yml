@@ -1,7 +1,8 @@
 name: SubShell installers
 
 # Unsigned Windows, macOS and Linux installers for SubShell, built with this
-# repository's own Supabase project. release.yml is upstream's signed pipeline
+# repository's own Supabase project. Installed apps check this repository's
+# latest (non-prerelease) release for updates. release.yml is upstream's signed pipeline
 # and only runs in pingdotgg/t3code. Push a tag like v0.2.0 to publish a
 # GitHub Release; run it by hand to only build.
 
@@ -105,10 +106,15 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: installer-${{ matrix.platform }}-${{ matrix.arch }}
+          # The latest*.yml manifests, blockmaps and the macOS zip are what installed apps
+          # read to find and download an update.
           path: |
             installers/*.exe
             installers/*.dmg
             installers/*.AppImage
+            installers/*.zip
+            installers/*.blockmap
+            installers/latest*.yml
           if-no-files-found: error
 
   release:
@@ -134,5 +140,5 @@ jobs:
           gh release create "$TAG" installers/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "SubShell $TAG" \
-            --prerelease \
+            --latest \
             --notes "Unsigned test build. Windows: choose More info, then Run anyway. macOS: right-click the app, choose Open, then Open again."
