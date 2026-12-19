@@ -6662,6 +6662,8 @@
   "c4a57796810f295b": "Öppna arbetsflöden",
   "85409ca587990be9": "Öppna tavlan",
   "43a56ef0f48bf3de": "Anteckna en idé",
+  "d442dd52cd54bc7f": "Öppna projektminne",
+  "2a109bf4fda9f8a6": "Spara i projektminnet",
   "62d68f4364cc053d": "Öppna team",
   "cb786d50180baabf": "Öppna användning",
   "43bf8f748f083289": "Fokusera nästa område i arbetsytan",
@@ -9338,29 +9340,53 @@
   "984c25ffcae69300": "Lägg till backend",
   "08570ee0982df89d": "Parkopplar...",
   "3bbae7c96b6cbfc3": "Öppna app",
+  "6481c522dbe2a6c6": "Det gick inte att ändra autopiloten.",
+  "6542082dbf08c475": "Kort som körs samtidigt",
+  "625de2d152f5e7b9": [["count"], " åt gången"],
+  "40afb47e0dbc94b2": "Autopilot",
+  "110c7d821799d64a": "Startar Att göra-kort som har en roll när korten de väntar på är klara, med projektets standardmodell i projektmappen. Ett färdigt kort flyttas till Granskning. Ett kort som misslyckas två gånger lämnas till en planerare för omarbetning.",
   "016a481c2175139c": "Idéer",
   "e28620d739dabd57": "Att göra",
   "9f6c523d5c8281ea": "Pågår",
   "80eea8bf570080ab": "Granskning",
+  "02a71092f364ea98": "Planerare",
+  "1c218380789bcb33": "Byggare",
+  "638f736034fd91fa": "Granskare",
+  "f6ef30b777ec048c": "Testare",
   "8bd7c4a230951341": "Tavla",
   "962ef6f788b3f19c": "Tavlans projekt",
   "346cadf6447df05a": "Vems tavla",
   "ca21270e3b19e30b": "Bara jag",
   "2f46c6ffeb780840": "Ärendena är uppdaterade.",
   "eaea4e99ea3c132b": [["added"], " tillagda, ", ["moved"], " flyttade från ärenden."],
+  "c018002de52478f7": [
+    "Autopiloten gav upp efter ",
+    ["attempts"],
+    " misslyckade försök; redigera kortet för att försöka igen. ",
+    ["reason"]
+  ],
+  "55d27c201477f442": ["Autopilot: ", ["reason"]],
   "794f843e12bfb3c7": "Det gick inte att läsa in tavlan.",
   "39341771533db88f": "Läser in tavlan…",
+  "0329976d38342cac": "Tavelvy",
   "a7cc482525651d5c": "Anteckna en idé…",
   "1aa8ed6d5ef93be5": "Ny idé",
+  "a40011077fcdf007": ["Väntar på ", ["cards"]],
   "6758bb9254e55b59": "Detaljer för agenten",
+  "ba8341d11497781a": "Roll",
+  "b643a6ad9466a0f3": "Valfri roll",
   "81a8067b4922e7f8": "Kortåtgärder",
   "21e7e9eb8d7b76c5": ["Flytta till ", ["column"]],
+  "3e5b634d8229bc5a": "Valfri roll",
+  "1bc0e22e015aff1c": "Väntar på",
   "fd0a7c2b18ce228b": "Inte påbörjad",
   "f1f55521bea76543": "Tavla",
   "4c601b6079fe9398": "Bara jag",
   "27db937cba80a4da": "Team",
   "818fd31203b589aa": "Lägg till ett projekt för att starta en tavla.",
   "9548567b28be32fb": "Det här projektet saknar Git-fjärrförråd och kan därför inte dela en tavla. Pusha det till GitHub eller en annan värd först.",
+  "8e41daacd72f6c87": "Kolumner",
+  "185e29153da33222": "Graf",
   "bf8ee537babe09ec": "Synka ärenden",
   "19bd1fde961f22c9": "Tagen",
   "663111506a08082c": ["Kunde inte läsa in teamets tavla: ", ["reason"]],
@@ -12987,6 +13013,18 @@
   "98ee8f5ba993e3fd": "Spela upp video",
   "0d28925bafe62ee3": "Öppna original",
   "9dbc2a4add6ed9b7": "Ladda ned video",
+  "1c75967574ab0a7c": "Arkitektur",
+  "26513657dce1e711": "Schema",
+  "feeb8c6611af90ce": "API",
+  "a90bd1dd783aa9d9": "Konvention",
+  "e6a26e148e451b3e": "Beslut",
+  "f2ca00ea7f7f40c0": "Känd bugg",
+  "41c78e5f7adb11e2": "Projektminne",
+  "60386aa369bf984d": "Minnets projekt",
+  "90decb374641be20": "Kunde inte läsa in minnet.",
+  "0031633220e30c99": "Läser in minnet…",
+  "761e6c9ce4f8b647": "Sök i minnet…",
+  "926cd2a9f18c0e54": "Sök i minnet",
   "19a6b04527769b10": "Data-URL:ens innehåll saknas.",
   "b8c60be2df7aa20e": "Det här inbäddade mediet kunde inte avkodas.",
   "314c87d544d027f4": ["Filen kunde inte hämtas (HTTP ", ["status"], ")."],
@@ -13010,6 +13048,11 @@
   "8eacea665a81477b": "Inte konfigurerad",
   "2fd5c6bab62300f4": "Uppdatera",
   "c1e424b1544bf550": "Detaljer",
+  "de2ced9ef41f355a": "Taggar, separerade med kommatecken",
+  "a9c744b211a180ea": "Taggar",
+  "a080582b0b529b95": "Projektminne",
+  "a5c14ad8949265f7": "Lägg till ett projekt för att börja dess minne.",
+  "dc5f8105de16b624": "Det som människor och agenter har lärt sig om projektet. Agenter söker här innan de utforskar koden och sparar det som var svårt att hitta.",
   "5104a3fd52b9baa2": ["Konfigurera ", ["agent"]],
   "263bbf1f89b24081": ["Installerar · ", ["downloaded"], " av ", ["total"], " MB"],
   "dda722035074c27b": ["Steg ", ["step"], " av ", ["total"]],
@@ -16739,6 +16782,9 @@
   "eeeb6efeefa936bb": "Koppla bort tråden",
   "aba29e77e52bca46": "Ta bort",
   "066217798e6896ad": "Agent",
+  "35366eab5516d473": "Kort från Att göra och framåt visas här, ordnade efter vad de väntar på. Be en agent planera arbetet, eller ge korten beroenden när du redigerar dem.",
+  "a697d09d9d25dd04": "Redo",
+  "ee2e4562ff3c6874": "Väntar",
   "3b20ef0670ae4b0b": "Dator via SSH",
   "121ccffacb6b8c6d": "Expo-simulatorer",
   "130b55a1410a8030": "Simlock-pool (alfa)",
@@ -22360,6 +22406,10 @@
   "1f234f546c8cb9d5": "Alla arbetsflöden",
   "1678039af0cea7ea": "Typ av fråga",
   "543a3951db444a35": "Alla typer",
+  "0f327733a630d9b3": "Åtgärder för posten",
+  "50f85e78ad469bd6": "Vad det handlar om",
+  "b8280dcc9dac7ca8": "Titel",
+  "5f186eebdb7e5ccf": "Faktumet, beslutet eller lösningen, med filsökvägar där det hjälper",
   "a38e1ea592180dcf": "Ordning",
   "ac0aa5d12ede894b": "Läser in arbetsflödeskörningar",
   "cbffef669b8d6c8f": "Har inte körts än.",
@@ -22446,6 +22496,9 @@
   "4af0894e3bf41cce": "Läser in körningen…",
   "5d8d278ff828102d": "Alla arbetsflöden",
   "3b0f1659172107e4": "Alla typer",
+  "b983f33e0b8e2d68": "Ny post",
+  "5ed0945642a1c755": "Inget sparat ännu. Agenter lägger till poster när de lär sig projektet, eller så lägger du till en själv.",
+  "55ccd3515bc69f64": "Inga poster matchar.",
   "33f61ceb98a7f91d": "Äldsta först",
   "fafb84c35e1cd95d": "Nyaste först",
   "5609160185fd6322": [
@@ -23642,6 +23695,66 @@
       {
         "one": ["Försökte uppdatera ett kort på tavlan ", ["count"], " gång"],
         "other": ["Försökte uppdatera kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Planerade arbete på tavlan ", ["count"], " gång"],
+        "other": ["Planerade arbete på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte planera arbete på tavlan ", ["count"], " gång"],
+        "other": ["Försökte planera arbete på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sökte i projektminnet ", ["count"], " gång"],
+        "other": ["Sökte i projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte söka i projektminnet ", ["count"], " gång"],
+        "other": ["Försökte söka i projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sparade i projektminnet ", ["count"], " gång"],
+        "other": ["Sparade i projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte spara i projektminnet ", ["count"], " gång"],
+        "other": ["Försökte spara i projektminnet ", ["count"], " gånger"]
       }
     ]
   ],

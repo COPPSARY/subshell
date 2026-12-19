@@ -14463,6 +14463,66 @@
       }
     ]
   ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Planejou trabalho no quadro ", ["count"], " vez"],
+        "other": ["Planejou trabalho no quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou planejar trabalho no quadro ", ["count"], " vez"],
+        "other": ["Tentou planejar trabalho no quadro ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Pesquisou a memória do projeto ", ["count"], " vez"],
+        "other": ["Pesquisou a memória do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou pesquisar a memória do projeto ", ["count"], " vez"],
+        "other": ["Tentou pesquisar a memória do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Salvou na memória do projeto ", ["count"], " vez"],
+        "other": ["Salvou na memória do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou salvar na memória do projeto ", ["count"], " vez"],
+        "other": ["Tentou salvar na memória do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

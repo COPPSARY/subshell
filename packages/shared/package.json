@@ -246,6 +246,10 @@
       "types": "./src/projectScripts.ts",
       "import": "./src/projectScripts.ts"
     },
+    "./boardPrompt": {
+      "types": "./src/boardPrompt.ts",
+      "import": "./src/boardPrompt.ts"
+    },
     "./projectSettings": {
       "types": "./src/projectSettings.ts",
       "import": "./src/projectSettings.ts"

@@ -1,13 +1,28 @@
-import { BOARD_COLUMNS, type BoardColumn } from "@t3tools/contracts";
+import { BOARD_COLUMNS, BOARD_ROLES, type BoardColumn, type BoardRole } from "@t3tools/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { BotIcon, CircleCheckIcon, EllipsisIcon, MessageSquarePlusIcon } from "lucide-react";
+import {
+  BotIcon,
+  CircleCheckIcon,
+  EllipsisIcon,
+  HourglassIcon,
+  MessageSquarePlusIcon,
+} from "lucide-react";
 import { useRef, useState, type DragEvent, type FormEvent, type ReactNode } from "react";
 
 import { IssueGlyph } from "~/components/issue/issuePresentation";
+import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
+import { Checkbox } from "~/components/ui/checkbox";
 import { Input } from "~/components/ui/input";
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "~/components/ui/menu";
 import { ScrollArea } from "~/components/ui/scroll-area";
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/select";
 import { Textarea } from "~/components/ui/textarea";
 import { cn } from "~/lib/utils";
 
@@ -20,6 +35,15 @@ export const COLUMN_LABELS: Record<BoardColumn, string> = {
   review: msg("Review"),
   done: msg("Done"),
 };
+
+export const ROLE_LABELS: Record<BoardRole, string> = {
+  planner: msg("Planner"),
+  builder: msg("Builder"),
+  reviewer: msg("Reviewer"),
+  tester: msg("Tester"),
+};
+
+const NO_ROLE = "none";
 
 const CARD_DRAG_TYPE = "application/x-subshell-board-card";
 
@@ -40,13 +64,36 @@ export interface BoardItem {
   /** Someone on the team took the card. */
   readonly claimed: boolean;
   readonly claimedByMe: boolean;
+  /** Only this machine's board has roles and dependencies; a team board leaves them empty. */
+  readonly role: BoardRole | null;
+  readonly dependsOn: ReadonlyArray<string>;
+  /** Titles of the unfinished cards this one waits on. */
+  readonly waitingOn: ReadonlyArray<string>;
+  /** What autopilot last reported for the card, if anything. */
+  readonly autopilotNote: string | null;
+}
+
+/** A card the edit form can offer as a dependency. */
+export interface BoardDependencyOption {
+  readonly id: string;
+  readonly title: string;
 }
 
 export interface BoardItemActions {
   readonly canEdit: boolean;
   readonly move: (id: string, column: BoardColumn, beforeId: string | null) => void;
   readonly sendToChat: (item: BoardItem) => void;
-  readonly edit: (id: string, title: string, body: string) => void;
+  readonly edit: (
+    id: string,
+    change: {
+      readonly title: string;
+      readonly body: string;
+      readonly role?: BoardRole | null;
+      readonly dependsOn?: ReadonlyArray<string>;
+    },
+  ) => void;
+  /** Cards a card may wait on, or `null` where the board has no dependencies. */
+  readonly dependencyOptions: ((id: string) => ReadonlyArray<BoardDependencyOption>) | null;
   readonly unlink: ((id: string) => void) | null;
   readonly remove: (id: string) => void;
   readonly claim: ((id: string) => void) | null;
@@ -213,35 +260,10 @@ function BoardCardView({
   readonly onDragEnd: () => void;
 }) {
   const gt = useGT();
-  const m = useMessages();
   const [editing, setEditing] = useState(false);
 
   if (editing) {
-    return (
-      <form
-        data-card-id={item.id}
-        className="flex flex-col gap-2 rounded-lg border bg-background p-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const form = event.currentTarget.elements;
-          const title = (form.namedItem("title") as HTMLInputElement).value.trim();
-          const body = (form.namedItem("body") as HTMLTextAreaElement).value;
-          if (title !== "") actions.edit(item.id, title.slice(0, 200), body);
-          setEditing(false);
-        }}
-      >
-        <Input name="title" size="sm" defaultValue={item.title} maxLength={200} autoFocus />
-        <Textarea name="body" defaultValue={item.body} placeholder={gt`Details for the agent`} />
-        <div className="flex justify-end gap-1">
-          <Button type="button" size="compact" variant="ghost" onClick={() => setEditing(false)}>
-            <T>Cancel</T>
-          </Button>
-          <Button type="submit" size="compact">
-            <T>Save</T>
-          </Button>
-        </div>
-      </form>
-    );
+    return <CardEditForm item={item} actions={actions} onDone={() => setEditing(false)} />;
   }
 
   // Someone else's card stays theirs to send; a free card is anyone's to pick up.
@@ -262,49 +284,12 @@ function BoardCardView({
       <div className="flex items-start gap-1.5">
         <p className="min-w-0 flex-1 break-words text-sm">{item.title}</p>
         {actions.canEdit ? (
-          <Menu>
-            <MenuTrigger
-              render={<Button size="icon-xs" variant="ghost-muted" />}
-              aria-label={gt`Card actions`}
-            >
-              <EllipsisIcon />
-            </MenuTrigger>
-            <MenuPopup align="end">
-              {canSend ? (
-                <MenuItem onClick={() => actions.sendToChat(item)}>
-                  <T>Send to chat</T>
-                </MenuItem>
-              ) : null}
-              {actions.claim && !item.claimed ? (
-                <MenuItem onClick={() => actions.claim?.(item.id)}>
-                  <T>Claim</T>
-                </MenuItem>
-              ) : null}
-              {actions.release && item.claimed ? (
-                <MenuItem onClick={() => actions.release?.(item.id)}>
-                  {item.claimedByMe ? <T>Release</T> : <T>Free this card</T>}
-                </MenuItem>
-              ) : null}
-              <MenuItem onClick={() => setEditing(true)}>
-                <T>Edit</T>
-              </MenuItem>
-              <MenuSeparator />
-              {BOARD_COLUMNS.filter((column) => column !== item.column).map((column) => (
-                <MenuItem key={column} onClick={() => actions.move(item.id, column, null)}>
-                  {gt`Move to ${{ column: m(COLUMN_LABELS[column]) }}`}
-                </MenuItem>
-              ))}
-              <MenuSeparator />
-              {actions.unlink && item.linked ? (
-                <MenuItem onClick={() => actions.unlink?.(item.id)}>
-                  <T>Unlink thread</T>
-                </MenuItem>
-              ) : null}
-              <MenuItem variant="destructive" onClick={() => actions.remove(item.id)}>
-                <T>Delete</T>
-              </MenuItem>
-            </MenuPopup>
-          </Menu>
+          <CardMenu
+            item={item}
+            actions={actions}
+            canSend={canSend}
+            onEdit={() => setEditing(true)}
+          />
         ) : null}
       </div>
       {item.body ? (
@@ -312,38 +297,227 @@ function BoardCardView({
           {item.body}
         </p>
       ) : null}
-      <div className="flex items-center gap-2 text-muted-foreground text-xs">
-        {item.issue ? (
-          <a
-            href={item.issue.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 tabular-nums hover:text-foreground hover:underline"
-          >
-            {item.issue.state === "closed" ? (
-              <CircleCheckIcon className="size-3" aria-hidden />
-            ) : (
-              <IssueGlyph.issue className="size-3" aria-hidden />
-            )}
-            {item.issue.displayKey}
-          </a>
-        ) : null}
-        {item.byAgent ? (
-          <span className="inline-flex items-center gap-1">
-            <BotIcon className="size-3" aria-hidden />
-            <T>Agent</T>
+      {item.waitingOn.length > 0 && item.column !== "done" ? (
+        <p className="inline-flex items-start gap-1 text-muted-foreground text-xs">
+          <HourglassIcon className="mt-0.5 size-3 shrink-0" aria-hidden />
+          <span className="line-clamp-2">
+            {gt`Waiting on ${{ cards: item.waitingOn.join(", ") }}`}
           </span>
-        ) : null}
-        <div className="flex-1" />
-        {item.linked || item.claimed ? (
-          actions.renderStatus(item)
-        ) : canSend ? (
-          <Button size="compact" variant="ghost-muted" onClick={() => actions.sendToChat(item)}>
-            <MessageSquarePlusIcon />
-            <T>Send to chat</T>
-          </Button>
-        ) : null}
-      </div>
+        </p>
+      ) : null}
+      {item.autopilotNote === null ? null : (
+        <p className="inline-flex items-start gap-1 text-warning-foreground text-xs">
+          <BotIcon className="mt-0.5 size-3 shrink-0" aria-hidden />
+          <span className="line-clamp-3 break-words">{item.autopilotNote}</span>
+        </p>
+      )}
+      <CardFooter item={item} actions={actions} canSend={canSend} />
     </article>
+  );
+}
+
+function CardEditForm({
+  item,
+  actions,
+  onDone,
+}: {
+  readonly item: BoardItem;
+  readonly actions: BoardItemActions;
+  readonly onDone: () => void;
+}) {
+  const gt = useGT();
+  const m = useMessages();
+  const [role, setRole] = useState<BoardRole | null>(item.role);
+  const [dependsOn, setDependsOn] = useState<ReadonlyArray<string>>(item.dependsOn);
+  const options = actions.dependencyOptions?.(item.id) ?? null;
+  return (
+    <form
+      data-card-id={item.id}
+      className="flex flex-col gap-2 rounded-lg border bg-background p-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const form = event.currentTarget.elements;
+        const title = (form.namedItem("title") as HTMLInputElement).value.trim();
+        const body = (form.namedItem("body") as HTMLTextAreaElement).value;
+        if (title !== "") {
+          actions.edit(item.id, {
+            title: title.slice(0, 200),
+            body,
+            ...(options === null ? {} : { role, dependsOn }),
+          });
+        }
+        onDone();
+      }}
+    >
+      <Input name="title" size="sm" defaultValue={item.title} maxLength={200} autoFocus />
+      <Textarea name="body" defaultValue={item.body} placeholder={gt`Details for the agent`} />
+      {options === null ? null : (
+        <>
+          <Select
+            value={role ?? NO_ROLE}
+            onValueChange={(value) =>
+              setRole(value === null || value === NO_ROLE ? null : (value as BoardRole))
+            }
+          >
+            <SelectTrigger aria-label={gt`Role`} size="sm">
+              <SelectValue>{role === null ? gt`Any role` : m(ROLE_LABELS[role])}</SelectValue>
+            </SelectTrigger>
+            <SelectPopup>
+              <SelectItem value={NO_ROLE} label={gt`Any role`}>
+                <T>Any role</T>
+              </SelectItem>
+              {BOARD_ROLES.map((candidate) => (
+                <SelectItem key={candidate} value={candidate} label={m(ROLE_LABELS[candidate])}>
+                  {m(ROLE_LABELS[candidate])}
+                </SelectItem>
+              ))}
+            </SelectPopup>
+          </Select>
+          {options.length > 0 ? (
+            <fieldset className="flex flex-col gap-1">
+              <legend className="pb-1 text-muted-foreground text-xs">
+                <T>Waits on</T>
+              </legend>
+              <div className="flex max-h-32 flex-col gap-1 overflow-y-auto">
+                {options.map((option) => (
+                  <label key={option.id} className="flex items-center gap-2 text-xs">
+                    <Checkbox
+                      checked={dependsOn.includes(option.id)}
+                      onCheckedChange={(checked) =>
+                        setDependsOn(
+                          checked
+                            ? [...dependsOn, option.id]
+                            : dependsOn.filter((id) => id !== option.id),
+                        )
+                      }
+                    />
+                    <span className="truncate">{option.title}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+        </>
+      )}
+      <div className="flex justify-end gap-1">
+        <Button type="button" size="compact" variant="ghost" onClick={onDone}>
+          <T>Cancel</T>
+        </Button>
+        <Button type="submit" size="compact">
+          <T>Save</T>
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function CardMenu({
+  item,
+  actions,
+  canSend,
+  onEdit,
+}: {
+  readonly item: BoardItem;
+  readonly actions: BoardItemActions;
+  readonly canSend: boolean;
+  readonly onEdit: () => void;
+}) {
+  const gt = useGT();
+  const m = useMessages();
+  return (
+    <Menu>
+      <MenuTrigger
+        render={<Button size="icon-xs" variant="ghost-muted" />}
+        aria-label={gt`Card actions`}
+      >
+        <EllipsisIcon />
+      </MenuTrigger>
+      <MenuPopup align="end">
+        {canSend ? (
+          <MenuItem onClick={() => actions.sendToChat(item)}>
+            <T>Send to chat</T>
+          </MenuItem>
+        ) : null}
+        {actions.claim && !item.claimed ? (
+          <MenuItem onClick={() => actions.claim?.(item.id)}>
+            <T>Claim</T>
+          </MenuItem>
+        ) : null}
+        {actions.release && item.claimed ? (
+          <MenuItem onClick={() => actions.release?.(item.id)}>
+            {item.claimedByMe ? <T>Release</T> : <T>Free this card</T>}
+          </MenuItem>
+        ) : null}
+        <MenuItem onClick={onEdit}>
+          <T>Edit</T>
+        </MenuItem>
+        <MenuSeparator />
+        {BOARD_COLUMNS.filter((column) => column !== item.column).map((column) => (
+          <MenuItem key={column} onClick={() => actions.move(item.id, column, null)}>
+            {gt`Move to ${{ column: m(COLUMN_LABELS[column]) }}`}
+          </MenuItem>
+        ))}
+        <MenuSeparator />
+        {actions.unlink && item.linked ? (
+          <MenuItem onClick={() => actions.unlink?.(item.id)}>
+            <T>Unlink thread</T>
+          </MenuItem>
+        ) : null}
+        <MenuItem variant="destructive" onClick={() => actions.remove(item.id)}>
+          <T>Delete</T>
+        </MenuItem>
+      </MenuPopup>
+    </Menu>
+  );
+}
+
+function CardFooter({
+  item,
+  actions,
+  canSend,
+}: {
+  readonly item: BoardItem;
+  readonly actions: BoardItemActions;
+  readonly canSend: boolean;
+}) {
+  const m = useMessages();
+  return (
+    <div className="flex items-center gap-2 text-muted-foreground text-xs">
+      {item.issue ? (
+        <a
+          href={item.issue.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 tabular-nums hover:text-foreground hover:underline"
+        >
+          {item.issue.state === "closed" ? (
+            <CircleCheckIcon className="size-3" aria-hidden />
+          ) : (
+            <IssueGlyph.issue className="size-3" aria-hidden />
+          )}
+          {item.issue.displayKey}
+        </a>
+      ) : null}
+      {item.role ? (
+        <Badge variant="outline" size="sm">
+          {m(ROLE_LABELS[item.role])}
+        </Badge>
+      ) : null}
+      {item.byAgent ? (
+        <span className="inline-flex items-center gap-1">
+          <BotIcon className="size-3" aria-hidden />
+          <T>Agent</T>
+        </span>
+      ) : null}
+      <div className="flex-1" />
+      {item.linked || item.claimed ? (
+        actions.renderStatus(item)
+      ) : canSend ? (
+        <Button size="compact" variant="ghost-muted" onClick={() => actions.sendToChat(item)}>
+          <MessageSquarePlusIcon />
+          <T>Send to chat</T>
+        </Button>
+      ) : null}
+    </div>
   );
 }

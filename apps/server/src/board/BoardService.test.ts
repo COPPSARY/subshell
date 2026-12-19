@@ -8,6 +8,7 @@ import * as Stream from "effect/Stream";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 
 import * as Sqlite from "../persistence/Sqlite.ts";
+import { autopilotOutcome, readyForAutopilot } from "./BoardAutopilot.ts";
 import * as Board from "./BoardService.ts";
 
 const layer = Board.layer.pipe(
@@ -119,6 +120,107 @@ it.layer(layer)("BoardService", (it) => {
       // Reopening #1 sends it back to To do.
       yield* board.syncIssues(project, [issue("1", "open")]);
       assert.deepStrictEqual(yield* columns, { "#1": "todo", "#2": "done" });
+    }),
+  );
+
+  it.effect("plans dependent tasks and refuses a dependency loop", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.BoardService;
+      const project = ProjectId.make("project-plan");
+      const cards = yield* board.plan({
+        projectId: project,
+        createdBy: "agent",
+        tasks: [
+          { key: "test", title: "Test it", role: "tester", dependsOn: ["api", "ui"] },
+          { key: "api", title: "Build the API", role: "builder" },
+          { key: "ui", title: "Build the UI", role: "builder", dependsOn: ["api"] },
+        ],
+      });
+      const byTitle = new Map(cards.map((card) => [card.title, card]));
+      const api = byTitle.get("Build the API")!;
+      const ui = byTitle.get("Build the UI")!;
+      const test = byTitle.get("Test it")!;
+      assert.strictEqual(test.column, "todo");
+      assert.strictEqual(test.role, "tester");
+      assert.deepStrictEqual(test.dependsOn.toSorted(), [api.id, ui.id].toSorted());
+
+      // The API waiting on the UI would close a loop through the UI's own dependency.
+      const loop = yield* Effect.flip(board.updateCard({ id: api.id, dependsOn: [ui.id] }));
+      assert.include(loop.message, "loop");
+      const loopedPlan = yield* Effect.flip(
+        board.plan({
+          projectId: project,
+          createdBy: "agent",
+          tasks: [
+            { key: "a", title: "A", dependsOn: ["b"] },
+            { key: "b", title: "B", dependsOn: ["a"] },
+          ],
+        }),
+      );
+      assert.include(loopedPlan.message, "loop");
+
+      // Deleting a card frees the cards that waited on it.
+      yield* board.deleteCard(api.id);
+      const left = (yield* board.list(project)).cards;
+      assert.deepStrictEqual(left.find((card) => card.id === ui.id)?.dependsOn, []);
+      assert.deepStrictEqual(left.find((card) => card.id === test.id)?.dependsOn, [ui.id]);
+    }),
+  );
+
+  it.effect("autopilot starts only ready cards and forgets failures once a card is reworked", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.BoardService;
+      const project = ProjectId.make("project-autopilot");
+      assert.deepStrictEqual((yield* board.list(project)).autopilot, {
+        enabled: false,
+        maxRunning: 1,
+      });
+      yield* board.setAutopilot({ projectId: project, enabled: true, maxRunning: 2 });
+      assert.deepStrictEqual((yield* board.list(project)).autopilot, {
+        enabled: true,
+        maxRunning: 2,
+      });
+      assert.deepStrictEqual(yield* board.autopilotProjects, [project]);
+
+      const cards = yield* board.plan({
+        projectId: project,
+        createdBy: "agent",
+        tasks: [
+          { key: "api", title: "Build the API", role: "builder" },
+          { key: "ui", title: "Build the UI", role: "builder", dependsOn: ["api"] },
+          { key: "note", title: "Someday" },
+        ],
+      });
+      const api = cards.find((card) => card.title === "Build the API")!;
+      assert.deepStrictEqual(
+        readyForAutopilot(cards).map((card) => card.title),
+        ["Build the API"],
+      );
+
+      // Two failures stop autopilot from retrying; rewriting the card lets it start again.
+      const failed = yield* board.updateCard({
+        id: api.id,
+        autopilot: { attempts: 2, note: "Tests failed." },
+      });
+      assert.deepStrictEqual(failed.autopilot, { attempts: 2, note: "Tests failed." });
+      assert.deepStrictEqual(readyForAutopilot([failed]), []);
+      const moved = yield* board.updateCard({ id: api.id, column: "todo" });
+      assert.strictEqual(moved.autopilot?.attempts, 2);
+      const reworked = yield* board.updateCard({ id: api.id, body: "Smaller scope." });
+      assert.strictEqual(reworked.autopilot, null);
+      assert.deepStrictEqual(readyForAutopilot([reworked]), [reworked]);
+
+      assert.deepStrictEqual(autopilotOutcome(null), { failed: "Its thread was deleted." });
+      assert.strictEqual(autopilotOutcome({ status: "running", latestRunId: "run-1" }), "running");
+      assert.strictEqual(autopilotOutcome({ status: "idle", latestRunId: null }), "running");
+      assert.strictEqual(
+        autopilotOutcome({ status: "completed", latestRunId: "run-1" }),
+        "succeeded",
+      );
+      assert.deepStrictEqual(
+        autopilotOutcome({ status: "failed", latestRunId: "run-1", lastError: "Out of credits." }),
+        { failed: "Out of credits." },
+      );
     }),
   );
 });

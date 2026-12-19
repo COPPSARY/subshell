@@ -14246,6 +14246,66 @@
       }
     ]
   ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Planned work on the board ", ["count"], " time"],
+        "other": ["Planned work on the board ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to plan work on the board ", ["count"], " time"],
+        "other": ["Tried to plan work on the board ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched project memory ", ["count"], " time"],
+        "other": ["Searched project memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search project memory ", ["count"], " time"],
+        "other": ["Tried to search project memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Saved to project memory ", ["count"], " time"],
+        "other": ["Saved to project memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to save to project memory ", ["count"], " time"],
+        "other": ["Tried to save to project memory ", ["count"], " times"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

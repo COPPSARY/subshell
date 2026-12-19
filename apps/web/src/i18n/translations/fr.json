@@ -6766,6 +6766,8 @@
   "c4a57796810f295b": "Ouvrir les workflows",
   "85409ca587990be9": "Ouvrir le tableau",
   "43a56ef0f48bf3de": "Noter une idée",
+  "d442dd52cd54bc7f": "Ouvrir la mémoire du projet",
+  "2a109bf4fda9f8a6": "Enregistrer dans la mémoire du projet",
   "62d68f4364cc053d": "Ouvrir les équipes",
   "cb786d50180baabf": "Ouvrir l’utilisation",
   "43bf8f748f083289": "Activer la zone de travail suivante",
@@ -9444,29 +9446,53 @@
   "984c25ffcae69300": "Ajouter le backend",
   "08570ee0982df89d": "Appairage...",
   "3bbae7c96b6cbfc3": "Ouvrir l’app",
+  "6481c522dbe2a6c6": "Impossible de modifier le pilote automatique.",
+  "6542082dbf08c475": "Cartes en cours en même temps",
+  "625de2d152f5e7b9": [["count"], " à la fois"],
+  "40afb47e0dbc94b2": "Pilote automatique",
+  "110c7d821799d64a": "Lance les cartes À faire qui ont un rôle dès que les cartes qu'elles attendent sont terminées, avec le modèle par défaut du projet dans le dossier du projet. Une carte terminée passe en Revue. Une carte qui échoue deux fois est confiée à un planificateur pour être retravaillée.",
   "016a481c2175139c": "Idées",
   "e28620d739dabd57": "À faire",
   "9f6c523d5c8281ea": "En cours",
   "80eea8bf570080ab": "Revue",
+  "02a71092f364ea98": "Planificateur",
+  "1c218380789bcb33": "Développeur",
+  "638f736034fd91fa": "Relecteur",
+  "f6ef30b777ec048c": "Testeur",
   "8bd7c4a230951341": "Tableau",
   "962ef6f788b3f19c": "Projet du tableau",
   "346cadf6447df05a": "Tableau de qui",
   "ca21270e3b19e30b": "Moi uniquement",
   "2f46c6ffeb780840": "Les tickets sont à jour.",
   "eaea4e99ea3c132b": [["added"], " ajoutés, ", ["moved"], " déplacés depuis les tickets."],
+  "c018002de52478f7": [
+    "Le pilote automatique a abandonné après ",
+    ["attempts"],
+    " essais ratés ; modifiez la carte pour réessayer. ",
+    ["reason"]
+  ],
+  "55d27c201477f442": ["Pilote automatique : ", ["reason"]],
   "794f843e12bfb3c7": "Impossible de charger le tableau.",
   "39341771533db88f": "Chargement du tableau…",
+  "0329976d38342cac": "Vue du tableau",
   "a7cc482525651d5c": "Noter une idée…",
   "1aa8ed6d5ef93be5": "Nouvelle idée",
+  "a40011077fcdf007": ["En attente de ", ["cards"]],
   "6758bb9254e55b59": "Détails pour l’agent",
+  "ba8341d11497781a": "Rôle",
+  "b643a6ad9466a0f3": "Tout rôle",
   "81a8067b4922e7f8": "Actions de la carte",
   "21e7e9eb8d7b76c5": ["Déplacer vers ", ["column"]],
+  "3e5b634d8229bc5a": "Tout rôle",
+  "1bc0e22e015aff1c": "Attend",
   "fd0a7c2b18ce228b": "Pas commencé",
   "f1f55521bea76543": "Tableau",
   "4c601b6079fe9398": "Moi uniquement",
   "27db937cba80a4da": "Équipes",
   "818fd31203b589aa": "Ajoutez un projet pour commencer un tableau.",
   "9548567b28be32fb": "Ce projet n'a pas de dépôt Git distant, il ne peut donc pas partager de tableau. Poussez-le d'abord sur GitHub ou un autre hébergeur.",
+  "8e41daacd72f6c87": "Colonnes",
+  "185e29153da33222": "Graphe",
   "bf8ee537babe09ec": "Synchroniser les tickets",
   "19bd1fde961f22c9": "Prise",
   "663111506a08082c": ["Impossible de charger le tableau d'équipe : ", ["reason"]],
@@ -13120,6 +13146,18 @@
   "98ee8f5ba993e3fd": "Lire la vidéo",
   "0d28925bafe62ee3": "Ouvrir l’original",
   "9dbc2a4add6ed9b7": "Télécharger la vidéo",
+  "1c75967574ab0a7c": "Architecture",
+  "26513657dce1e711": "Schéma",
+  "feeb8c6611af90ce": "API",
+  "a90bd1dd783aa9d9": "Convention",
+  "e6a26e148e451b3e": "Décision",
+  "f2ca00ea7f7f40c0": "Bug connu",
+  "41c78e5f7adb11e2": "Mémoire du projet",
+  "60386aa369bf984d": "Projet de la mémoire",
+  "90decb374641be20": "Impossible de charger la mémoire.",
+  "0031633220e30c99": "Chargement de la mémoire…",
+  "761e6c9ce4f8b647": "Rechercher dans la mémoire…",
+  "926cd2a9f18c0e54": "Rechercher dans la mémoire",
   "19a6b04527769b10": "Contenu de la data URL manquant.",
   "b8c60be2df7aa20e": "Impossible de décoder ce média intégré.",
   "314c87d544d027f4": ["Impossible de récupérer le fichier (HTTP ", ["status"], ")."],
@@ -13143,6 +13181,11 @@
   "8eacea665a81477b": "Non configuré",
   "2fd5c6bab62300f4": "Mettre à jour",
   "c1e424b1544bf550": "Détails",
+  "de2ced9ef41f355a": "Tags, séparés par des virgules",
+  "a9c744b211a180ea": "Tags",
+  "a080582b0b529b95": "Mémoire du projet",
+  "a5c14ad8949265f7": "Ajoutez un projet pour commencer sa mémoire.",
+  "dc5f8105de16b624": "Ce que les personnes et les agents ont appris sur ce projet. Les agents la consultent avant d’explorer le code et y enregistrent ce qui était difficile à trouver.",
   "5104a3fd52b9baa2": ["Configurer ", ["agent"]],
   "263bbf1f89b24081": ["Installation · ", ["downloaded"], " sur ", ["total"], " Mo"],
   "dda722035074c27b": ["Étape ", ["step"], " sur ", ["total"]],
@@ -16907,6 +16950,9 @@
   "eeeb6efeefa936bb": "Dissocier le fil",
   "aba29e77e52bca46": "Supprimer",
   "066217798e6896ad": "Agent",
+  "35366eab5516d473": "Les cartes à partir de À faire s’affichent ici, disposées selon ce qu’elles attendent. Demandez à un agent de planifier le travail, ou ajoutez des dépendances aux cartes en les modifiant.",
+  "a697d09d9d25dd04": "Prête",
+  "ee2e4562ff3c6874": "En attente",
   "3b20ef0670ae4b0b": "Machine via SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Pool Simlock (alpha)",
@@ -22623,6 +22669,10 @@
   "1f234f546c8cb9d5": "Tous les workflows",
   "1678039af0cea7ea": "Type de question",
   "543a3951db444a35": "Tous les types",
+  "0f327733a630d9b3": "Actions de l’entrée",
+  "50f85e78ad469bd6": "De quoi il s’agit",
+  "b8280dcc9dac7ca8": "Titre",
+  "5f186eebdb7e5ccf": "Le fait, la décision ou le contournement, avec les chemins de fichiers utiles",
   "a38e1ea592180dcf": "Ordre",
   "ac0aa5d12ede894b": "Chargement des exécutions de workflows",
   "cbffef669b8d6c8f": "Pas encore exécuté.",
@@ -22711,6 +22761,9 @@
   "4af0894e3bf41cce": "Chargement de l'exécution…",
   "5d8d278ff828102d": "Tous les workflows",
   "3b0f1659172107e4": "Tous les types",
+  "b983f33e0b8e2d68": "Nouvelle entrée",
+  "5ed0945642a1c755": "Rien n’est encore enregistré. Les agents ajoutent des entrées en découvrant le projet, ou ajoutez-en une vous-même.",
+  "55ccd3515bc69f64": "Aucune entrée ne correspond.",
   "33f61ceb98a7f91d": "Plus anciennes d’abord",
   "fafb84c35e1cd95d": "Plus récentes d’abord",
   "5609160185fd6322": [
@@ -23913,6 +23966,66 @@
       {
         "one": ["Tentative de mettre à jour une carte du tableau ", ["count"], " fois"],
         "other": ["Tentative de mettre à jour des cartes du tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Travail planifié sur le tableau ", ["count"], " fois"],
+        "other": ["Travail planifié sur le tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de planifier le travail sur le tableau ", ["count"], " fois"],
+        "other": ["Tentative de planifier le travail sur le tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Mémoire du projet consultée ", ["count"], " fois"],
+        "other": ["Mémoire du projet consultée ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de consulter la mémoire du projet ", ["count"], " fois"],
+        "other": ["Tentative de consulter la mémoire du projet ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Enregistré dans la mémoire du projet ", ["count"], " fois"],
+        "other": ["Enregistré dans la mémoire du projet ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative d’enregistrer dans la mémoire du projet ", ["count"], " fois"],
+        "other": ["Tentative d’enregistrer dans la mémoire du projet ", ["count"], " fois"]
       }
     ]
   ],

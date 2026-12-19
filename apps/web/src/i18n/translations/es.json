@@ -6722,6 +6722,8 @@
   "c4a57796810f295b": "Abrir flujos de trabajo",
   "85409ca587990be9": "Abrir tablero",
   "43a56ef0f48bf3de": "Anotar una idea",
+  "d442dd52cd54bc7f": "Abrir memoria del proyecto",
+  "2a109bf4fda9f8a6": "Guardar en la memoria del proyecto",
   "62d68f4364cc053d": "Abrir equipos",
   "cb786d50180baabf": "Abrir uso",
   "43bf8f748f083289": "Enfocar la siguiente área de trabajo",
@@ -9386,29 +9388,53 @@
   "984c25ffcae69300": "Añadir backend",
   "08570ee0982df89d": "Emparejando...",
   "3bbae7c96b6cbfc3": "Abrir app",
+  "6481c522dbe2a6c6": "No se pudo cambiar el piloto automático.",
+  "6542082dbf08c475": "Tarjetas en ejecución a la vez",
+  "625de2d152f5e7b9": [["count"], " a la vez"],
+  "40afb47e0dbc94b2": "Piloto automático",
+  "110c7d821799d64a": "Inicia las tarjetas Por hacer que tienen un rol cuando las tarjetas que esperan están terminadas, con el modelo predeterminado del proyecto en la carpeta del proyecto. Una tarjeta terminada pasa a Revisión. Una tarjeta que falla dos veces se entrega a un planificador para rehacerla.",
   "016a481c2175139c": "Ideas",
   "e28620d739dabd57": "Por hacer",
   "9f6c523d5c8281ea": "En curso",
   "80eea8bf570080ab": "Revisión",
+  "02a71092f364ea98": "Planificador",
+  "1c218380789bcb33": "Constructor",
+  "638f736034fd91fa": "Revisor",
+  "f6ef30b777ec048c": "Tester",
   "8bd7c4a230951341": "Tablero",
   "962ef6f788b3f19c": "Proyecto del tablero",
   "346cadf6447df05a": "De quién es el tablero",
   "ca21270e3b19e30b": "Solo yo",
   "2f46c6ffeb780840": "Las incidencias están al día.",
   "eaea4e99ea3c132b": [["added"], " añadidas, ", ["moved"], " movidas desde incidencias."],
+  "c018002de52478f7": [
+    "El piloto automático se rindió tras ",
+    ["attempts"],
+    " intentos fallidos; edita la tarjeta para reintentarla. ",
+    ["reason"]
+  ],
+  "55d27c201477f442": ["Piloto automático: ", ["reason"]],
   "794f843e12bfb3c7": "No se pudo cargar el tablero.",
   "39341771533db88f": "Cargando tablero…",
+  "0329976d38342cac": "Vista del tablero",
   "a7cc482525651d5c": "Anotar una idea…",
   "1aa8ed6d5ef93be5": "Nueva idea",
+  "a40011077fcdf007": ["Esperando a ", ["cards"]],
   "6758bb9254e55b59": "Detalles para el agente",
+  "ba8341d11497781a": "Rol",
+  "b643a6ad9466a0f3": "Cualquier rol",
   "81a8067b4922e7f8": "Acciones de la tarjeta",
   "21e7e9eb8d7b76c5": ["Mover a ", ["column"]],
+  "3e5b634d8229bc5a": "Cualquier rol",
+  "1bc0e22e015aff1c": "Espera a",
   "fd0a7c2b18ce228b": "Sin empezar",
   "f1f55521bea76543": "Tablero",
   "4c601b6079fe9398": "Solo yo",
   "27db937cba80a4da": "Equipos",
   "818fd31203b589aa": "Añade un proyecto para empezar un tablero.",
   "9548567b28be32fb": "Este proyecto no tiene remoto de Git, así que no puede compartir un tablero. Súbelo primero a GitHub u otro host.",
+  "8e41daacd72f6c87": "Columnas",
+  "185e29153da33222": "Grafo",
   "bf8ee537babe09ec": "Sincronizar incidencias",
   "19bd1fde961f22c9": "Reclamada",
   "663111506a08082c": ["No se pudo cargar el tablero del equipo: ", ["reason"]],
@@ -13044,6 +13070,18 @@
   "98ee8f5ba993e3fd": "Reproducir vídeo",
   "0d28925bafe62ee3": "Abrir original",
   "9dbc2a4add6ed9b7": "Descargar vídeo",
+  "1c75967574ab0a7c": "Arquitectura",
+  "26513657dce1e711": "Esquema",
+  "feeb8c6611af90ce": "API",
+  "a90bd1dd783aa9d9": "Convención",
+  "e6a26e148e451b3e": "Decisión",
+  "f2ca00ea7f7f40c0": "Error conocido",
+  "41c78e5f7adb11e2": "Memoria del proyecto",
+  "60386aa369bf984d": "Proyecto de la memoria",
+  "90decb374641be20": "No se pudo cargar la memoria.",
+  "0031633220e30c99": "Cargando memoria…",
+  "761e6c9ce4f8b647": "Buscar en la memoria…",
+  "926cd2a9f18c0e54": "Buscar en la memoria",
   "19a6b04527769b10": "Falta el contenido de la URL de datos.",
   "b8c60be2df7aa20e": "No se pudo decodificar este contenido en línea.",
   "314c87d544d027f4": ["No se pudo obtener el archivo (HTTP ", ["status"], ")."],
@@ -13067,6 +13105,11 @@
   "8eacea665a81477b": "Sin configurar",
   "2fd5c6bab62300f4": "Actualizar",
   "c1e424b1544bf550": "Detalles",
+  "de2ced9ef41f355a": "Etiquetas, separadas por comas",
+  "a9c744b211a180ea": "Etiquetas",
+  "a080582b0b529b95": "Memoria del proyecto",
+  "a5c14ad8949265f7": "Añade un proyecto para empezar su memoria.",
+  "dc5f8105de16b624": "Lo que personas y agentes aprendieron sobre este proyecto. Los agentes la consultan antes de explorar el código y guardan lo que costó encontrar.",
   "5104a3fd52b9baa2": ["Configurar ", ["agent"]],
   "263bbf1f89b24081": ["Instalando · ", ["downloaded"], " de ", ["total"], " MB"],
   "dda722035074c27b": ["Paso ", ["step"], " de ", ["total"]],
@@ -16818,6 +16861,9 @@
   "eeeb6efeefa936bb": "Desvincular hilo",
   "aba29e77e52bca46": "Eliminar",
   "066217798e6896ad": "Agente",
+  "35366eab5516d473": "Las tarjetas desde Por hacer en adelante aparecen aquí, ordenadas según lo que esperan. Pide a un agente que planifique el trabajo o añade dependencias a las tarjetas al editarlas.",
+  "a697d09d9d25dd04": "Lista",
+  "ee2e4562ff3c6874": "Esperando",
   "3b20ef0670ae4b0b": "Máquina por SSH",
   "121ccffacb6b8c6d": "Simuladores de Expo",
   "130b55a1410a8030": "Pool de Simlock (alfa)",
@@ -22512,6 +22558,10 @@
   "1f234f546c8cb9d5": "Todos los flujos de trabajo",
   "1678039af0cea7ea": "Tipo de pregunta",
   "543a3951db444a35": "Todos los tipos",
+  "0f327733a630d9b3": "Acciones de la entrada",
+  "50f85e78ad469bd6": "De qué trata",
+  "b8280dcc9dac7ca8": "Título",
+  "5f186eebdb7e5ccf": "El hecho, la decisión o la solución alternativa, con rutas de archivo cuando ayuden",
   "a38e1ea592180dcf": "Orden",
   "ac0aa5d12ede894b": "Cargando ejecuciones de flujos de trabajo",
   "cbffef669b8d6c8f": "Aún no se ha ejecutado.",
@@ -22598,6 +22648,9 @@
   "4af0894e3bf41cce": "Cargando la ejecución…",
   "5d8d278ff828102d": "Todos los flujos de trabajo",
   "3b0f1659172107e4": "Todos los tipos",
+  "b983f33e0b8e2d68": "Nueva entrada",
+  "5ed0945642a1c755": "Aún no hay nada guardado. Los agentes añaden entradas a medida que conocen el proyecto, o puedes añadir una tú.",
+  "55ccd3515bc69f64": "Ninguna entrada coincide.",
   "33f61ceb98a7f91d": "Más antiguas primero",
   "fafb84c35e1cd95d": "Más recientes primero",
   "5609160185fd6322": [
@@ -23809,6 +23862,66 @@
       {
         "one": ["Intentó actualizar una tarjeta del tablero ", ["count"], " vez"],
         "other": ["Intentó actualizar tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Trabajo planificado en el tablero ", ["count"], " vez"],
+        "other": ["Trabajo planificado en el tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó planificar trabajo en el tablero ", ["count"], " vez"],
+        "other": ["Intentó planificar trabajo en el tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Buscó en la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Buscó en la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó buscar en la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Intentó buscar en la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Guardó en la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Guardó en la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó guardar en la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Intentó guardar en la memoria del proyecto ", ["count"], " veces"]
       }
     ]
   ],

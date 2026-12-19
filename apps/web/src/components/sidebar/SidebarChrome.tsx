@@ -1,6 +1,7 @@
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
+  BrainIcon,
   ChartNoAxesColumnIcon,
   KanbanIcon,
   SettingsIcon,
@@ -264,6 +265,10 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
     closeMobileSidebar();
     void navigate({ to: "/board" });
   };
+  const handleMemoryClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/memory" });
+  };
   const handleSettingsClick = () => {
     closeMobileSidebar();
     void navigate({ to: "/settings" });
@@ -325,6 +330,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             />
           ) : null}
           <SidebarUtilityItem icon={<KanbanIcon />} label={gt`Board`} onClick={handleBoardClick} />
+          <SidebarUtilityItem icon={<BrainIcon />} label={gt`Memory`} onClick={handleMemoryClick} />
           {!hiddenEntries.includes("usage") ? (
             <SidebarUtilityItem
               icon={<ChartNoAxesColumnIcon />}

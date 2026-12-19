@@ -70,6 +70,7 @@ import {
   KanbanIcon,
   UsersIcon,
   LightbulbIcon,
+  BrainIcon,
   CheckIcon,
   ChevronRightIcon,
   CornerLeftUpIcon,
@@ -2118,6 +2119,26 @@ function OpenCommandPaletteDialog(props: {
     icon: <LightbulbIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
       await navigate({ to: "/board", search: { ...boardSearch, capture: true } });
+    },
+  });
+  actionItems.push({
+    kind: "action",
+    value: "action:memory",
+    searchTerms: ["memory", "knowledge", "notes", "decisions", "conventions", "architecture"],
+    title: gt`Open project memory`,
+    icon: <BrainIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/memory", search: boardSearch });
+    },
+  });
+  actionItems.push({
+    kind: "action",
+    value: "action:memory-add",
+    searchTerms: ["remember", "memory", "decision", "known bug", "convention", "save"],
+    title: gt`Save to project memory`,
+    icon: <BrainIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/memory", search: { ...boardSearch, add: true } });
     },
   });
 

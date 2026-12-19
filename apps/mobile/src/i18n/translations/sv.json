@@ -14336,6 +14336,66 @@
       }
     ]
   ],
+  "3151ac024204a1fb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Planerade arbete på tavlan ", ["count"], " gång"],
+        "other": ["Planerade arbete på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "c81d7d85a9058773": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte planera arbete på tavlan ", ["count"], " gång"],
+        "other": ["Försökte planera arbete på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "cbd1fe76023e535b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sökte i projektminnet ", ["count"], " gång"],
+        "other": ["Sökte i projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "00fcd18ca52b2e45": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte söka i projektminnet ", ["count"], " gång"],
+        "other": ["Försökte söka i projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "41aca4e111841f3e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sparade i projektminnet ", ["count"], " gång"],
+        "other": ["Sparade i projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "e086a486d0f1f68a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte spara i projektminnet ", ["count"], " gång"],
+        "other": ["Försökte spara i projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

@@ -1,21 +1,24 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scopeProjectRef } from "@t3tools/client-runtime/environment";
 import {
+  BOARD_AUTOPILOT_MAX_ATTEMPTS,
   type BoardCard,
   type BoardCardId,
   type EnvironmentId,
   type ProjectId,
   repositoryGroupingKeyOf,
 } from "@t3tools/contracts";
+import { boardPromptForCard } from "@t3tools/shared/boardPrompt";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { AsyncResult } from "effect/reactivity";
 import { T, useGT } from "gt-react";
-import { KanbanIcon, UsersIcon } from "lucide-react";
+import { KanbanIcon, NetworkIcon, UsersIcon } from "lucide-react";
 import { useState } from "react";
 
 import { AppRouteModal, AppRouteModalClose } from "~/components/AppRouteModal";
 import { Button } from "~/components/ui/button";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
+import { Toggle, ToggleGroup } from "~/components/ui/toggle-group";
 import {
   Select,
   SelectItem,
@@ -31,7 +34,9 @@ import { serverEnvironment } from "~/state/server";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { useTeamSession, useTeams } from "~/team/teamState";
 
-import { boardPromptForCard } from "./board.logic";
+import { waitingOn } from "./board.logic";
+import { BoardAutopilotControl } from "./BoardAutopilotControl";
+import { BoardGraph } from "./BoardGraph";
 import { BoardColumns, type BoardItem, type BoardItemActions } from "./BoardColumns";
 import { TeamBoard } from "./TeamBoard";
 import { ThreadStatusLink } from "./ThreadStatusLink";
@@ -195,6 +200,7 @@ function ProjectBoard({
   const newThread = useNewThreadHandler();
   const [syncing, setSyncing] = useState(false);
   const [syncNote, setSyncNote] = useState<string | null>(null);
+  const [view, setView] = useState<"columns" | "graph">("columns");
 
   const runSync = async () => {
     if (!canEdit || !issuesSupported) return;
@@ -209,6 +215,15 @@ function ProjectBoard({
           ? gt`Issues are up to date.`
           : gt`${{ added }} added, ${{ moved }} moved from issues.`),
     );
+  };
+
+  const autopilotNote = (card: BoardCard) => {
+    if (card.autopilot == null) return null;
+    const { attempts, note } = card.autopilot;
+    if (attempts >= BOARD_AUTOPILOT_MAX_ATTEMPTS) {
+      return gt`Autopilot gave up after ${{ attempts }} failed tries; edit the card to retry. ${{ reason: note ?? "" }}`;
+    }
+    return note === null ? null : gt`Autopilot: ${{ reason: note }}`;
   };
 
   const data = AsyncResult.getOrElse(query, () => null);
@@ -230,6 +245,10 @@ function ProjectBoard({
     linked: card.threadId !== null,
     claimed: false,
     claimedByMe: false,
+    role: card.role,
+    dependsOn: card.dependsOn,
+    waitingOn: waitingOn(card, byId).map((dependency) => dependency.title),
+    autopilotNote: autopilotNote(card),
   }));
 
   const sendToChat = async (card: BoardCard) => {
@@ -255,8 +274,26 @@ function ProjectBoard({
       const card = byId.get(item.id);
       if (card) void sendToChat(card);
     },
-    edit: (cardId, title, body) =>
-      void update({ environmentId, input: { id: id(cardId), title, body } }),
+    edit: (cardId, { title, body, role, dependsOn }) =>
+      void update({
+        environmentId,
+        input: {
+          id: id(cardId),
+          title,
+          body,
+          ...(role === undefined ? {} : { role }),
+          ...(dependsOn === undefined ? {} : { dependsOn: dependsOn.map(id) }),
+        },
+      }),
+    dependencyOptions: (cardId) =>
+      data.cards
+        .filter(
+          (card) =>
+            card.id !== cardId &&
+            card.column !== "ideas" &&
+            (card.column !== "done" || byId.get(cardId)?.dependsOn.includes(card.id)),
+        )
+        .map((card) => ({ id: card.id, title: card.title })),
     unlink: (cardId) => void update({ environmentId, input: { id: id(cardId), threadId: null } }),
     remove: (cardId) => void remove({ environmentId, input: { id: id(cardId) } }),
     claim: null,
@@ -271,26 +308,56 @@ function ProjectBoard({
 
   return (
     <>
-      {issuesSupported && canEdit ? (
-        <div className="flex shrink-0 items-center justify-end gap-2 px-4 pt-3 text-muted-foreground text-xs">
-          {syncNote === null ? null : <span>{syncNote}</span>}
-          <Button
-            size="compact"
-            variant="outline"
-            disabled={syncing}
-            onClick={() => void runSync()}
-          >
-            <RefreshIcon refreshing={syncing} />
-            <T>Sync issues</T>
-          </Button>
-        </div>
-      ) : null}
-      <BoardColumns
-        items={items}
-        actions={actions}
-        onCapture={(title) => void create({ environmentId, input: { projectId, title } })}
-        autoFocusCapture={capture}
-      />
+      <div className="flex shrink-0 items-center gap-2 px-4 pt-3 text-muted-foreground text-xs">
+        <ToggleGroup
+          aria-label={gt`Board view`}
+          value={[view]}
+          onValueChange={(next) => {
+            const value = next[0];
+            if (value === "columns" || value === "graph") setView(value);
+          }}
+        >
+          <Toggle value="columns">
+            <KanbanIcon />
+            <T>Columns</T>
+          </Toggle>
+          <Toggle value="graph">
+            <NetworkIcon />
+            <T>Graph</T>
+          </Toggle>
+        </ToggleGroup>
+        <div className="flex-1" />
+        <BoardAutopilotControl
+          environmentId={environmentId}
+          projectId={projectId}
+          settings={data.autopilot ?? { enabled: false, maxRunning: 1 }}
+          canEdit={canEdit}
+        />
+        {issuesSupported && canEdit ? (
+          <>
+            {syncNote === null ? null : <span>{syncNote}</span>}
+            <Button
+              size="compact"
+              variant="outline"
+              disabled={syncing}
+              onClick={() => void runSync()}
+            >
+              <RefreshIcon refreshing={syncing} />
+              <T>Sync issues</T>
+            </Button>
+          </>
+        ) : null}
+      </div>
+      {view === "graph" ? (
+        <BoardGraph items={items} renderStatus={actions.renderStatus} />
+      ) : (
+        <BoardColumns
+          items={items}
+          actions={actions}
+          onCapture={(title) => void create({ environmentId, input: { projectId, title } })}
+          autoFocusCapture={capture}
+        />
+      )}
     </>
   );
 }

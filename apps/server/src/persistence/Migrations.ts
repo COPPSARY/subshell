@@ -468,6 +468,9 @@ const migrationEntries = [
     () => import("./Migrations/161_TimelineHistoryReadIndexes.ts"),
   ],
   [162, "BoardCards", () => import("./Migrations/162_BoardCards.ts")],
+  [163, "ProjectMemory", () => import("./Migrations/163_ProjectMemory.ts")],
+  [164, "BoardCardPlan", () => import("./Migrations/164_BoardCardPlan.ts")],
+  [165, "BoardAutopilot", () => import("./Migrations/165_BoardAutopilot.ts")],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
