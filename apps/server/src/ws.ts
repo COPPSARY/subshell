@@ -157,6 +157,7 @@ import * as NativeChildWorkQuery from "./orchestration-v2/NativeChildWorkQuery.t
 import * as ServerConfig from "./config.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
 import * as HomeWidgets from "./homeWidgets.ts";
+import * as Board from "./board/BoardService.ts";
 import * as Keybindings from "./keybindings.ts";
 import * as ExternalLauncher from "./process/externalLauncher.ts";
 import * as ThreadManagementService from "./orchestration-v2/ThreadManagementService.ts";
@@ -3374,6 +3375,7 @@ const layerWsRpc = (
         const providerSessionManager = yield* ProviderSessionManager.ProviderSessionManagerV2;
         const scheduledTasks = yield* ScheduledTasks.ScheduledTaskService;
         const homeWidgets = yield* HomeWidgets.HomeWidgetService;
+        const board = yield* Board.BoardService;
         const workflows = yield* Workflows.Workflows;
         const workflowDefinitions = yield* WorkflowRuntime.WorkflowDefinitions;
         // The service's messages are built from its own attributes, so they are safe to send.
@@ -3975,6 +3977,17 @@ const layerWsRpc = (
           [WS_METHODS.homeWidgetsDelete]: (input) =>
             Effect.annotateCurrentSpan({ "home_widget.id": input.id }).pipe(
               Effect.andThen(homeWidgets.delete(input.id)),
+            ),
+          [WS_METHODS.boardSubscribe]: (input) => board.subscribe(input.projectId),
+          [WS_METHODS.boardCreateCard]: (input) =>
+            board.createCard({ ...input, createdBy: "user" }),
+          [WS_METHODS.boardUpdateCard]: (input) =>
+            Effect.annotateCurrentSpan({ "board_card.id": input.id }).pipe(
+              Effect.andThen(board.updateCard(input)),
+            ),
+          [WS_METHODS.boardDeleteCard]: (input) =>
+            Effect.annotateCurrentSpan({ "board_card.id": input.id }).pipe(
+              Effect.andThen(board.deleteCard(input.id)),
             ),
           [WS_METHODS.scheduledTasksDelete]: (input) =>
             Effect.annotateCurrentSpan({ "scheduled_task.id": input.id }).pipe(
