@@ -1643,6 +1643,75 @@ export function summarizeT3ToolCalls(
           );
       break;
     }
+    case "board-list": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Listed board cards ${{ count }} time`,
+                other: part`Listed board cards ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to list board cards ${{ count }} time`,
+                other: part`Tried to list board cards ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
+    case "board-add": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Added a board card ${{ count }} time`,
+                other: part`Added board cards ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to add a board card ${{ count }} time`,
+                other: part`Tried to add board cards ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
+    case "board-update": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Updated a board card ${{ count }} time`,
+                other: part`Updated board cards ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to update a board card ${{ count }} time`,
+                other: part`Tried to update board cards ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
     case "widget-delete": {
       const count = selected.length;
       label = done

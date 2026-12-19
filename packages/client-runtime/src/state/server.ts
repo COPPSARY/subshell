@@ -1734,6 +1734,10 @@ export function createServerEnvironmentAtoms<R, E>(
       label: "environment-data:server:home-widgets:live",
       tag: WS_METHODS.homeWidgetsSubscribe,
     }),
+    boardLive: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
+      label: "environment-data:server:board:live",
+      tag: WS_METHODS.boardSubscribe,
+    }),
     // A cold transcript scan is measured in seconds, so persist settled daily summaries
     // locally and keep results warm across window switches and revisits. Automatic reads
     // allow the server to reuse a recent superset scan; explicit Refresh forces a fresh scan.
@@ -2099,6 +2103,24 @@ export function createServerEnvironmentAtoms<R, E>(
     deleteHomeWidget: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:server:home-widget:delete",
       tag: WS_METHODS.homeWidgetsDelete,
+      scheduler: configScheduler,
+      concurrency: configConcurrency,
+    }),
+    createBoardCard: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:board:create-card",
+      tag: WS_METHODS.boardCreateCard,
+      scheduler: configScheduler,
+      concurrency: configConcurrency,
+    }),
+    updateBoardCard: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:board:update-card",
+      tag: WS_METHODS.boardUpdateCard,
+      scheduler: configScheduler,
+      concurrency: configConcurrency,
+    }),
+    deleteBoardCard: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:board:delete-card",
+      tag: WS_METHODS.boardDeleteCard,
       scheduler: configScheduler,
       concurrency: configConcurrency,
     }),
