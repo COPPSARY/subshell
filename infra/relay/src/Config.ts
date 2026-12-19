@@ -60,9 +60,12 @@ export class RelayConfiguration extends Context.Service<
     readonly relayIssuer: string;
     readonly apns: ApnsCredentials | null;
     readonly fcmServiceAccount?: Redacted.Redacted<string>;
-    readonly clerkSecretKey: Redacted.Redacted<string>;
-    readonly clerkPublishableKey: string;
-    readonly clerkJwtAudience: string;
+    /** Supabase project URL, e.g. https://<ref>.supabase.co. Issues every client's sign-in. */
+    readonly supabaseUrl: string;
+    /** Supabase secret (service-role) key; reads verified emails for host requests. */
+    readonly supabaseSecretKey: Redacted.Redacted<string>;
+    /** Required `aud` on Supabase access tokens (`authenticated`). */
+    readonly identityAudience: string;
     /** Verifies Clerk `user.deleted` webhooks; unset leaves the webhook route disabled. */
     readonly clerkWebhookSigningSecret?: Redacted.Redacted<string>;
     readonly apnsDeliveryJobSigningSecret: Redacted.Redacted<string>;

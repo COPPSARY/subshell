@@ -7453,6 +7453,9 @@
   "6e63446be265174c": "Otwórz zgłoszenia",
   "130f094fca6dba1f": "Użyj SubShell w innej aplikacji (MCP)",
   "c4a57796810f295b": "Otwórz przepływy pracy",
+  "85409ca587990be9": "Otwórz tablicę",
+  "43a56ef0f48bf3de": "Zapisz pomysł",
+  "62d68f4364cc053d": "Otwórz zespoły",
   "cb786d50180baabf": "Otwórz użycie",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
   "b67bb846c01caafa": "Przejdź do poprzedniego obszaru workspace",
@@ -8125,7 +8128,6 @@
   "1fa714c0c7855545": "Twoi agenci działają na Twoim komputerze.",
   "87265e3805b94798": "Twoi agenci działają na Twoim komputerze. Najpierw uruchom SubShell tam.",
   "0e2f68b7c6915c72": "Otwórz Środowiska",
-  "6b4bbecf3df324fa": "Ponów logowanie",
   "83be7aade7ff6360": "Zalogowano",
   "ec21b232e0eacd4a": "Zaloguj się",
   "665d27df5960e6b2": "Czekanie na Twój komputer…",
@@ -10219,8 +10221,6 @@
   "f3232d0fa98c4014": "Zamknij tę stronę i rozpocznij logowanie ponownie ze swojego agenta.",
   "47ab21883dc618d5": "Otwórz tę stronę w osobnym oknie",
   "9da717fbc5b08a6d": "Dla Twojego bezpieczeństwa logowania agentów nie mogą być zatwierdzane wewnątrz innej strony.",
-  "292e4d639a9c548c": "Nie udało się wczytać logowania",
-  "faebada1503a1b29": "Logowanie SubShell Connect nie zostało wczytane. Sprawdź połączenie, a następnie spróbuj ponownie.",
   "8083855caa76e0e9": "Logowanie agenta",
   "cd3d2b41a41c084e": "Łączenie z SubShell Connect",
   "c676da8becd21c5a": "Chwila, Twoje konto się wczytuje.",
@@ -10368,6 +10368,38 @@
   "984c25ffcae69300": "Dodaj backend",
   "08570ee0982df89d": "Parowanie...",
   "3bbae7c96b6cbfc3": "Otwórz aplikację",
+  "016a481c2175139c": "Pomysły",
+  "e28620d739dabd57": "Do zrobienia",
+  "9f6c523d5c8281ea": "W toku",
+  "80eea8bf570080ab": "Przegląd",
+  "8bd7c4a230951341": "Tablica",
+  "962ef6f788b3f19c": "Projekt tablicy",
+  "346cadf6447df05a": "Czyja tablica",
+  "ca21270e3b19e30b": "Tylko ja",
+  "2f46c6ffeb780840": "Zgłoszenia są aktualne.",
+  "eaea4e99ea3c132b": ["Ze zgłoszeń: dodano ", ["added"], ", przeniesiono ", ["moved"], "."],
+  "794f843e12bfb3c7": "Nie udało się wczytać tablicy.",
+  "39341771533db88f": "Wczytywanie tablicy…",
+  "a7cc482525651d5c": "Zapisz pomysł…",
+  "1aa8ed6d5ef93be5": "Nowy pomysł",
+  "6758bb9254e55b59": "Szczegóły dla agenta",
+  "81a8067b4922e7f8": "Akcje karty",
+  "21e7e9eb8d7b76c5": ["Przenieś do: ", ["column"]],
+  "fd0a7c2b18ce228b": "Nierozpoczęte",
+  "f1f55521bea76543": "Tablica",
+  "4c601b6079fe9398": "Tylko ja",
+  "27db937cba80a4da": "Zespoły",
+  "818fd31203b589aa": "Dodaj projekt, aby utworzyć tablicę.",
+  "9548567b28be32fb": "Ten projekt nie ma zdalnego repozytorium Git, więc nie może udostępniać tablicy. Najpierw wypchnij go na GitHub lub inny serwis.",
+  "bf8ee537babe09ec": "Synchronizuj zgłoszenia",
+  "19bd1fde961f22c9": "Przejęta",
+  "663111506a08082c": ["Nie udało się wczytać tablicy zespołu: ", ["reason"]],
+  "5c7e916e0600f868": "Wczytywanie tablicy zespołu…",
+  "83b0bbe539bba2fc": "Członek zespołu",
+  "69835bcc9534cd9e": "Wyślij do czatu",
+  "caddf9a0e10ab9a3": "Przejmij",
+  "bd88c7183bd05586": "Zwolnij",
+  "dddeb3c326ddab16": "Zwolnij tę kartę",
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "m ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "m"],
@@ -12867,59 +12899,10 @@
     "."
   ],
   "3bd17825c03a079e": "Usuń z tego urządzenia",
-  "926e2de6a10714f0": [
-    "Powiąż płatne konto T3 Chat, aby mieć więcej tuneli SubShell Connect: do ",
-    ["pro"],
-    " z Pro, ",
-    ["premier"],
-    " z Premier."
-  ],
-  "b585750ca136f35d": "Niepowiązane",
-  "9a17753b519411c1": "Powiązanie potwierdzisz na t3.chat.",
-  "1cfb37b6d2f91c9e": "Odwiązywanie…",
-  "924e0352121dc0b3": "Odwiąż",
+  "ca4c9a2f87404e30": "Komputery",
+  "6fc59e5fca573881": "Konto SubShell Connect",
   "e544353b2d8a5979": "Otwieranie…",
   "7a4db055ee56bc24": "Powiąż T3 Chat",
-  "047c980f665d118c": [
-    "Premier · do ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tuneli"
-  ],
-  "4b8588ed7561704f": [
-    "Pro · do ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tuneli.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Ulepsz w T3 Chat"
-    },
-    " ",
-    "do Premier za ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Ulepsz w T3 Chat"
-    },
-    " ",
-    "po więcej tuneli"
-  ],
-  "c62b030942233a2e": "Nie udało się wczytać powiązania T3 Chat",
-  "b6525d5e2b90a93f": "Ten serwer SubShell Connect nie obsługuje powiązania z T3 Chat.",
   "ac298836b1483a1a": [
     "Potwierdź na",
     " ",
@@ -12930,7 +12913,6 @@
     },
     ", a potem wybierz Odśwież."
   ],
-  "be0ec5b5af61eec6": "Ponów SubShell Connect",
   "fd076f0f04602553": "Zaloguj się do SubShell Connect",
   "e6c774f715d65012": "Data powiązania niedostępna",
   "94faa9bf76c95da8": ["Powiązano ", ["date"]],
@@ -12984,13 +12966,6 @@
   "b7839c9072cf0aa7": "Dodaj trasę",
   "b807c0ec8ad11835": "Dodaj",
   "c246e33dafd359cc": "Dodaj",
-  "6e9c8c936d00accd": "Prośba o autoryzację",
-  "574d77de110f6229": "Ten link połączenia jest niekompletny",
-  "44a4ac4b96c80f53": "W tym linku brakuje prośby o autoryzację. Uruchom ponownie \\`t3 connect\\` w terminalu i otwórz świeżo wypisany adres URL.",
-  "07f8d431b51259fc": "Autoryzacja w przeglądarce",
-  "4875506ed308b0d1": "Łączenie Twojego terminala",
-  "68ad4215355230e7": "Przekierowanie, aby autoryzować SubShell Connect dla Twojego CLI…",
-  "ed42a0caeef1819c": "Zaloguj się, aby kontynuować autoryzację SubShell Connect dla Twojego CLI.",
   "b3a5fbbe45a4bf16": "Publikuj",
   "08f25beb431e8577": "Połącz urządzenia",
   "9725cc5f343377b5": "SubShell Connect włączone",
@@ -18267,6 +18242,9 @@
   "d12a179efc5bf053": [["platform"], " niedostępne"],
   "66d57dda38bd60f6": "Nie skonfigurowano na tym komputerze.",
   "f5b66c481aa3e4df": "Edytuj",
+  "eeeb6efeefa936bb": "Odłącz wątek",
+  "aba29e77e52bca46": "Usuń",
+  "066217798e6896ad": "Agent",
   "3b20ef0670ae4b0b": "Komputer przez SSH",
   "121ccffacb6b8c6d": "Symulatory Expo",
   "130b55a1410a8030": "Pula Simlock (alfa)",
@@ -19185,6 +19163,7 @@
   "e1c2c3bd84d7bcd7": "Ta aplikacja nie jest połączona z żadnym z wybranych komputerów.",
   "c2553b323479499a": "Ta aplikacja nie zna innych komputerów. Najpierw dodaj je w sekcji Środowiska.",
   "18b1d4d42b945b34": "Komputery",
+  "9c25cb074d8f049f": "Klienci mobilni",
   "03860d65c4052ab5": "Sprawdzanie, które komputery są już powiązane…",
   "6ae265d3fb660da8": "Nie udało się wczytać powiązanych środowisk",
   "0b6c86f601844b68": "Brak powiązanych środowisk",
@@ -19616,6 +19595,7 @@
   "50c877d9fa8db3ec": "Skopiuj link logowania",
   "663df6ba60de573b": "Otwórz dokumentację",
   "78a1a02732fc74e8": "Wyloguj się",
+  "328103f698ca1709": "Konto SubShell Connect",
   "cc3ba9e67fbfaf2b": [
     "Wpisz kod",
     " ",
@@ -21445,8 +21425,6 @@
   "f3884f4e29e50718": "Zaloguj się przez GitHub",
   "f932a5c20cca3fa7": "Zaloguj się poniżej, aby w pełni korzystać z aplikacji",
   "4ce0ed431793c08c": "Zaloguj się przez Google",
-  "ac1c9d60f51adb0b": "Zaloguj się przez e-mail",
-  "02b46c0369b573ca": "Zaloguj się kluczem dostępu",
   "0bf62ec4a057e34d": "Nie udało się zalogować",
   "32597d36fc24d5f2": "Spróbuj ponownie lub pomiń na razie.",
   "c97e21dd6897fa79": [
@@ -23802,6 +23780,29 @@
     ["version"],
     " ponownie z przycisku aktualizacji."
   ],
+  "394a951013b2c44a": "Zespoły",
+  "43d0611b35057dcf": ["Nie udało się wczytać zespołów: ", ["reason"]],
+  "1f3d36cbe04ecd0e": "Nazwa nowego zespołu",
+  "a147d757b5a90333": ["Zaproszenie do zespołu ", ["team"]],
+  "51571c47309e1d8e": "(ty)",
+  "82e51b23022c7c0d": "Właściciel",
+  "cf96c16d2ed21fcc": "Członek",
+  "0e1688e5b533fed4": [["email"], " (zaproszono)"],
+  "bff233c11c9462e2": "wspolpracownik@example.com",
+  "47c07117f552e895": "Zaproś e-mailem",
+  "cb3e58a526dd67cb": ["Usunąć ", ["team"], " i jego tablicę dla wszystkich?"],
+  "d1ffbd05fd82532d": "Zespół współdzieli jedną tablicę na repozytorium. Każdy pracuje we własnej kopii repo i wysyła karty do własnych agentów; zespół widzi, kto wziął kartę i jak radzi sobie jego agent. Kod i czaty nigdy nie opuszczają twojego komputera.",
+  "eb3e97ac6073c52b": "Zaproszenia",
+  "3bbc932573cfc880": "Wczytywanie zespołów…",
+  "76ad765ed3c788e5": "Utwórz zespół",
+  "c0d1b799a27dcb72": "Zaloguj się do SubShell Connect, aby utworzyć zespół lub przyjąć zaproszenie.",
+  "c8a8ca9731495a25": "Dołącz",
+  "78d83393d689e746": "Otwórz tablicę",
+  "1eaa90d750a4d70d": "Opuść",
+  "d106acbd17b045e4": "Wycofaj",
+  "b95f4196cd74e4c2": "Zaproś",
+  "a007c994c237676e": "Dołączają, logując się do SubShell Connect tym adresem Google i otwierając Zespoły.",
+  "d94af21398a0ba7b": "Usuń zespół",
   "9e415f0ae5ad30e1": "Aktualizacja dostawcy przerwana",
   "aed147971ae54e39": "Nie udało się skopiować",
   "6f1987ad33d55517": ["Nasycenie i jasność: ", ["label"]],
@@ -25257,15 +25258,15 @@
   "66825eec862c9c1c": "Włącz tylko to, co chcesz wypróbować. Każdą z nich możesz później wyłączyć tutaj.",
   "454bb336dd9f898e": "Wróć",
   "0cba1f5dd57f69fe": "Rozumiem",
-  "a94d37b106f629c7": [
-    "Udostępnij wątek gościowi, który ogląda go na żywo w przeglądarce i wysyła wiadomości przez Ciebie zatwierdzane. Wymaga SubShell Connect: zaloguj się i powiąż ten komputer w",
+  "6dbf3c23686f9b0b": [
+    "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs SubShell Connect: link this machine in",
     " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "Udostępnianie i dostęp"
+      "c": "Sharing & access"
     },
-    ". Wyłączenie kończy wszystkie linki gości."
+    ". Turning it off stops every guest link."
   ],
   "81ad9489bfd5e1e6": [
     "Pozwól panelowi urządzeń dzierżawić symulatory i emulatory z Twojej własnej",
@@ -25437,6 +25438,78 @@
         "many": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"],
         "one": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " raz"],
         "other": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wyświetlono listę kart tablicy ", ["count"], " raz"],
+        "few": ["Wyświetlono listę kart tablicy ", ["count"], " razy"],
+        "many": ["Wyświetlono listę kart tablicy ", ["count"], " razy"],
+        "other": ["Wyświetlono listę kart tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " raz"],
+        "few": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " razy"],
+        "many": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " razy"],
+        "other": ["Próbowano wyświetlić listę kart tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Dodano kartę do tablicy ", ["count"], " raz"],
+        "few": ["Dodano karty do tablicy ", ["count"], " razy"],
+        "many": ["Dodano karty do tablicy ", ["count"], " razy"],
+        "other": ["Dodano karty do tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano dodać kartę do tablicy ", ["count"], " raz"],
+        "few": ["Próbowano dodać karty do tablicy ", ["count"], " razy"],
+        "many": ["Próbowano dodać karty do tablicy ", ["count"], " razy"],
+        "other": ["Próbowano dodać karty do tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zaktualizowano kartę tablicy ", ["count"], " raz"],
+        "few": ["Zaktualizowano karty tablicy ", ["count"], " razy"],
+        "many": ["Zaktualizowano karty tablicy ", ["count"], " razy"],
+        "other": ["Zaktualizowano karty tablicy ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zaktualizować kartę tablicy ", ["count"], " raz"],
+        "few": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"],
+        "many": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"],
+        "other": ["Próbowano zaktualizować karty tablicy ", ["count"], " razy"]
       }
     ]
   ],

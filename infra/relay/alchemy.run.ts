@@ -1,14 +1,11 @@
-import * as AWS from "@alchemy.run/aws";
 // oxlint-disable effecttsgo/layer-merge-all-with-dependencies -- Alchemy provider helpers expose framework-owned any requirements.
 import * as Alchemy from "alchemy";
 import * as Output from "alchemy/Output";
 import * as Axiom from "@alchemy.run/axiom";
 import * as Cloudflare from "@alchemy.run/cloudflare";
-import * as Drizzle from "@alchemy.run/drizzle";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import * as Planetscale from "@alchemy.run/planetscale";
 
 import { PublishClientConfig } from "./src/clientConfig.ts";
 import { AnnotateDeploy } from "./src/deployAnnotation.ts";
@@ -25,18 +22,14 @@ export default Alchemy.Stack(
     providers: Layer.mergeAll(
       Axiom.providers(),
       Cloudflare.providers(),
-      Drizzle.providers(),
-      Planetscale.providers(),
       PreviewTunnelSweepProvider(),
     ),
-    // Secrets are sealed client-side under infra/state-key's KMS key before they reach the store.
-    state: Cloudflare.state().pipe(
-      Layer.provide(AWS.stateEncryption({ kmsKeyId: "alias/t3code-alchemy-state" })),
-    ),
+    // SubShell keeps Alchemy state in its own Cloudflare account. Upstream seals it with an AWS
+    // KMS key (infra/state-key); add that layer back before sharing the account with others.
+    state: Cloudflare.state(),
   },
   Effect.gen(function* () {
     const { stage } = yield* Alchemy.Stack;
-    const db = yield* RelayDb.PlanetscaleDatabase;
     const hyperdrive = yield* RelayDb.RelayHyperdrive;
     const managedEndpointZone = yield* ManagedEndpointZone.pipe(Effect.orDie);
     const relayApiZone = yield* RelayApiZone.pipe(Effect.orDie);
@@ -67,8 +60,6 @@ export default Alchemy.Stack(
     });
 
     return {
-      databaseName: db.database.name,
-      databaseBranchName: db.branch?.name ?? "main",
       hyperdriveName: hyperdrive.name,
       workerName: api.workerName,
       url: api.url,

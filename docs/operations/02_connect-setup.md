@@ -1,58 +1,61 @@
-# T3 Connect setup
+# SubShell Connect setup
 
-Deployment and client configuration for T3 Connect. See [T3 Connect](../internals/06_t3-connect.md) for trust boundaries and [infra/relay/README.md](../../infra/relay/README.md#deployment) for relay provisioning.
+Deployment and client configuration for SubShell Connect. See [SubShell Connect](../internals/06_t3-connect.md) for trust boundaries and [infra/relay/README.md](../../infra/relay/README.md#deployment) for relay provisioning.
+
+Identity is Supabase Auth (Google sign-in). The relay's database is the same Supabase project's Postgres. Nothing calls T3's hosted services.
 
 ## Public application configuration
 
-T3 Connect is disabled in a fresh clone. Copy `.env.example` to `.env` for production, or set these public identifiers in `.env` / `.env.local` (process env > `.env.local` > `.env`):
+SubShell Connect is off in a fresh clone. Set these public values in `.env` / `.env.local` (process env > `.env.local` > `.env`):
 
 ```dotenv
-T3CODE_CLERK_PUBLISHABLE_KEY=<publishable key>
-T3CODE_CLERK_JWT_TEMPLATE=<JWT template name>
-T3CODE_CLERK_CLI_OAUTH_CLIENT_ID=<public OAuth application client ID>
+T3CODE_SUPABASE_URL=https://<project-ref>.supabase.co
+T3CODE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 T3CODE_RELAY_URL=https://relay.example.com
 ```
 
-`CLERK_SECRET_KEY` belongs only in relay secrets, never in client config. Client and bundled-server builds embed these values at build time; EAS preview/production environments need the publishable key, JWT template, and relay URL.
+Clients turn SubShell Connect on only when all three are set. Desktop, the bundled server and mobile builds embed them at build time; web reads `VITE_*` copies, and mobile reads `EXPO_PUBLIC_*` copies when they are set. The Supabase secret key belongs only in the relay's `infra/relay/.env`, never in client config.
 
-## Clerk setup
+## Supabase setup
 
-### CLI OAuth application
+### Google sign-in
 
-Create a public OAuth application in Clerk (authorization code + PKCE):
+Under **Authentication → Sign In / Providers**, enable Google with your Google OAuth client. In Google Cloud, the client's authorized redirect URI is `https://<project-ref>.supabase.co/auth/v1/callback`.
 
-1. Redirect URI: `http://127.0.0.1:34338/callback`
-2. Scopes: `openid`, `profile`, `email`, `offline_access`
-3. Enable **Device authorization grant** (required for headless/SSH login; Clerk enables it per account on request).
-4. Set `T3CODE_CLERK_CLI_OAUTH_CLIENT_ID` to its public client ID.
+Under **Authentication → JWT Keys**, use asymmetric signing keys (ECC or RSA). The relay verifies access tokens against the project's JWKS and does not hold the legacy shared JWT secret.
 
-### JWT template
+### Redirect URLs
 
-Create a Clerk JWT template named `t3-relay` with `{ "aud": "t3-code-relay" }`. Set `T3CODE_CLERK_JWT_TEMPLATE=t3-relay` on clients and `CLERK_JWT_AUDIENCE=t3-code-relay` on the relay.
+Under **Authentication → URL Configuration**, add every place a sign-in may return to:
 
-### Desktop OAuth redirects
+| Client                 | Redirect URL                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| Desktop (release, dev) | `t3code://app/**`, `t3code-dev://app/**`                                                 |
+| CLI (`t3 connect`)     | `http://127.0.0.1:34338/callback**`                                                      |
+| Web dev server         | `http://localhost:5733/**`, `http://127.0.0.1:5733/**`                                   |
+| Local `t3` web         | `http://localhost:3773/**`, `http://127.0.0.1:3773/**`                                   |
+| Mobile (each variant)  | `t3code://auth-callback`, `t3code-dev://auth-callback`, `t3code-preview://auth-callback` |
+| Hosted web app (later) | `https://<your app domain>/**`                                                           |
 
-Enable Clerk's Native API, add `t3code-dev://app/` and `t3code://app/` to the SSO redirect allowlist, and add `t3code-dev://app` and `t3code://app` to `allowed_origins` via `PATCH https://api.clerk.com/v1/instance` (preserving existing entries).
+Set **Site URL** to the hosted web app once it exists; until then `http://localhost:5733` is fine. A sign-in that returns anywhere else is refused by Supabase.
 
-### Android native sign-in redirects
+### Headless sign-in
 
-In Clerk **Native applications > Allowlist for mobile SSO redirect**, allow each variant's callback:
-
-| Variant     | Callback                                      |
-| ----------- | --------------------------------------------- |
-| Development | `clerk://com.t3tools.t3code.dev.callback`     |
-| Preview     | `clerk://com.t3tools.t3code.preview.callback` |
-| Production  | `clerk://com.t3tools.t3code.callback`         |
+`t3 connect` on a machine without a browser prints the Google sign-in URL. Open it on any device; the browser ends on a `127.0.0.1:34338/callback` page that does not load. Paste that page's address back into the terminal. The code in it only works with the PKCE verifier held by that terminal. `t3 connect --for <email>` still asks a signed-in device to approve instead.
 
 ### Restricting sign-ups
 
-Use Clerk's allowlist or Restricted mode for new sign-ups (an enabled empty allowlist blocks all sign-ups). Ban the account in Clerk to revoke existing sessions.
+Turn off **Allow new users to sign up** under Authentication settings to freeze the user list, or delete a user to end their access. Relay tokens they already hold expire within their short lifetime.
 
-### Account deletion webhook
+### Database
 
-Under Clerk **Webhooks**, add an endpoint at `https://<relay domain>/v1/webhooks/clerk` subscribed to `user.deleted`, and set its signing secret as `CLERK_WEBHOOK_SIGNING_SECRET` on the relay. Deleting a user in Clerk then records the deletion, and the relay's five-minute cron tears down their managed tunnels and deletes their relay rows, retrying until a pass succeeds after the user's relay tokens have expired. Each deletion is a row in `relay_account_deletions`: pending while `completed_at` is null (`attempts` climbing means it keeps failing), then kept as the record of which account was deleted and when. Before restoring the relay database from a backup, export `relay_account_deletions`: the backup may predate some requests. After the restore, insert the exported rows that are missing, then set `completed_at` back to null on every row so the restored data is deleted again. Without the secret the route answers 404.
+The relay's tables live in the project's `public` schema, which PostgREST exposes. `infra/relay/scripts/supabase-migrate.ts` applies the relay migrations, enables row-level security on every relay table, revokes all access from `anon` and `authenticated`, and grants only the `subshell_relay` login role. Run it after pulling new relay migrations:
 
-Each deletion whose `user.deleted` event carries the user's primary email address gets a notice once it completes, saying the account's data will be gone within 30 days. The address is kept in `notify_email` only until then. The relay sends through Cloudflare Email Sending from `noreply@mail.<RELAY_API_ZONE_NAME>`. The `prod` stage creates that sending subdomain, and every other stage sends from it, so those stages can send only after `prod` has deployed it. A notice that keeps failing is retried on each sweep and given up after a day; `notify_email` is cleared either way.
+```sh
+cd infra/relay && node scripts/supabase-migrate.ts
+```
+
+It reads `SUBSHELL_DATABASE_URL` (the session pooler on port 5432) and `SUBSHELL_RELAY_DB_PASSWORD` from `infra/relay/.env.local` or `.env`. The Worker reaches Postgres through Cloudflare Hyperdrive as `subshell_relay`.
 
 ## Android FCM push setup
 
@@ -63,17 +66,12 @@ The relay sends Android push notifications directly via FCM HTTP v1 (no Expo Pus
 3. Enable the FCM API and store the Firebase service-account JSON only in the relay's `FCM_SERVICE_ACCOUNT` secret (never in EAS app env or the repo). Set `APNS_ENABLED=false` for an Android-only relay stage.
 4. For local smoke/watch verification without deploying a relay, use `vp run push:android:smoke` and `vp run push:android:watch` from `infra/relay`.
 
+## Mobile builds
+
+Mobile builds read `SUBSHELL_EAS_PROJECT_ID`, `SUBSHELL_EXPO_OWNER`, `SUBSHELL_APPLE_TEAM_ID` and `SUBSHELL_HOSTED_APP_HOST` from the repo env. Without them a build has no over-the-air updates and no `https` thread links. Local development builds need none of them.
+
+The `mobile-nitro` client keeps SubShell Connect off until its native sign-in moves to Supabase; it still connects to servers directly.
+
 ## Desktop passkeys
 
-For a signed macOS build (`com.t3tools.t3code`):
-
-1. Create an explicit macOS App ID with **Associated Domains** and a matching distribution provisioning profile.
-2. In Clerk Native API settings, add an iOS app with the same Apple Team ID and bundle ID, and verify `https://<frontend-api>/.well-known/apple-app-site-association` includes `<TEAM_ID>.com.t3tools.t3code`.
-3. Configure signing per [Apple signing and notarization](./03_release.md#apple-signing-and-notarization-macos). Local signed builds use `T3CODE_APPLE_TEAM_ID`, `T3CODE_MACOS_PROVISIONING_PROFILE`, and optionally `T3CODE_CLERK_PASSKEY_RP_DOMAINS`. Bump the build version after changing Associated Domains so macOS refreshes cached Shared Web Credentials.
-
-Unsigned `dev:desktop` cannot exercise passkeys. For renderer HMR with passkeys, launch an installed signed build against `vp run dev:web`:
-
-```sh
-VITE_DEV_SERVER_URL=http://127.0.0.1:5733 T3CODE_PORT=13773 \
-  "/Applications/T3 Code (Alpha).app/Contents/MacOS/T3 Code (Alpha)"
-```
+Signed macOS builds that need passkeys set `T3CODE_APPLE_TEAM_ID`, `T3CODE_MACOS_PROVISIONING_PROFILE` and `T3CODE_PASSKEY_RP_DOMAINS`, per [Apple signing and notarization](./03_release.md#apple-signing-and-notarization-macos). SubShell Connect sign-in itself does not use passkeys.

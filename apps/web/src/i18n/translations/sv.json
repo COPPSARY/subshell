@@ -6660,6 +6660,9 @@
   "6e63446be265174c": "Öppna ärenden",
   "130f094fca6dba1f": "Använd SubShell i en annan app (MCP)",
   "c4a57796810f295b": "Öppna arbetsflöden",
+  "85409ca587990be9": "Öppna tavlan",
+  "43a56ef0f48bf3de": "Anteckna en idé",
+  "62d68f4364cc053d": "Öppna team",
   "cb786d50180baabf": "Öppna användning",
   "43bf8f748f083289": "Fokusera nästa område i arbetsytan",
   "b67bb846c01caafa": "Fokusera föregående område i arbetsytan",
@@ -7313,7 +7316,6 @@
   "1fa714c0c7855545": "Dina agenter körs på din dator.",
   "87265e3805b94798": "Dina agenter körs på din dator. Starta SubShell där först.",
   "0e2f68b7c6915c72": "Öppna Miljöer",
-  "6b4bbecf3df324fa": "Försök logga in igen",
   "83be7aade7ff6360": "Inloggad",
   "ec21b232e0eacd4a": "Logga in",
   "665d27df5960e6b2": "Väntar på din dator…",
@@ -9189,8 +9191,6 @@
   "f3232d0fa98c4014": "Stäng den här sidan och starta inloggningen igen från din agent.",
   "47ab21883dc618d5": "Öppna den här sidan i ett eget fönster",
   "9da717fbc5b08a6d": "Av säkerhetsskäl kan agentinloggningar inte godkännas inuti en annan webbplats.",
-  "292e4d639a9c548c": "Kunde inte läsa in inloggningen",
-  "faebada1503a1b29": "SubShell Connect-inloggningen lästes inte in. Kontrollera anslutningen och försök igen.",
   "8083855caa76e0e9": "Agentinloggning",
   "cd3d2b41a41c084e": "Ansluter till SubShell Connect",
   "c676da8becd21c5a": "Ett ögonblick medan ditt konto läses in.",
@@ -9338,6 +9338,38 @@
   "984c25ffcae69300": "Lägg till backend",
   "08570ee0982df89d": "Parkopplar...",
   "3bbae7c96b6cbfc3": "Öppna app",
+  "016a481c2175139c": "Idéer",
+  "e28620d739dabd57": "Att göra",
+  "9f6c523d5c8281ea": "Pågår",
+  "80eea8bf570080ab": "Granskning",
+  "8bd7c4a230951341": "Tavla",
+  "962ef6f788b3f19c": "Tavlans projekt",
+  "346cadf6447df05a": "Vems tavla",
+  "ca21270e3b19e30b": "Bara jag",
+  "2f46c6ffeb780840": "Ärendena är uppdaterade.",
+  "eaea4e99ea3c132b": [["added"], " tillagda, ", ["moved"], " flyttade från ärenden."],
+  "794f843e12bfb3c7": "Det gick inte att läsa in tavlan.",
+  "39341771533db88f": "Läser in tavlan…",
+  "a7cc482525651d5c": "Anteckna en idé…",
+  "1aa8ed6d5ef93be5": "Ny idé",
+  "6758bb9254e55b59": "Detaljer för agenten",
+  "81a8067b4922e7f8": "Kortåtgärder",
+  "21e7e9eb8d7b76c5": ["Flytta till ", ["column"]],
+  "fd0a7c2b18ce228b": "Inte påbörjad",
+  "f1f55521bea76543": "Tavla",
+  "4c601b6079fe9398": "Bara jag",
+  "27db937cba80a4da": "Team",
+  "818fd31203b589aa": "Lägg till ett projekt för att starta en tavla.",
+  "9548567b28be32fb": "Det här projektet saknar Git-fjärrförråd och kan därför inte dela en tavla. Pusha det till GitHub eller en annan värd först.",
+  "bf8ee537babe09ec": "Synka ärenden",
+  "19bd1fde961f22c9": "Tagen",
+  "663111506a08082c": ["Kunde inte läsa in teamets tavla: ", ["reason"]],
+  "5c7e916e0600f868": "Läser in teamets tavla…",
+  "83b0bbe539bba2fc": "En teammedlem",
+  "69835bcc9534cd9e": "Skicka till chatten",
+  "caddf9a0e10ab9a3": "Ta",
+  "bd88c7183bd05586": "Släpp",
+  "dddeb3c326ddab16": "Frigör kortet",
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " min ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " h ", ["minutes"], " min"],
@@ -11737,59 +11769,10 @@
     " för att avregistrera den där."
   ],
   "3bd17825c03a079e": "Ta bort från den här enheten",
-  "926e2de6a10714f0": [
-    "Länka ett betalt T3 Chat-konto för fler SubShell Connect-tunnlar: upp till ",
-    ["pro"],
-    " med Pro, ",
-    ["premier"],
-    " med Premier."
-  ],
-  "b585750ca136f35d": "Inte länkat",
-  "9a17753b519411c1": "Du bekräftar länken på t3.chat.",
-  "1cfb37b6d2f91c9e": "Tar bort länk…",
-  "924e0352121dc0b3": "Ta bort länk",
+  "ca4c9a2f87404e30": "Datorer",
+  "6fc59e5fca573881": "SubShell Connect-konto",
   "e544353b2d8a5979": "Öppnar…",
   "7a4db055ee56bc24": "Länka T3 Chat",
-  "047c980f665d118c": [
-    "Premier · upp till ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tunnlar"
-  ],
-  "4b8588ed7561704f": [
-    "Pro · upp till ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tunnlar.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Uppgradera på T3 Chat"
-    },
-    " ",
-    "till Premier för ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Uppgradera på T3 Chat"
-    },
-    " ",
-    "för fler tunnlar"
-  ],
-  "c62b030942233a2e": "Kunde inte läsa in T3 Chat-länken",
-  "b6525d5e2b90a93f": "Den här SubShell Connect-servern stöder inte länkning till T3 Chat.",
   "ac298836b1483a1a": [
     "Bekräfta på",
     " ",
@@ -11800,7 +11783,6 @@
     },
     " och välj sedan Uppdatera."
   ],
-  "be0ec5b5af61eec6": "Försök med SubShell Connect igen",
   "fd076f0f04602553": "Logga in på SubShell Connect",
   "e6c774f715d65012": "Länkdatumet är inte tillgängligt",
   "94faa9bf76c95da8": ["Länkad ", ["date"]],
@@ -11854,13 +11836,6 @@
   "b7839c9072cf0aa7": "Lägg till rutt",
   "b807c0ec8ad11835": "Lägg till",
   "c246e33dafd359cc": "Lägg till",
-  "6e9c8c936d00accd": "Auktoriseringsbegäran",
-  "574d77de110f6229": "Den här anslutningslänken är ofullständig",
-  "44a4ac4b96c80f53": "Länken saknar sin auktoriseringsbegäran. Kör `t3 connect` igen i terminalen och öppna den nyutskrivna URL:en.",
-  "07f8d431b51259fc": "Auktorisering i webbläsaren",
-  "4875506ed308b0d1": "Ansluter din terminal",
-  "68ad4215355230e7": "Omdirigerar för att auktorisera SubShell Connect för ditt CLI…",
-  "ed42a0caeef1819c": "Logga in för att fortsätta auktorisera SubShell Connect för ditt CLI.",
   "b3a5fbbe45a4bf16": "Publicera",
   "08f25beb431e8577": "Anslut enheter",
   "9725cc5f343377b5": "SubShell Connect är aktiverat",
@@ -16761,6 +16736,9 @@
   "d12a179efc5bf053": [["platform"], " inte tillgänglig"],
   "66d57dda38bd60f6": "Inte konfigurerad på den här datorn.",
   "f5b66c481aa3e4df": "Redigera",
+  "eeeb6efeefa936bb": "Koppla bort tråden",
+  "aba29e77e52bca46": "Ta bort",
+  "066217798e6896ad": "Agent",
   "3b20ef0670ae4b0b": "Dator via SSH",
   "121ccffacb6b8c6d": "Expo-simulatorer",
   "130b55a1410a8030": "Simlock-pool (alfa)",
@@ -17627,6 +17605,7 @@
   "e1c2c3bd84d7bcd7": "Den här appen är inte ansluten till någon av datorerna du valde.",
   "c2553b323479499a": "Den här appen känner inte till några andra datorer. Lägg först till dem under Miljöer.",
   "18b1d4d42b945b34": "Datorer",
+  "9c25cb074d8f049f": "Mobila klienter",
   "03860d65c4052ab5": "Kontrollerar vilka datorer som redan är länkade…",
   "6ae265d3fb660da8": "Kunde inte läsa in länkade miljöer",
   "0b6c86f601844b68": "Inga länkade miljöer",
@@ -18055,6 +18034,7 @@
   "50c877d9fa8db3ec": "Kopiera inloggningslänk",
   "663df6ba60de573b": "Öppna dokumentation",
   "78a1a02732fc74e8": "Logga ut",
+  "328103f698ca1709": "SubShell Connect-konto",
   "cc3ba9e67fbfaf2b": [
     "Ange koden",
     " ",
@@ -19849,8 +19829,6 @@
   "f3884f4e29e50718": "Logga in med GitHub",
   "f932a5c20cca3fa7": "Logga in nedan för bästa upplevelse",
   "4ce0ed431793c08c": "Logga in med Google",
-  "ac1c9d60f51adb0b": "Logga in med e-post",
-  "02b46c0369b573ca": "Logga in med en nyckel",
   "0bf62ec4a057e34d": "Det gick inte att logga in",
   "32597d36fc24d5f2": "Försök igen eller hoppa över nu.",
   "c97e21dd6897fa79": [
@@ -22001,6 +21979,29 @@
     ["version"],
     " igen med uppdateringsknappen."
   ],
+  "394a951013b2c44a": "Team",
+  "43d0611b35057dcf": ["Kunde inte läsa in dina team: ", ["reason"]],
+  "1f3d36cbe04ecd0e": "Namn på nytt team",
+  "a147d757b5a90333": ["Du är inbjuden till ", ["team"]],
+  "51571c47309e1d8e": "(du)",
+  "82e51b23022c7c0d": "Ägare",
+  "cf96c16d2ed21fcc": "Medlem",
+  "0e1688e5b533fed4": [["email"], " (inbjuden)"],
+  "bff233c11c9462e2": "kollega@example.com",
+  "47c07117f552e895": "Bjud in via e-post",
+  "cb3e58a526dd67cb": ["Ta bort ", ["team"], " och dess tavla för alla?"],
+  "d1ffbd05fd82532d": "Ett team delar en tavla per förråd. Alla arbetar i sin egen kopia av förrådet och skickar kort till sina egna agenter; teamet ser vem som tagit ett kort och hur agenten ligger till. Kod och chattar lämnar aldrig din dator.",
+  "eb3e97ac6073c52b": "Inbjudningar",
+  "3bbc932573cfc880": "Läser in team…",
+  "76ad765ed3c788e5": "Skapa team",
+  "c0d1b799a27dcb72": "Logga in på SubShell Connect för att skapa ett team eller tacka ja till en inbjudan.",
+  "c8a8ca9731495a25": "Gå med",
+  "78d83393d689e746": "Öppna tavla",
+  "1eaa90d750a4d70d": "Lämna",
+  "d106acbd17b045e4": "Dra tillbaka",
+  "b95f4196cd74e4c2": "Bjud in",
+  "a007c994c237676e": "De går med genom att logga in på SubShell Connect med den Google-adressen och öppna Team.",
+  "d94af21398a0ba7b": "Ta bort team",
   "9e415f0ae5ad30e1": "Leverantörsuppdateringen avbröts",
   "aed147971ae54e39": "Kunde inte kopiera",
   "6f1987ad33d55517": ["Mättnad och ljusstyrka för ", ["label"]],
@@ -23417,15 +23418,15 @@
   "66825eec862c9c1c": "Slå bara på det du vill prova. Du kan stänga av dem här senare.",
   "454bb336dd9f898e": "Tillbaka",
   "0cba1f5dd57f69fe": "Jag förstår",
-  "a94d37b106f629c7": [
-    "Dela en tråd med en gäst som följer den live i en webbläsare och skickar meddelanden som du godkänner. Kräver SubShell Connect: logga in och länka den här datorn under",
+  "6dbf3c23686f9b0b": [
+    "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs SubShell Connect: link this machine in",
     " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "Delning och åtkomst"
+      "c": "Sharing & access"
     },
-    ". Om du stänger av det stoppas alla gästlänkar."
+    ". Turning it off stops every guest link."
   ],
   "81ad9489bfd5e1e6": [
     "Låt enhetspanelen hyra simulatorer och emulatorer från din egen",
@@ -23581,6 +23582,66 @@
       {
         "one": ["Försökte lista hemskärmswidgetar ", ["count"], " gång"],
         "other": ["Försökte lista hemskärmswidgetar ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listade tavlans kort ", ["count"], " gång"],
+        "other": ["Listade tavlans kort ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte lista tavlans kort ", ["count"], " gång"],
+        "other": ["Försökte lista tavlans kort ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Lade till ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Lade till kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte lägga till ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Försökte lägga till kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Uppdaterade ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Uppdaterade kort på tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte uppdatera ett kort på tavlan ", ["count"], " gång"],
+        "other": ["Försökte uppdatera kort på tavlan ", ["count"], " gånger"]
       }
     ]
   ],

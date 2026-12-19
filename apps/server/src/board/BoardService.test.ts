@@ -1,0 +1,124 @@
+import { assert, it } from "@effect/vitest";
+import { type IssueSummary, IssueTrackerKind, ProjectId, ThreadId } from "@t3tools/contracts";
+import * as Deferred from "effect/Deferred";
+import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
+import * as Stream from "effect/Stream";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+
+import * as Sqlite from "../persistence/Sqlite.ts";
+import * as Board from "./BoardService.ts";
+
+const layer = Board.layer.pipe(
+  Layer.provideMerge(Layer.merge(Sqlite.layerMemory, NodeCrypto.layerSecureRandom)),
+);
+
+const projectId = ProjectId.make("project-1");
+
+it.layer(layer)("BoardService", (it) => {
+  it.effect("orders cards by drop position and moves them across columns", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.BoardService;
+      const add = (title: string) => board.createCard({ projectId, title, createdBy: "user" });
+      const a = yield* add("A");
+      const b = yield* add("B");
+      const c = yield* add("C");
+      assert.strictEqual(a.column, "ideas");
+
+      // Dropping C before B puts it between A and B.
+      yield* board.updateCard({ id: c.id, beforeId: b.id });
+      const ideas = (yield* board.list(projectId)).cards.filter((card) => card.column === "ideas");
+      assert.deepStrictEqual(
+        ideas.map((card) => card.title),
+        ["A", "C", "B"],
+      );
+
+      // Prompt AI: link a thread and start work in one update.
+      const threadId = ThreadId.make("thread-1");
+      const started = yield* board.updateCard({ id: a.id, column: "in_progress", threadId });
+      assert.strictEqual(started.column, "in_progress");
+      assert.strictEqual(started.threadId, threadId);
+      assert.strictEqual(started.title, "A");
+
+      yield* board.deleteCard(b.id);
+      assert.deepStrictEqual(
+        (yield* board.list(projectId)).cards.map((card) => card.title).toSorted(),
+        ["A", "C"],
+      );
+    }),
+  );
+
+  it.effect("pushes a project's board only to that project's subscribers", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.BoardService;
+      const other = ProjectId.make("project-2");
+      const subscribed = yield* Deferred.make<void>();
+      const seen = yield* board.subscribe(other).pipe(
+        Stream.tap(() => Deferred.succeed(subscribed, undefined)),
+        Stream.map(({ cards }) => cards.map((card) => card.title)),
+        Stream.takeUntil((titles) => titles.includes("Mine")),
+        Stream.runCollect,
+        Effect.forkChild,
+      );
+      yield* Deferred.await(subscribed);
+      yield* board.createCard({ projectId, title: "Not mine", createdBy: "agent" });
+      yield* board.createCard({ projectId: other, title: "Mine", createdBy: "agent" });
+      const lists = Array.from(yield* Fiber.join(seen));
+      assert.isTrue(lists.every((titles) => !titles.includes("Not mine")));
+    }),
+  );
+
+  it.effect("syncs tracker issues without undoing a person's moves", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.BoardService;
+      const project = ProjectId.make("project-issues");
+      const issue = (key: string, category: "open" | "closed"): IssueSummary => ({
+        tracker: IssueTrackerKind.make("github"),
+        host: "github.com",
+        scope: "acme/app",
+        key,
+        displayKey: `#${key}`,
+        title: `Issue ${key}`,
+        url: `https://github.com/acme/app/issues/${key}`,
+        author: null,
+        state: { category, name: category },
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+        closedAt: null,
+        assignees: [],
+        labels: [],
+        commentCount: 0,
+      });
+      const columns = Effect.map(board.list(project), ({ cards }) =>
+        Object.fromEntries(cards.map((card) => [card.issue?.displayKey, card.column])),
+      );
+
+      // Open issues arrive in To do; one already closed is not imported.
+      assert.deepStrictEqual(
+        yield* board.syncIssues(project, [
+          issue("1", "open"),
+          issue("2", "open"),
+          issue("3", "closed"),
+        ]),
+        { added: 2, moved: 0 },
+      );
+      assert.deepStrictEqual(yield* columns, { "#1": "todo", "#2": "todo" });
+
+      // Someone finishes #2 by hand while it is still open on the tracker.
+      const two = (yield* board.list(project)).cards.find((card) => card.issue?.key === "2")!;
+      yield* board.updateCard({ id: two.id, column: "done" });
+
+      // #1 closes on the tracker; a resync must not pull #2 back out of Done.
+      assert.deepStrictEqual(
+        yield* board.syncIssues(project, [issue("1", "closed"), issue("2", "open")]),
+        { added: 0, moved: 1 },
+      );
+      assert.deepStrictEqual(yield* columns, { "#1": "done", "#2": "done" });
+
+      // Reopening #1 sends it back to To do.
+      yield* board.syncIssues(project, [issue("1", "open")]);
+      assert.deepStrictEqual(yield* columns, { "#1": "todo", "#2": "done" });
+    }),
+  );
+});

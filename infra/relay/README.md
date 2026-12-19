@@ -69,7 +69,7 @@ Story suites (`stories/*.story.ts`) boot the real relay runtime (`src/runtime.ts
 APNs/FCM/T3 Chat/Axiom HTTP).
 
 To run the opt-in live E2E suite against a real deployed personal/preview stage (Cloudflare +
-PlanetScale + Clerk, hard-guarded against `prod`):
+PlanetScale + Clerk, hard-guarded against `prod`; not yet moved to Supabase):
 
 ```sh
 RELAY_LIVE_URL=https://relay-dev-$USER.<your-zone> CLERK_SECRET_KEY=sk_test_... \
@@ -103,20 +103,14 @@ vp run --filter t3code-relay deploy
 The stack provisions the Cloudflare Worker and queues, managed endpoint resources, database
 connectivity, and relay tracing resources. Copy [`infra/relay/.env.example`](./.env.example) to
 `infra/relay/.env` and fill in the deployment-specific values before deploying. Alchemy loads that
-file from the relay directory. Runtime secrets include Clerk, APNs, and optional FCM credentials. Set
+file from the relay directory. Runtime secrets include the Supabase secret key, APNs, and optional FCM credentials. Set
 `APNS_ENABLED=false` for an Android-only development deployment without Apple credentials. Production adopts
 the configured API and tunnel DNS zones as retained Cloudflare resources. Personal stages reference
 the production-owned zones.
 
-Secrets in the stack's Alchemy state are sealed with the KMS key from
-[`infra/state-key`](../state-key/README.md), so deploying or reading them needs AWS credentials
-allowed to use it: your AWS SSO session locally, and in CI the role named by each GitHub
-environment's `ALCHEMY_STATE_ROLE_ARN` variable.
-
-The `prod` Alchemy stage owns the retained PlanetScale database and is the shared hosted relay for
-stable and nightly clients. Every other stage references that database and provisions an isolated
-PlanetScale branch and runtime role for local development, so deploy `prod` before creating
-developer stages:
+Alchemy keeps its state in Cloudflare. Postgres is the Supabase project's database: migrate it with
+`scripts/supabase-migrate.ts` (see the [setup runbook](../../docs/operations/02_connect-setup.md#database))
+before deploying, and every stage reaches it through Hyperdrive as the `subshell_relay` role.
 
 ```sh
 vp run --filter t3code-relay deploy -- --stage prod
@@ -193,11 +187,11 @@ The `production` GitHub environment must define these Actions secrets:
 The account-scoped repository credentials are consumed by Alchemy while provisioning relay stages; they
 are not bound into the relay Worker. The production deployment uses an Axiom personal access token,
 so `AXIOM_ORG_ID` must accompany `AXIOM_TOKEN`. The release workflow reads the production relay's
-derived public URL and Clerk publishable key from the same environment for downstream desktop, CLI,
+derived public URL and Supabase publishable key from the same environment for downstream desktop, CLI,
 and hosted web builds.
 
 See:
 
-- [T3 Connect setup](../../docs/operations/02_connect-setup.md) for Clerk keys, JWT templates, and sign-up restrictions.
+- [T3 Connect setup](../../docs/operations/02_connect-setup.md) for Supabase keys, redirect URLs, the database, and sign-up restrictions.
 - [Relay Observability](../../docs/operations/05_relay-observability.md) for deployment tracing and diagnostics.
 - [T3 Connect architecture](../../docs/internals/06_t3-connect.md) for environment linking and trust boundaries.

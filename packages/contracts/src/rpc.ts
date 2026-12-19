@@ -502,6 +502,18 @@ import {
   HomeWidgetListResult,
 } from "./homeWidget.ts";
 import {
+  BoardCard,
+  BoardCreateCardInput,
+  BoardDeleteCardInput,
+  BoardDeleteCardResult,
+  BoardError,
+  BoardListInput,
+  BoardListResult,
+  BoardSyncIssuesInput,
+  BoardSyncIssuesResult,
+  BoardUpdateCardInput,
+} from "./board.ts";
+import {
   SecretRequestAnswerInput,
   SecretRequestError,
   SecretStorePastedInput,
@@ -718,6 +730,11 @@ export const WS_METHODS = {
   homeWidgetsSubscribe: "homeWidgets.subscribe",
   homeWidgetsDelete: "homeWidgets.delete",
   homeWidgetsApplyEdits: "homeWidgets.applyEdits",
+  boardSubscribe: "board.subscribe",
+  boardCreateCard: "board.createCard",
+  boardUpdateCard: "board.updateCard",
+  boardDeleteCard: "board.deleteCard",
+  boardSyncIssues: "board.syncIssues",
   scheduledTasksUpsert: "scheduledTasks.upsert",
   scheduledTasksSetEnabled: "scheduledTasks.setEnabled",
   scheduledTasksDelete: "scheduledTasks.delete",
@@ -2708,6 +2725,37 @@ const WsHomeWidgetsApplyEditsRpc = Rpc.make(WS_METHODS.homeWidgetsApplyEdits, {
   error: Schema.Union([HomeWidgetError, EnvironmentAuthorizationError]),
 });
 
+const WsBoardSubscribeRpc = Rpc.make(WS_METHODS.boardSubscribe, {
+  payload: BoardListInput,
+  success: BoardListResult,
+  error: Schema.Union([BoardError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const WsBoardCreateCardRpc = Rpc.make(WS_METHODS.boardCreateCard, {
+  payload: BoardCreateCardInput,
+  success: BoardCard,
+  error: Schema.Union([BoardError, EnvironmentAuthorizationError]),
+});
+
+const WsBoardUpdateCardRpc = Rpc.make(WS_METHODS.boardUpdateCard, {
+  payload: BoardUpdateCardInput,
+  success: BoardCard,
+  error: Schema.Union([BoardError, EnvironmentAuthorizationError]),
+});
+
+const WsBoardDeleteCardRpc = Rpc.make(WS_METHODS.boardDeleteCard, {
+  payload: BoardDeleteCardInput,
+  success: BoardDeleteCardResult,
+  error: Schema.Union([BoardError, EnvironmentAuthorizationError]),
+});
+
+const WsBoardSyncIssuesRpc = Rpc.make(WS_METHODS.boardSyncIssues, {
+  payload: BoardSyncIssuesInput,
+  success: BoardSyncIssuesResult,
+  error: Schema.Union([BoardError, EnvironmentAuthorizationError]),
+});
+
 const WsGuestShareCreateRpc = Rpc.make(WS_METHODS.guestShareCreate, {
   payload: GuestShareCreateInput,
   success: GuestShareCreateResult,
@@ -2871,6 +2919,11 @@ export const WsRpcGroup = RpcGroup.make(
   WsHomeWidgetsSubscribeRpc,
   WsHomeWidgetsDeleteRpc,
   WsHomeWidgetsApplyEditsRpc,
+  WsBoardSubscribeRpc,
+  WsBoardCreateCardRpc,
+  WsBoardUpdateCardRpc,
+  WsBoardDeleteCardRpc,
+  WsBoardSyncIssuesRpc,
   WsScheduledTasksUpsertRpc,
   WsScheduledTasksSetEnabledRpc,
   WsScheduledTasksDeleteRpc,

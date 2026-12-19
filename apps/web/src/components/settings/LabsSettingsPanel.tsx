@@ -3,7 +3,6 @@ import {
   backgroundCompactionDescription,
   managedCapabilityDenial,
 } from "@t3tools/client-runtime/contract-labels";
-import { useAuth } from "@clerk/react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { FlaskConicalIcon } from "lucide-react";
 import { useState } from "react";
@@ -14,6 +13,7 @@ import {
 } from "@t3tools/contracts";
 import { T, useGT, useMessages } from "gt-react";
 
+import { useCloudAuth } from "../../cloud/CloudAuthProvider";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import {
   persistClientSettingsUpdate,
@@ -124,7 +124,7 @@ function LabsSettings() {
         <ThreadGroupTintRow />
         <BroadcastModeRow />
         {threadPopoutsSupported ? <ThreadPopoutWindowsRow /> : null}
-        {/* Clerk is only mounted when this build has SubShell Connect. */}
+        {/* Sign-in is only mounted when this build has SubShell Connect. */}
         {hasCloudPublicConfig() ? <GuestLinksRowWithSignIn /> : <GuestLinksRow />}
         <WorkflowsRow />
         <WorkflowSkippedRunsRow />
@@ -283,9 +283,9 @@ function ThreadPopoutWindowsRow() {
 function GuestLinksRowWithSignIn() {
   const searchableSetting = useSearchableSetting();
   const gt = useGT();
-  const { isSignedIn } = useAuth();
+  const { isSignedIn } = useCloudAuth();
   const { openAuthPrompt } = useT3ConnectAuthPrompt();
-  // `isSignedIn` is undefined until Clerk loads.
+  // `isSignedIn` is undefined until the stored session loads.
   if (isSignedIn !== false) return <GuestLinksRow />;
   return (
     <SettingsRow

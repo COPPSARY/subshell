@@ -26,32 +26,21 @@ import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
-import { buildConnectAuthorizeRequestUrl } from "@t3tools/shared/connectAuth";
-
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ExternalLauncher from "../process/externalLauncher.ts";
-import {
-  cloudCliOAuthConfig,
-  hostedAppUrlConfig,
-  type CloudCliOAuthConfig,
-} from "./publicConfig.ts";
+import { cloudCliOAuthConfig, type CloudCliOAuthConfig } from "./publicConfig.ts";
 import { renderLoopbackAuthorizationCompleteHtml } from "./cliAuthHtml.ts";
 
 const CLOUD_CLI_OAUTH_TOKEN_SECRET = "cloud-cli-oauth-token";
 const CLOUD_CLI_OAUTH_CALLBACK_TIMEOUT = Duration.minutes(10);
 const CLOUD_CLI_OAUTH_REFRESH_EARLY_MS = Duration.toMillis(Duration.minutes(5));
-const DEVICE_CODE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:device_code";
-// RFC 8628 defaults, used only when Clerk omits the field.
-const DEVICE_AUTHORIZATION_DEFAULT_INTERVAL = Duration.seconds(5);
-// RFC 8628 §3.5: a slow_down response means "add 5 seconds to the interval".
-const DEVICE_AUTHORIZATION_SLOW_DOWN_INCREMENT = Duration.seconds(5);
 // A stalled OAuth request holds the semaphore and blocks all credential calls.
 const OAUTH_REQUEST_TIMEOUT = Duration.seconds(10);
 const boldTerminalText = (value: string): string => `\u001b[1m${value}\u001b[22m`;
 
 function formatLoopbackAuthorizationPrompt(authorizationUrl: string): string {
   return [
-    "Open this URL to authorize T3 Connect:",
+    "Open this URL to sign in to SubShell Connect:",
     `  ${authorizationUrl}`,
     "",
     `Press ${boldTerminalText("Enter")} to open it in your browser.`,
@@ -140,12 +129,10 @@ const OAuthTokenResponse = Schema.Struct({
   id_token: Schema.optional(Schema.String),
   expires_in: Schema.Number,
   token_type: Schema.String,
+  // Supabase Auth returns the signed-in user instead of an OIDC id_token.
+  user: Schema.optional(Schema.Struct({ email: Schema.optional(Schema.NullOr(Schema.String)) })),
 });
 
-const OAuthErrorResponse = Schema.Struct({
-  error: Schema.String,
-  error_description: Schema.optional(Schema.String),
-});
 const OAuthRefreshErrorCode = Schema.Literals([
   "invalid_grant",
   "invalid_client",
@@ -161,15 +148,6 @@ const decodeOAuthRefreshErrorResponse = Schema.decodeUnknownOption(
 
 const isPermanentRefreshStatus = (status: number): boolean =>
   status >= 400 && status < 500 && status !== 408 && status !== 429;
-
-const DeviceAuthorizationResponse = Schema.Struct({
-  device_code: Schema.String,
-  user_code: Schema.String,
-  verification_uri: Schema.String,
-  verification_uri_complete: Schema.optional(Schema.String),
-  expires_in: Schema.Number,
-  interval: Schema.optional(Schema.Number),
-});
 
 const OidcIdentityClaimsJson = Schema.fromJsonString(
   Schema.Struct({
@@ -199,7 +177,7 @@ export class CloudCliCredentialRemovalError extends Schema.TaggedError<CloudCliC
   { cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return "Could not remove the stored T3 Connect CLI credential.";
+    return "Could not remove the stored SubShell Connect CLI credential.";
   }
 }
 
@@ -217,10 +195,10 @@ export class CloudCliCredentialRefreshError extends Schema.TaggedError<CloudCliC
 
   override get message(): string {
     return this.requiresLogin
-      ? `Could not refresh the T3 Connect CLI credential${
+      ? `Could not refresh the SubShell Connect CLI credential${
           this.oauthErrorCode === undefined ? "" : ` (OAuth error: ${this.oauthErrorCode})`
         }. Run \`t3 connect login\` to authorize again.`
-      : "Could not refresh the T3 Connect CLI credential.";
+      : "Could not refresh the SubShell Connect CLI credential.";
   }
 }
 
@@ -231,7 +209,7 @@ export class CloudCliCredentialReadError extends Schema.TaggedError<CloudCliCred
   { cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return "Could not read the stored T3 Connect CLI credential.";
+    return "Could not read the stored SubShell Connect CLI credential.";
   }
 }
 
@@ -240,7 +218,7 @@ export class CloudCliAuthorizationError extends Schema.TaggedError<CloudCliAutho
   { cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return "Could not authorize the T3 Connect CLI.";
+    return "Could not authorize the SubShell Connect CLI.";
   }
 }
 
@@ -249,7 +227,7 @@ export class CloudCliAuthorizationTimeoutError extends Schema.TaggedError<CloudC
   { cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return "Timed out waiting for T3 Connect authorization.";
+    return "Timed out waiting for SubShell Connect authorization.";
   }
 }
 
@@ -258,7 +236,7 @@ export class CloudCliAuthorizationDeniedError extends Schema.TaggedError<CloudCl
   {},
 ) {
   override get message(): string {
-    return "T3 Connect authorization was denied in the browser.";
+    return "SubShell Connect authorization was denied in the browser.";
   }
 }
 
@@ -302,7 +280,7 @@ const readTokenResponse = Effect.fn("cloud.cli_token.read_token_response")(funct
 ) {
   const body = yield* HttpClientResponse.schemaBodyJson(OAuthTokenResponse)(response);
   const now = yield* Clock.currentTimeMillis;
-  const identity = idTokenIdentity(body.id_token);
+  const identity = idTokenIdentity(body.id_token) ?? (body.user?.email?.trim() || null);
   return {
     token: {
       accessToken: body.access_token,
@@ -314,16 +292,29 @@ const readTokenResponse = Effect.fn("cloud.cli_token.read_token_response")(funct
   };
 });
 
+type TokenGrant =
+  | { readonly grant_type: "pkce"; readonly auth_code: string; readonly code_verifier: string }
+  | { readonly grant_type: "refresh_token"; readonly refresh_token: string };
+
 const exchangeToken = Effect.fn("cloud.cli_token.exchange")(function* (
-  metadata: Pick<CloudCliOAuthConfig, "tokenEndpoint">,
-  params: Record<string, string>,
+  metadata: Pick<CloudCliOAuthConfig, "authUrl" | "publishableKey">,
+  params: TokenGrant,
 ) {
   const httpClient = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
   const startedAt = yield* Clock.monotonicTimeNanos;
-  return yield* HttpClientRequest.post(metadata.tokenEndpoint).pipe(
-    HttpClientRequest.bodyUrlParams(params),
+  const { grant_type, ...body } = params;
+  return yield* HttpClientRequest.post(
+    `${metadata.authUrl}/token?grant_type=${encodeURIComponent(grant_type)}`,
+  ).pipe(
+    HttpClientRequest.setHeader("apikey", metadata.publishableKey),
+    HttpClientRequest.bodyJsonUnsafe(body),
     httpClient.execute,
-    Effect.flatMap((response) => readTokenResponse(response, params)),
+    Effect.flatMap((response) =>
+      readTokenResponse(
+        response,
+        params.grant_type === "refresh_token" ? { refresh_token: params.refresh_token } : {},
+      ),
+    ),
     Effect.timeout(OAUTH_REQUEST_TIMEOUT),
     Effect.catchTags({
       // The enclosing operation owns the span for this inline handler.
@@ -379,96 +370,60 @@ const makePkceRequest = Effect.gen(function* () {
   return { verifier, challenge, state };
 });
 
-export interface DeviceAuthorizationPrompt {
-  readonly verificationUri: string;
-  readonly verificationUriComplete: string | undefined;
-  readonly userCode: string;
-  readonly expiresIn: Duration.Duration;
+function supabaseAuthorizeUrl(
+  metadata: Pick<CloudCliOAuthConfig, "authUrl" | "redirectUri">,
+  state: string,
+  challenge: string,
+): string {
+  // State rides in the return address; Supabase appends `code` and keeps the rest.
+  const redirectTo = new URL(metadata.redirectUri);
+  redirectTo.searchParams.set("state", state);
+  const url = new URL(`${metadata.authUrl}/authorize`);
+  url.searchParams.set("provider", "google");
+  url.searchParams.set("redirect_to", redirectTo.toString());
+  url.searchParams.set("code_challenge", challenge);
+  url.searchParams.set("code_challenge_method", "s256");
+  return url.toString();
 }
 
-const isTransportError = (error: unknown) =>
-  HttpClientError.isHttpClientError(error) && error.reason._tag === "TransportError";
+/** The code from a pasted return address, only when it carries this attempt's state. */
+export function readPastedAuthorizationCode(value: string, state: string): string | null {
+  try {
+    const url = new URL(value.trim());
+    const code = url.searchParams.get("code");
+    return url.searchParams.get("state") === state && code ? code : null;
+  } catch {
+    return null;
+  }
+}
 
-const pollDeviceToken = Effect.fn("cloud.cli_token.poll_device_token")(function* (
-  metadata: Pick<CloudCliOAuthConfig, "tokenEndpoint" | "clientId">,
-  deviceCode: string,
-  initialInterval: Duration.Duration,
-) {
-  const httpClient = yield* HttpClient.HttpClient;
-  const params = {
-    grant_type: DEVICE_CODE_GRANT_TYPE,
-    device_code: deviceCode,
-    client_id: metadata.clientId,
-  };
-  let interval = initialInterval;
+/**
+ * Headless sign-in: the browser runs on another device, so its final loopback address cannot
+ * reach this process. The person pastes that address back; the code is useless without this
+ * process's PKCE verifier.
+ */
+export const pastedCallbackLogin = Effect.fn("cloud.cli_token.pasted_callback_login")(function* <
+  E,
+  R,
+>(showPrompt: (authorizationUrl: string) => Effect.Effect<void, E, R>) {
+  const metadata = yield* cloudCliOAuthConfig;
+  const terminal = yield* Terminal.Terminal;
+  const { verifier, challenge, state } = yield* makePkceRequest;
+  yield* showPrompt(supabaseAuthorizeUrl(metadata, state, challenge));
   while (true) {
-    yield* Effect.sleep(interval);
-    const response = yield* HttpClientRequest.post(metadata.tokenEndpoint).pipe(
-      HttpClientRequest.bodyUrlParams(params),
-      httpClient.execute,
-      Effect.timeoutOption(OAUTH_REQUEST_TIMEOUT),
-      Effect.catchIf(isTransportError, () => Effect.succeedNone),
+    const code = readPastedAuthorizationCode(yield* terminal.readLine, state);
+    if (code) {
+      return yield* exchangeToken(metadata, {
+        grant_type: "pkce",
+        auth_code: code,
+        code_verifier: verifier,
+      });
+    }
+    yield* Console.log(
+      "That is not this sign-in's return address. Paste the full address from your browser.",
     );
-    // Retry transport errors, timeouts and 5xx while the device code is valid, backing off per RFC 8628 §3.5. Drain bodies to reuse connections.
-    if (Option.isNone(response) || response.value.status >= 500) {
-      if (Option.isSome(response)) yield* Effect.ignore(response.value.text);
-      interval = Duration.sum(interval, DEVICE_AUTHORIZATION_SLOW_DOWN_INCREMENT);
-      continue;
-    }
-    if (response.value.status >= 200 && response.value.status < 300) {
-      return yield* readTokenResponse(response.value, params);
-    }
-    const failure = yield* HttpClientResponse.schemaBodyJson(OAuthErrorResponse)(response.value);
-    switch (failure.error) {
-      case "authorization_pending":
-        continue;
-      case "slow_down":
-        interval = Duration.sum(interval, DEVICE_AUTHORIZATION_SLOW_DOWN_INCREMENT);
-        continue;
-      case "expired_token":
-        return yield* new CloudCliAuthorizationTimeoutError({ cause: failure });
-      case "access_denied":
-        return yield* new CloudCliAuthorizationDeniedError();
-      default:
-        return yield* new CloudCliAuthorizationError({
-          cause: failure.error_description ?? failure.error,
-        });
-    }
   }
 });
-
-export const deviceAuthorizationLogin = Effect.fn("cloud.cli_token.device_authorization_login")(
-  function* <E, R>(showPrompt: (prompt: DeviceAuthorizationPrompt) => Effect.Effect<void, E, R>) {
-    const metadata = yield* cloudCliOAuthConfig;
-    const httpClient = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
-    const authorization = yield* HttpClientRequest.post(metadata.deviceAuthorizationEndpoint).pipe(
-      HttpClientRequest.bodyUrlParams({
-        client_id: metadata.clientId,
-        scope: metadata.scopes.join(" "),
-      }),
-      httpClient.execute,
-      Effect.flatMap(HttpClientResponse.schemaBodyJson(DeviceAuthorizationResponse)),
-      Effect.timeout(OAUTH_REQUEST_TIMEOUT),
-    );
-    const expiresIn = Duration.seconds(authorization.expires_in);
-    const interval =
-      authorization.interval === undefined
-        ? DEVICE_AUTHORIZATION_DEFAULT_INTERVAL
-        : Duration.seconds(authorization.interval);
-    yield* showPrompt({
-      verificationUri: authorization.verification_uri,
-      verificationUriComplete: authorization.verification_uri_complete,
-      userCode: authorization.user_code,
-      expiresIn,
-    });
-    return yield* pollDeviceToken(metadata, authorization.device_code, interval).pipe(
-      Effect.timeout(expiresIn),
-      Effect.catchTags({
-        TimeoutError: (cause) => Effect.fail(new CloudCliAuthorizationTimeoutError({ cause })),
-      }),
-    );
-  },
-);
 
 /** @public */
 export const make = Effect.gen(function* () {
@@ -506,7 +461,6 @@ export const make = Effect.gen(function* () {
     const { token: refreshed } = yield* exchangeToken(metadata, {
       grant_type: "refresh_token",
       refresh_token: token.refreshToken,
-      client_id: metadata.clientId,
     });
     return refreshed.identity === undefined && token.identity !== undefined
       ? { ...refreshed, identity: token.identity }
@@ -515,7 +469,6 @@ export const make = Effect.gen(function* () {
 
   const login = Effect.fn("cloud.cli_token.login")(function* () {
     const metadata = yield* cloudCliOAuthConfig;
-    const hostedAppUrl = yield* hostedAppUrlConfig;
     const { verifier, challenge, state } = yield* makePkceRequest;
     const callback = yield* Deferred.make<string>();
     const layerCallbackRoute = HttpRouter.add(
@@ -526,7 +479,7 @@ export const make = Effect.gen(function* () {
         const url = new URL(request.originalUrl, metadata.redirectUri);
         const code = url.searchParams.get("code");
         if (url.searchParams.get("state") !== state || !code) {
-          return HttpServerResponse.text("Invalid T3 Connect authorization callback.", {
+          return HttpServerResponse.text("Invalid SubShell Connect sign-in callback.", {
             status: 400,
           });
         }
@@ -547,13 +500,7 @@ export const make = Effect.gen(function* () {
       ),
       Layer.build,
     );
-    // /connect establishes a Clerk session first; /oauth/authorize loses parameters across sign-in.
-    const authorizationUrl = buildConnectAuthorizeRequestUrl({
-      hostedAppUrl,
-      state,
-      challenge,
-      loopbackPort: metadata.loopbackPort,
-    });
+    const authorizationUrl = supabaseAuthorizeUrl(metadata, state, challenge);
     yield* Console.log(formatLoopbackAuthorizationPrompt(authorizationUrl));
     const authorization = yield* waitForLoopbackAuthorization({
       authorizationUrl,
@@ -570,10 +517,8 @@ export const make = Effect.gen(function* () {
       return authorization;
     }
     const { token } = yield* exchangeToken(metadata, {
-      grant_type: "authorization_code",
-      code: authorization.code,
-      redirect_uri: metadata.redirectUri,
-      client_id: metadata.clientId,
+      grant_type: "pkce",
+      auth_code: authorization.code,
       code_verifier: verifier,
     });
     return { _tag: "Authorized", token } as const;

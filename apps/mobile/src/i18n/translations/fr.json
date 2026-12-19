@@ -11216,6 +11216,11 @@
   "9d90749256c2e447": ["Ouvrir le navigateur, ", ["title"]],
   "701803815df46b6e": "Ouvre l’onglet du navigateur en plein écran",
   "bdfd50409fc94532": "Fermer l’aperçu flottant",
+  "0bf62ec4a057e34d": "Connexion impossible",
+  "fd076f0f04602553": "Se connecter à SubShell Connect",
+  "8c8af619efd19e20": "Accédez à vos machines depuis cet appareil, où que vous soyez.",
+  "5beeeeaf6cb27bb8": "Se connecter avec Google",
+  "78a1a02732fc74e8": "Se déconnecter",
   "50a3f1ad686cf15d": "Suivez et contrôlez les onglets du navigateur ouverts dans ce fil",
   "d600a23042aca16a": {
     "t": "Select",
@@ -14456,6 +14461,66 @@
       {
         "one": ["Tentative de lister les widgets de l’écran d’accueil ", ["count"], " fois"],
         "other": ["Tentative de lister les widgets de l’écran d’accueil ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Cartes du tableau listées ", ["count"], " fois"],
+        "other": ["Cartes du tableau listées ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de lister les cartes du tableau ", ["count"], " fois"],
+        "other": ["Tentative de lister les cartes du tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Carte ajoutée au tableau ", ["count"], " fois"],
+        "other": ["Cartes ajoutées au tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative d’ajouter une carte au tableau ", ["count"], " fois"],
+        "other": ["Tentative d’ajouter des cartes au tableau ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Carte du tableau mise à jour ", ["count"], " fois"],
+        "other": ["Cartes du tableau mises à jour ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de mettre à jour une carte du tableau ", ["count"], " fois"],
+        "other": ["Tentative de mettre à jour des cartes du tableau ", ["count"], " fois"]
       }
     ]
   ],

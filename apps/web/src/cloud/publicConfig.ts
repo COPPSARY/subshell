@@ -1,26 +1,10 @@
-import {
-  clerkFrontendApiHostnameFromPublishableKey,
-  relayClerkTokenOptions,
-} from "@t3tools/shared/relayAuth";
 import { normalizeSecureRelayUrl } from "@t3tools/shared/relayUrl";
-import * as Schema from "effect/Schema";
 
 import { isHostedStaticApp } from "../hostedPairing";
 
-export class CloudPublicConfigMissingError extends Schema.TaggedError<CloudPublicConfigMissingError>()(
-  "CloudPublicConfigMissingError",
-  {
-    key: Schema.Literal("T3CODE_CLERK_JWT_TEMPLATE"),
-  },
-) {
-  override get message(): string {
-    return `${this.key} is not configured.`;
-  }
-}
-
 export interface CloudPublicConfig {
-  readonly clerkPublishableKey: string | null;
-  readonly clerkJwtTemplate: string | null;
+  readonly supabaseUrl: string | null;
+  readonly supabasePublishableKey: string | null;
   readonly relayUrl: string | null;
   readonly relayTracing: {
     readonly tracesUrl: string | null;
@@ -43,23 +27,23 @@ function normalizeSecureUrl(value: string): string | null {
 }
 
 function resolveConnectConfig() {
-  const clerkPublishableKey = trimNonEmpty(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
-  const clerkJwtTemplate = trimNonEmpty(import.meta.env.VITE_CLERK_JWT_TEMPLATE);
+  const supabaseUrl = normalizeSecureUrl(import.meta.env.VITE_SUPABASE_URL ?? "");
+  const supabasePublishableKey = trimNonEmpty(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
   const relayUrl = trimNonEmpty(import.meta.env.VITE_T3CODE_RELAY_URL);
 
-  // Keep each deployment's Clerk identity and relay together, even with a partial override.
-  if (!clerkPublishableKey && !clerkJwtTemplate && !relayUrl && typeof window !== "undefined") {
+  // Keep each deployment's Supabase project and relay together, even with a partial override.
+  if (!supabaseUrl && !supabasePublishableKey && !relayUrl && typeof window !== "undefined") {
     const bundled = window.desktopBridge?.connectConfig;
     if (bundled) return bundled;
   }
-  return { clerkPublishableKey, clerkJwtTemplate, relayUrl };
+  return { supabaseUrl, supabasePublishableKey, relayUrl };
 }
 
 export function resolveCloudPublicConfig(): CloudPublicConfig {
-  const { clerkPublishableKey, clerkJwtTemplate, relayUrl } = resolveConnectConfig();
+  const { supabaseUrl, supabasePublishableKey, relayUrl } = resolveConnectConfig();
   return {
-    clerkPublishableKey,
-    clerkJwtTemplate,
+    supabaseUrl,
+    supabasePublishableKey,
     relayUrl: normalizeSecureRelayUrl(relayUrl ?? ""),
     relayTracing: {
       tracesUrl: normalizeSecureUrl(
@@ -104,41 +88,11 @@ export function resolveRelayTracingConfig() {
     : null;
 }
 
-export function hasCloudPublicConfig(config = resolveCloudPublicConfig()): boolean {
-  if (!config.clerkPublishableKey || !config.clerkJwtTemplate || !config.relayUrl) {
-    return false;
-  }
-
-  // Electron has its own auth runtime; development keys also support private browser origins.
-  if (
-    typeof window === "undefined" ||
-    window.desktopBridge !== undefined ||
-    !config.clerkPublishableKey.startsWith("pk_live_")
-  ) {
-    return true;
-  }
-
-  try {
-    // Custom Frontend API hosts use clerk.<production domain>.
-    const domain = clerkFrontendApiHostnameFromPublishableKey(config.clerkPublishableKey).replace(
-      /^clerk\./u,
-      "",
-    );
-    const { hostname, protocol, port } = window.location;
-    return (
-      protocol === "https:" &&
-      port === "" &&
-      (hostname === domain || hostname.endsWith(`.${domain}`))
-    );
-  } catch {
-    return false;
-  }
+/** Sign-in and Teams need only Supabase; remote access also needs the relay. */
+export function hasCloudSignInConfig(config = resolveCloudPublicConfig()): boolean {
+  return Boolean(config.supabaseUrl && config.supabasePublishableKey);
 }
 
-export function resolveRelayClerkTokenOptions() {
-  const { clerkJwtTemplate } = resolveCloudPublicConfig();
-  if (!clerkJwtTemplate) {
-    throw new CloudPublicConfigMissingError({ key: "T3CODE_CLERK_JWT_TEMPLATE" });
-  }
-  return relayClerkTokenOptions(clerkJwtTemplate);
+export function hasCloudPublicConfig(config = resolveCloudPublicConfig()): boolean {
+  return Boolean(config.supabaseUrl && config.supabasePublishableKey && config.relayUrl);
 }

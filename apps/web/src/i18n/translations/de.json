@@ -6790,6 +6790,9 @@
   "6e63446be265174c": "Issues öffnen",
   "130f094fca6dba1f": "SubShell in einer anderen App verwenden (MCP)",
   "c4a57796810f295b": "Workflows öffnen",
+  "85409ca587990be9": "Board öffnen",
+  "43a56ef0f48bf3de": "Idee festhalten",
+  "62d68f4364cc053d": "Teams öffnen",
   "cb786d50180baabf": "Nutzung öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
   "b67bb846c01caafa": "Vorherigen Arbeitsbereich fokussieren",
@@ -7443,7 +7446,6 @@
   "1fa714c0c7855545": "Deine Agenten laufen auf deinem Computer.",
   "87265e3805b94798": "Deine Agenten laufen auf deinem Computer. Starte dort zuerst SubShell.",
   "0e2f68b7c6915c72": "Umgebungen öffnen",
-  "6b4bbecf3df324fa": "Anmeldung wiederholen",
   "83be7aade7ff6360": "Angemeldet",
   "ec21b232e0eacd4a": "Anmelden",
   "665d27df5960e6b2": "Warte auf deinen Computer…",
@@ -9319,8 +9321,6 @@
   "f3232d0fa98c4014": "Schließe diese Seite und starte die Anmeldung erneut über deinen Agenten.",
   "47ab21883dc618d5": "Diese Seite in einem eigenen Fenster öffnen",
   "9da717fbc5b08a6d": "Zu deiner Sicherheit können Agenten-Anmeldungen nicht innerhalb einer anderen Website genehmigt werden.",
-  "292e4d639a9c548c": "Anmeldung konnte nicht geladen werden",
-  "faebada1503a1b29": "Die T3-Connect-Anmeldung wurde nicht geladen. Prüfe deine Verbindung und versuche es erneut.",
   "8083855caa76e0e9": "Agenten-Anmeldung",
   "cd3d2b41a41c084e": "Verbindung mit SubShell Connect",
   "c676da8becd21c5a": "Einen Moment, dein Konto wird geladen.",
@@ -9468,6 +9468,38 @@
   "984c25ffcae69300": "Backend hinzufügen",
   "08570ee0982df89d": "Wird gekoppelt...",
   "3bbae7c96b6cbfc3": "App öffnen",
+  "016a481c2175139c": "Ideen",
+  "e28620d739dabd57": "Zu erledigen",
+  "9f6c523d5c8281ea": "In Arbeit",
+  "80eea8bf570080ab": "Prüfen",
+  "8bd7c4a230951341": "Board",
+  "962ef6f788b3f19c": "Board-Projekt",
+  "346cadf6447df05a": "Wessen Board",
+  "ca21270e3b19e30b": "Nur ich",
+  "2f46c6ffeb780840": "Issues sind aktuell.",
+  "eaea4e99ea3c132b": [["added"], " hinzugefügt, ", ["moved"], " aus Issues verschoben."],
+  "794f843e12bfb3c7": "Das Board konnte nicht geladen werden.",
+  "39341771533db88f": "Board wird geladen…",
+  "a7cc482525651d5c": "Idee festhalten…",
+  "1aa8ed6d5ef93be5": "Neue Idee",
+  "6758bb9254e55b59": "Details für den Agenten",
+  "81a8067b4922e7f8": "Kartenaktionen",
+  "21e7e9eb8d7b76c5": ["Verschieben nach ", ["column"]],
+  "fd0a7c2b18ce228b": "Nicht gestartet",
+  "f1f55521bea76543": "Board",
+  "4c601b6079fe9398": "Nur ich",
+  "27db937cba80a4da": "Teams",
+  "818fd31203b589aa": "Füge ein Projekt hinzu, um ein Board zu beginnen.",
+  "9548567b28be32fb": "Dieses Projekt hat kein Git-Remote und kann daher kein Board teilen. Pushe es zuerst zu GitHub oder einem anderen Host.",
+  "bf8ee537babe09ec": "Issues synchronisieren",
+  "19bd1fde961f22c9": "Übernommen",
+  "663111506a08082c": ["Team-Board konnte nicht geladen werden: ", ["reason"]],
+  "5c7e916e0600f868": "Team-Board wird geladen…",
+  "83b0bbe539bba2fc": "Ein Teammitglied",
+  "69835bcc9534cd9e": "An Chat senden",
+  "caddf9a0e10ab9a3": "Übernehmen",
+  "bd88c7183bd05586": "Freigeben",
+  "dddeb3c326ddab16": "Karte freigeben",
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " Min. ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " Std. ", ["minutes"], " Min."],
@@ -11909,59 +11941,10 @@
     "."
   ],
   "3bd17825c03a079e": "Von diesem Gerät entfernen",
-  "926e2de6a10714f0": [
-    "Verknüpfe ein kostenpflichtiges T3-Chat-Konto für mehr T3-Connect-Tunnel: bis zu ",
-    ["pro"],
-    " mit Pro, ",
-    ["premier"],
-    " mit Premier."
-  ],
-  "b585750ca136f35d": "Nicht verknüpft",
-  "9a17753b519411c1": "Du bestätigst die Verknüpfung auf t3.chat.",
-  "1cfb37b6d2f91c9e": "Verknüpfung wird gelöst…",
-  "924e0352121dc0b3": "Verknüpfung lösen",
+  "ca4c9a2f87404e30": "Rechner",
+  "6fc59e5fca573881": "SubShell Connect-Konto",
   "e544353b2d8a5979": "Wird geöffnet…",
   "7a4db055ee56bc24": "T3 Chat verknüpfen",
-  "047c980f665d118c": [
-    "Premier · bis zu ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Tunnel"
-  ],
-  "4b8588ed7561704f": [
-    "Pro · bis zu ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Tunnel.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Auf T3 Chat upgraden"
-    },
-    " ",
-    "auf Premier für ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "b50f44cd6c5c9bfa": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Auf T3 Chat upgraden"
-    },
-    " ",
-    "für mehr Tunnel"
-  ],
-  "c62b030942233a2e": "T3-Chat-Verknüpfung konnte nicht geladen werden",
-  "b6525d5e2b90a93f": "Dieser T3-Connect-Server unterstützt keine T3-Chat-Verknüpfung.",
   "ac298836b1483a1a": [
     "Bestätige auf",
     " ",
@@ -11972,7 +11955,6 @@
     },
     " und wähle dann „Aktualisieren“."
   ],
-  "be0ec5b5af61eec6": "SubShell Connect erneut versuchen",
   "fd076f0f04602553": "Bei SubShell Connect anmelden",
   "e6c774f715d65012": "Verknüpfungsdatum nicht verfügbar",
   "94faa9bf76c95da8": ["Verknüpft ", ["date"]],
@@ -12026,13 +12008,6 @@
   "b7839c9072cf0aa7": "Route hinzufügen",
   "b807c0ec8ad11835": "Hinzufügen",
   "c246e33dafd359cc": "Hinzufügen",
-  "6e9c8c936d00accd": "Autorisierungsanfrage",
-  "574d77de110f6229": "Dieser Verbindungslink ist unvollständig",
-  "44a4ac4b96c80f53": "Dem Link fehlt die Autorisierungsanfrage. Führe `t3 connect` in deinem Terminal erneut aus und öffne die neu ausgegebene URL.",
-  "07f8d431b51259fc": "Browser-Autorisierung",
-  "4875506ed308b0d1": "Dein Terminal wird verbunden",
-  "68ad4215355230e7": "Weiterleitung zur Autorisierung von SubShell Connect für deine CLI…",
-  "ed42a0caeef1819c": "Melde dich an, um mit der Autorisierung von SubShell Connect für deine CLI fortzufahren.",
   "b3a5fbbe45a4bf16": "Veröffentlichen",
   "08f25beb431e8577": "Geräte verbinden",
   "9725cc5f343377b5": "SubShell Connect aktiviert",
@@ -16918,6 +16893,9 @@
   "d12a179efc5bf053": [["platform"], " nicht verfügbar"],
   "66d57dda38bd60f6": "Auf diesem Rechner nicht eingerichtet.",
   "f5b66c481aa3e4df": "Bearbeiten",
+  "eeeb6efeefa936bb": "Thread trennen",
+  "aba29e77e52bca46": "Löschen",
+  "066217798e6896ad": "Agent",
   "3b20ef0670ae4b0b": "Rechner über SSH",
   "121ccffacb6b8c6d": "Expo-Simulatoren",
   "130b55a1410a8030": "Simlock-Pool (Alpha)",
@@ -17798,6 +17776,7 @@
   "e1c2c3bd84d7bcd7": "Diese App ist mit keinem der ausgewählten Rechner verbunden.",
   "c2553b323479499a": "Diese App kennt keine anderen Rechner. Füge sie zuerst unter „Umgebungen“ hinzu.",
   "18b1d4d42b945b34": "Rechner",
+  "9c25cb074d8f049f": "Mobile Clients",
   "03860d65c4052ab5": "Es wird geprüft, welche Rechner bereits verknüpft sind…",
   "6ae265d3fb660da8": "Verknüpfte Umgebungen konnten nicht geladen werden",
   "0b6c86f601844b68": "Keine verknüpften Umgebungen",
@@ -18235,6 +18214,7 @@
   "50c877d9fa8db3ec": "Anmeldelink kopieren",
   "663df6ba60de573b": "Dokumentation öffnen",
   "78a1a02732fc74e8": "Abmelden",
+  "328103f698ca1709": "SubShell Connect-Konto",
   "cc3ba9e67fbfaf2b": [
     "Gib den Code",
     " ",
@@ -20020,8 +20000,6 @@
   "f3884f4e29e50718": "Mit GitHub anmelden",
   "f932a5c20cca3fa7": "Melde dich unten an, um SubShell optimal zu nutzen",
   "4ce0ed431793c08c": "Mit Google anmelden",
-  "ac1c9d60f51adb0b": "Mit E-Mail anmelden",
-  "02b46c0369b573ca": "Mit einem Passkey anmelden",
   "0bf62ec4a057e34d": "Anmeldung fehlgeschlagen",
   "32597d36fc24d5f2": "Versuche es erneut oder überspringe es vorerst.",
   "c97e21dd6897fa79": [
@@ -22201,6 +22179,29 @@
     ["version"],
     " erneut über die Update-Schaltfläche."
   ],
+  "394a951013b2c44a": "Teams",
+  "43d0611b35057dcf": ["Deine Teams konnten nicht geladen werden: ", ["reason"]],
+  "1f3d36cbe04ecd0e": "Name des neuen Teams",
+  "a147d757b5a90333": ["Du bist eingeladen zu ", ["team"]],
+  "51571c47309e1d8e": "(du)",
+  "82e51b23022c7c0d": "Inhaber",
+  "cf96c16d2ed21fcc": "Mitglied",
+  "0e1688e5b533fed4": [["email"], " (eingeladen)"],
+  "bff233c11c9462e2": "kollege@example.com",
+  "47c07117f552e895": "Per E-Mail einladen",
+  "cb3e58a526dd67cb": [["team"], " und sein Board für alle löschen?"],
+  "d1ffbd05fd82532d": "Ein Team teilt ein Board pro Repository. Alle arbeiten in ihrer eigenen Kopie des Repos und schicken Karten an ihre eigenen Agenten; das Team sieht, wer eine Karte übernommen hat und wie es dem Agenten geht. Code und Chats verlassen nie deinen Rechner.",
+  "eb3e97ac6073c52b": "Einladungen",
+  "3bbc932573cfc880": "Teams werden geladen…",
+  "76ad765ed3c788e5": "Team erstellen",
+  "c0d1b799a27dcb72": "Melde dich bei SubShell Connect an, um ein Team zu erstellen oder eine Einladung anzunehmen.",
+  "c8a8ca9731495a25": "Beitreten",
+  "78d83393d689e746": "Board öffnen",
+  "1eaa90d750a4d70d": "Verlassen",
+  "d106acbd17b045e4": "Zurückziehen",
+  "b95f4196cd74e4c2": "Einladen",
+  "a007c994c237676e": "Sie treten bei, indem sie sich mit dieser Google-Adresse bei SubShell Connect anmelden und Teams öffnen.",
+  "d94af21398a0ba7b": "Team löschen",
   "9e415f0ae5ad30e1": "Anbieter-Update unterbrochen",
   "aed147971ae54e39": "Kopieren fehlgeschlagen",
   "6f1987ad33d55517": ["Sättigung und Helligkeit von ", ["label"]],
@@ -23647,15 +23648,15 @@
   "66825eec862c9c1c": "Schalte nur ein, was du ausprobieren möchtest. Du kannst alles hier später wieder ausschalten.",
   "454bb336dd9f898e": "Zurück",
   "0cba1f5dd57f69fe": "Verstanden",
-  "a94d37b106f629c7": [
-    "Teile einen Thread mit einem Gast, der ihn live im Browser verfolgt und Nachrichten sendet, die du genehmigst. Erfordert SubShell Connect: Melde dich an und verknüpfe diesen Rechner unter",
+  "6dbf3c23686f9b0b": [
+    "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs SubShell Connect: link this machine in",
     " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "Freigabe & Zugriff"
+      "c": "Sharing & access"
     },
-    ". Beim Ausschalten werden alle Gastlinks beendet."
+    ". Turning it off stops every guest link."
   ],
   "81ad9489bfd5e1e6": [
     "Lass den Gerätebereich Simulatoren und Emulatoren aus deinem eigenen",
@@ -23811,6 +23812,66 @@
       {
         "one": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"],
         "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Board-Karten ", ["count"], "-mal aufgelistet"],
+        "other": ["Board-Karten ", ["count"], "-mal aufgelistet"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Board-Karten ", ["count"], "-mal aufzulisten"],
+        "other": ["Versucht, Board-Karten ", ["count"], "-mal aufzulisten"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Board-Karte ", ["count"], "-mal hinzugefügt"],
+        "other": ["Board-Karte ", ["count"], "-mal hinzugefügt"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Board-Karten ", ["count"], "-mal hinzuzufügen"],
+        "other": ["Versucht, Board-Karten ", ["count"], "-mal hinzuzufügen"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Board-Karte ", ["count"], "-mal aktualisiert"],
+        "other": ["Board-Karte ", ["count"], "-mal aktualisiert"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Board-Karten ", ["count"], "-mal zu aktualisieren"],
+        "other": ["Versucht, Board-Karten ", ["count"], "-mal zu aktualisieren"]
       }
     ]
   ],

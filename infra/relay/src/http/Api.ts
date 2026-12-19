@@ -1293,7 +1293,7 @@ export const layerTokenApi = HttpApiBuilder.group(
           identityProvider,
           args.payload.subject_token,
         ).pipe(Effect.catch(() => relayAuthInvalidError("invalid_bearer")));
-        if (!verified.sub || !hasExpectedClerkAudience(verified.aud, config.clerkJwtAudience)) {
+        if (!verified.sub || !hasExpectedClerkAudience(verified.aud, config.identityAudience)) {
           return yield* relayAuthInvalidError("invalid_bearer");
         }
         const proofKeyThumbprint = yield* requireDpopProof().pipe(
@@ -1971,7 +1971,7 @@ export function verifyRelayClientBearerToken(
 ) {
   return verifyClerkBearerToken(identityProvider, token).pipe(
     Effect.flatMap((verified) =>
-      verified.sub && hasExpectedClerkAudience(verified.aud, config.clerkJwtAudience)
+      verified.sub && hasExpectedClerkAudience(verified.aud, config.identityAudience)
         ? Effect.succeed({ sub: verified.sub, mode: "clerk_session_bearer" as const })
         : Effect.fail(new ClerkTokenVerificationFailed({ cause: "missing_relay_audience" })),
     ),

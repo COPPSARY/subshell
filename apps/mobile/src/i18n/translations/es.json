@@ -11169,6 +11169,11 @@
   "9d90749256c2e447": ["Abrir navegador, ", ["title"]],
   "701803815df46b6e": "Abre la pestaña del navegador a pantalla completa",
   "bdfd50409fc94532": "Cerrar la vista previa flotante",
+  "0bf62ec4a057e34d": "No se pudo iniciar sesión",
+  "fd076f0f04602553": "Inicia sesión en SubShell Connect",
+  "8c8af619efd19e20": "Accede a tus equipos desde este dispositivo, estés donde estés.",
+  "5beeeeaf6cb27bb8": "Iniciar sesión con Google",
+  "78a1a02732fc74e8": "Cerrar sesión",
   "50a3f1ad686cf15d": "Mira y controla las pestañas del navegador abiertas en este hilo",
   "d600a23042aca16a": {
     "t": "Select",
@@ -14415,6 +14420,66 @@
       {
         "one": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " vez"],
         "other": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "0c4d963f19bad57b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listó las tarjetas del tablero ", ["count"], " vez"],
+        "other": ["Listó las tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "7db28cb0a76ab341": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó listar las tarjetas del tablero ", ["count"], " vez"],
+        "other": ["Intentó listar las tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "8e6d907aba44ab6d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Añadió una tarjeta al tablero ", ["count"], " vez"],
+        "other": ["Añadió tarjetas al tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e011e9f8933aa668": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó añadir una tarjeta al tablero ", ["count"], " vez"],
+        "other": ["Intentó añadir tarjetas al tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "9403d0ad6ad9b993": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Actualizó una tarjeta del tablero ", ["count"], " vez"],
+        "other": ["Actualizó tarjetas del tablero ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e0dc2b3997eef926": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó actualizar una tarjeta del tablero ", ["count"], " vez"],
+        "other": ["Intentó actualizar tarjetas del tablero ", ["count"], " veces"]
       }
     ]
   ],
