@@ -342,7 +342,7 @@ footer small{flex-basis:100%;font-size:14px}
       <h2>Download SubShell 0.3.0.</h2>
       <p>For Windows, macOS on Apple Silicon and Linux. You also need at least one coding agent installed, such as Claude Code, Codex or Cursor.</p>
       <div class="acts">
-        <a class="btn quiet" data-os="win" href="https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-x64.exe"><svg aria-hidden="true"><use href="#b-windows"/></svg>Windows</a><a class="btn quiet" data-os="mac" href="https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-arm64.dmg"><svg aria-hidden="true"><use href="#b-apple"/></svg>macOS</a><a class="btn quiet" data-os="linux" href="https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-x86_64.AppImage"><svg aria-hidden="true"><use href="#b-linux"/></svg>Linux</a>
+        <a class="btn quiet" data-os="win" href="https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-x64.exe"><svg aria-hidden="true"><use href="#b-windows"/></svg>Windows</a><a class="btn quiet" data-os="mac" href="https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-arm64.dmg"><svg aria-hidden="true"><use href="#b-apple"/></svg>macOS</a><a class="btn quiet" data-os="linux" href="https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-x86_64.AppImage"><svg aria-hidden="true"><use href="#b-linux"/></svg>Linux</a>
       </div>
       <p class="fine">These are test builds that are not signed yet, so your system may warn you the first time. <a href="download.html">Install steps</a> · <a href="https://github.com/COPPSARY/subshell/releases/tag/v0.3.0">Release notes</a></p>
     </div>
@@ -357,10 +357,10 @@ footer small{flex-basis:100%;font-size:14px}
   const os = /Android|iPhone|iPad/.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1) ? null
     : /Win/i.test(pf) ? "win" : /Mac/i.test(pf) ? "mac" : /Linux/i.test(pf) ? "linux" : null;
   if (!os) return;
-  const all = { win: ["Windows", "b-windows", "x64.exe"], mac: ["macOS", "b-apple", "arm64.dmg"], linux: ["Linux", "b-linux", "x86_64.AppImage"] };
-  const [name, icon, file] = all[os];
+  const all = { win: ["Windows", "b-windows", "x64.exe"], mac: ["macOS", "b-apple", "arm64.dmg"], linux: ["Linux", "b-linux", "x86_64.AppImage", "SubShell-x86_64.AppImage"] };
+  const [name, icon, file, exact] = all[os];
   const dl = document.getElementById("dl");
-  dl.href = "https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-" + file;
+  dl.href = "https://github.com/COPPSARY/subshell/releases/download/v0.3.0/" + (exact || "SubShell-0.3.0-" + file);
   dl.querySelector("use").setAttribute("href", "#" + icon);
   dl.querySelector("span").textContent = "Download for " + name;
   const others = Object.keys(all).filter((k) => k !== os).map((k) => all[k][0]).join(" and ");
