@@ -32,11 +32,14 @@ export function BoardAutopilotControl({
   environmentId,
   projectId,
   settings,
+  running,
   canEdit,
 }: {
   readonly environmentId: EnvironmentId;
   readonly projectId: ProjectId;
   readonly settings: BoardAutopilotSettings;
+  /** Cards with a thread working on them now. */
+  readonly running: number;
   readonly canEdit: boolean;
 }) {
   const gt = useGT();
@@ -55,48 +58,62 @@ export function BoardAutopilotControl({
 
   return (
     <div className="flex items-center gap-2">
-      {error === null ? null : <span className="max-w-96 text-end text-destructive">{error}</span>}
-      <Tooltip>
-        <TooltipTrigger
-          delay={300}
-          render={
-            <label className="inline-flex cursor-pointer items-center gap-1.5 text-foreground">
-              <Switch
-                size="sm"
-                checked={settings.enabled}
-                disabled={!canEdit}
-                onCheckedChange={(enabled) => void save({ ...settings, enabled })}
-              />
-              <T>Autopilot</T>
-            </label>
-          }
-        />
-        <TooltipPopup className="max-w-72">
-          <T>
-            Starts To do cards that have a role once the cards they wait on are done, using the
-            project's default model in the project folder. A finished card moves to Review. A card
-            that fails twice is handed to a planner to rework.
-          </T>
-        </TooltipPopup>
-      </Tooltip>
-      {settings.enabled ? (
-        <Select
-          value={String(settings.maxRunning)}
-          disabled={!canEdit}
-          onValueChange={(value) => void save({ ...settings, maxRunning: Number(value) })}
-        >
-          <SelectTrigger size="xs" className="w-28" aria-label={gt`Cards running at once`}>
-            <SelectValue>{gt`${{ count: settings.maxRunning }} at a time`}</SelectValue>
-          </SelectTrigger>
-          <SelectPopup>
-            {RUNNING_CHOICES.map((count) => (
-              <SelectItem key={count} value={String(count)}>
-                {gt`${{ count }} at a time`}
-              </SelectItem>
-            ))}
-          </SelectPopup>
-        </Select>
-      ) : null}
+      {error === null ? null : (
+        <span className="max-w-72 truncate text-destructive-foreground text-xs">{error}</span>
+      )}
+      <div className="flex h-8 items-center gap-1.5 rounded-full border bg-background ps-1.5 pe-0.5 text-xs sm:h-7">
+        <Tooltip>
+          <TooltipTrigger
+            delay={300}
+            render={
+              <label className="inline-flex cursor-pointer items-center gap-1.5 pe-1 text-foreground">
+                <Switch
+                  size="sm"
+                  checked={settings.enabled}
+                  disabled={!canEdit}
+                  onCheckedChange={(enabled) => void save({ ...settings, enabled })}
+                />
+                <T>Autopilot</T>
+              </label>
+            }
+          />
+          <TooltipPopup className="max-w-72">
+            <T>
+              Starts To do cards that have a role once the cards they wait on are done, using the
+              project's default model in the project folder. A finished card moves to Review. A card
+              that fails twice is handed to a planner to rework.
+            </T>
+          </TooltipPopup>
+        </Tooltip>
+        {settings.enabled ? (
+          <>
+            <span className="text-muted-foreground tabular-nums">
+              {gt`${{ count: running }} running`}
+            </span>
+            <Select
+              value={String(settings.maxRunning)}
+              disabled={!canEdit}
+              onValueChange={(value) => void save({ ...settings, maxRunning: Number(value) })}
+            >
+              <SelectTrigger
+                size="xs"
+                variant="ghost"
+                className="w-auto"
+                aria-label={gt`Cards running at once`}
+              >
+                <SelectValue>{gt`up to ${{ count: settings.maxRunning }}`}</SelectValue>
+              </SelectTrigger>
+              <SelectPopup>
+                {RUNNING_CHOICES.map((count) => (
+                  <SelectItem key={count} value={String(count)}>
+                    {gt`${{ count }} at a time`}
+                  </SelectItem>
+                ))}
+              </SelectPopup>
+            </Select>
+          </>
+        ) : null}
+      </div>
     </div>
   );
 }

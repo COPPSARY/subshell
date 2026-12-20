@@ -9448,9 +9448,13 @@
   "3bbae7c96b6cbfc3": "Ouvrir l’app",
   "6481c522dbe2a6c6": "Impossible de modifier le pilote automatique.",
   "6542082dbf08c475": "Cartes en cours en même temps",
+  "c6393334f5b1ac84": ["jusqu’à ", ["count"]],
   "625de2d152f5e7b9": [["count"], " à la fois"],
   "40afb47e0dbc94b2": "Pilote automatique",
   "110c7d821799d64a": "Lance les cartes À faire qui ont un rôle dès que les cartes qu'elles attendent sont terminées, avec le modèle par défaut du projet dans le dossier du projet. Une carte terminée passe en Revue. Une carte qui échoue deux fois est confiée à un planificateur pour être retravaillée.",
+  "43434a6d81bc6ed8": "Détails de la carte",
+  "a8aa3b4c58441c9f": "Colonne",
+  "eabd7e9d66a638f7": "Démarrer",
   "016a481c2175139c": "Idées",
   "e28620d739dabd57": "À faire",
   "9f6c523d5c8281ea": "En cours",
@@ -9462,46 +9466,52 @@
   "8bd7c4a230951341": "Tableau",
   "962ef6f788b3f19c": "Projet du tableau",
   "346cadf6447df05a": "Tableau de qui",
-  "ca21270e3b19e30b": "Moi uniquement",
+  "be112b3a9c02448b": "Moi seul",
   "2f46c6ffeb780840": "Les tickets sont à jour.",
   "eaea4e99ea3c132b": [["added"], " ajoutés, ", ["moved"], " déplacés depuis les tickets."],
-  "c018002de52478f7": [
-    "Le pilote automatique a abandonné après ",
-    ["attempts"],
-    " essais ratés ; modifiez la carte pour réessayer. ",
-    ["reason"]
-  ],
-  "55d27c201477f442": ["Pilote automatique : ", ["reason"]],
   "794f843e12bfb3c7": "Impossible de charger le tableau.",
   "39341771533db88f": "Chargement du tableau…",
+  "49e0dd73fa7998a7": "Synchroniser les tickets",
   "0329976d38342cac": "Vue du tableau",
   "a7cc482525651d5c": "Noter une idée…",
+  "e958b816eb430933": "Ajouter une carte…",
   "1aa8ed6d5ef93be5": "Nouvelle idée",
-  "a40011077fcdf007": ["En attente de ", ["cards"]],
-  "6758bb9254e55b59": "Détails pour l’agent",
+  "32135ebcf30f0780": "Nouvelle carte",
+  "8471157100a8ac79": ["Attend ", ["count"]],
+  "ab0214b0723d1376": "Le pilote automatique a abandonné",
+  "738dacc725217c86": ["Échec ", ["attempts"], " sur ", ["max"]],
   "ba8341d11497781a": "Rôle",
-  "b643a6ad9466a0f3": "Tout rôle",
+  "d9257d56b13837f6": "Rechercher une carte…",
+  "0dc093935ed5e1aa": "Rechercher une carte",
+  "f5b9d14fe9a0a7b4": "Modifiez la carte pour que le pilote automatique la reprenne de zéro.",
+  "4e184e447faf2006": "Détails pour l’agent",
+  "882899ce03a4baa3": "Rôle",
+  "a99143580c2caff5": "Tous",
   "81a8067b4922e7f8": "Actions de la carte",
   "21e7e9eb8d7b76c5": ["Déplacer vers ", ["column"]],
-  "3e5b634d8229bc5a": "Tout rôle",
+  "250b67409d9e9312": "Aucune carte",
   "1bc0e22e015aff1c": "Attend",
+  "02f008ad43d198e4": "Les cartes à partir de « À faire » peuvent être choisies ici.",
+  "d9a484c9076f17ad": "En cours de traitement",
   "fd0a7c2b18ce228b": "Pas commencé",
+  "2fc764a9a4dfd18f": "Membres de l’équipe",
+  "6a49c22382097a03": "Afficher l’activité",
   "f1f55521bea76543": "Tableau",
-  "4c601b6079fe9398": "Moi uniquement",
+  "5e4095ed991b1696": "Moi seul",
   "27db937cba80a4da": "Équipes",
   "818fd31203b589aa": "Ajoutez un projet pour commencer un tableau.",
   "9548567b28be32fb": "Ce projet n'a pas de dépôt Git distant, il ne peut donc pas partager de tableau. Poussez-le d'abord sur GitHub ou un autre hébergeur.",
-  "8e41daacd72f6c87": "Colonnes",
   "185e29153da33222": "Graphe",
   "bf8ee537babe09ec": "Synchroniser les tickets",
-  "19bd1fde961f22c9": "Prise",
   "663111506a08082c": ["Impossible de charger le tableau d'équipe : ", ["reason"]],
   "5c7e916e0600f868": "Chargement du tableau d'équipe…",
   "83b0bbe539bba2fc": "Un coéquipier",
-  "69835bcc9534cd9e": "Envoyer dans le chat",
+  "213202003ebb922e": "Activité de l’équipe",
+  "cd841add2ef467f5": "Masquer l’activité",
   "caddf9a0e10ab9a3": "Prendre",
   "bd88c7183bd05586": "Libérer",
   "dddeb3c326ddab16": "Libérer cette carte",
+  "fcf4bae48804ad47": ["Ajouter une carte à ", ["column"]],
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " min ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " h ", ["minutes"], " min"],
@@ -12273,6 +12283,18 @@
   "a7f7db481296601d": "Installées",
   "010a240f0d18e933": "Les versions n’ont pas été vérifiées.",
   "ba30007427030d21": "Aucun",
+  "7131f501da3da44c": "Maintenant, si le pilote automatique est activé",
+  "70855cc5efa25dc0": "Quand vous lui attribuez un rôle",
+  "1838667609ea8d6e": "Quand les cartes qu’elle attend sont terminées",
+  "8117f2c010a3237f": "Les cartes à partir de « À faire » apparaissent ici, disposées selon ce qu’elles attendent. Demandez à un agent de planifier le travail, ou ajoutez des dépendances en ouvrant les cartes.",
+  "f8be64cf6095d4af": "Prête à démarrer",
+  "8b5d31494c7c992c": "Agent au travail",
+  "57886ae9c159ba86": "Demande votre attention",
+  "dfac5907037a2964": "Les flèches pointent vers la carte qui attend.",
+  "ee63ddf89c806071": "Masquer les terminées",
+  "1168d0b54232a485": "Échec",
+  "09558fe53e529bb0": "Débloque",
+  "96bf07bbe7c8897d": "Démarre",
   "4c34950054e6bfaf": "Niveaux de gris",
   "4616108b82f69568": "Rouge / vert (protanopie)",
   "1d1ad81fc523bcc6": "Vert / rouge (deutéranopie)",
@@ -13158,6 +13180,8 @@
   "0031633220e30c99": "Chargement de la mémoire…",
   "761e6c9ce4f8b647": "Rechercher dans la mémoire…",
   "926cd2a9f18c0e54": "Rechercher dans la mémoire",
+  "24217a4efe22ecb1": "Nouvelle entrée",
+  "d0ce484f794ecea0": ["Toutes ", ["count"]],
   "19a6b04527769b10": "Contenu de la data URL manquant.",
   "b8c60be2df7aa20e": "Impossible de décoder ce média intégré.",
   "314c87d544d027f4": ["Impossible de récupérer le fichier (HTTP ", ["status"], ")."],
@@ -16947,12 +16971,16 @@
   "d12a179efc5bf053": [["platform"], " non disponible"],
   "66d57dda38bd60f6": "Non configuré sur cette machine.",
   "f5b66c481aa3e4df": "Modifier",
+  "4d75e0b16b41490e": "Enregistrée par un agent",
+  "caf38eb9ac2414bf": "Enregistrée par une personne",
   "eeeb6efeefa936bb": "Dissocier le fil",
   "aba29e77e52bca46": "Supprimer",
-  "066217798e6896ad": "Agent",
-  "35366eab5516d473": "Les cartes à partir de À faire s’affichent ici, disposées selon ce qu’elles attendent. Demandez à un agent de planifier le travail, ou ajoutez des dépendances aux cartes en les modifiant.",
   "a697d09d9d25dd04": "Prête",
-  "ee2e4562ff3c6874": "En attente",
+  "973fa6305ee1177e": "Enregistrée par un agent",
+  "a0caa16422f9a208": "Ouvrir la carte",
+  "d9177524e199af61": "Commencer ici",
+  "4836c2d33cb5b30f": "En dernier",
+  "64b9dea36a3668d4": "Ensuite",
   "3b20ef0670ae4b0b": "Machine via SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Pool Simlock (alpha)",
@@ -22259,29 +22287,260 @@
     ["version"],
     " depuis le bouton de mise à jour."
   ],
+  "481c4287ed5320ed": "Hier",
+  "889977c14ee9b7df": "Quelqu’un",
+  "6e978f9ce3bc7ce7": "Chargement de l’activité…",
+  "7ebcb0da9c6a3ea8": "Rien pour l’instant. Les prises en charge, l’avancement des agents et les déplacements sur les tableaux de l’équipe s’affichent ici.",
+  "d31169ac7f2a33d2": [
+    "Vous avez ajouté ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "89fbc9a2495e49b0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a ajouté ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "6122312b762fcbb1": [
+    "Vous avez déplacé ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " vers ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "a0e62b2ac00acdd2": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a déplacé ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " vers ",
+    {
+      "i": 3,
+      "v": "v"
+    }
+  ],
+  "086f160509a44a90": [
+    "Vous avez pris ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5680e1ec43f8079d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a pris ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "57d77c3b96ac48e5": [
+    "Vous avez libéré ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d68f7f517a91493": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a libéré ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "dc34da56543f5ab6": [
+    "Vous avez supprimé ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5997a53479e3bbfd": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a supprimé ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "260514b07b32e3c4": [
+    "Votre agent a commencé ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "95fd0de8907d6851": [
+    "L’agent de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a commencé ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "5fd7d85f575386ad": [
+    "Votre agent attend une réponse sur ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d8b812d223bed59": [
+    "L’agent de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " attend une réponse sur ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "7a26118710689dd8": [
+    "Votre agent a échoué sur ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b08727b631961de0": [
+    "L’agent de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a échoué sur ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "3e12acb95069b448": [
+    "Votre agent a terminé ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ce52ac14bad5f0b4": [
+    "L’agent de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a terminé ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "e302bf477300b44f": "Vous avez rejoint l’équipe",
+  "bd510e1afcc493c0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a rejoint l’équipe"
+  ],
+  "c5f090fb79790062": "Vous avez quitté l’équipe",
+  "eaa2951c0a780d30": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " a quitté l’équipe"
+  ],
   "394a951013b2c44a": "Équipes",
+  "d85e668bebebafa3": "Vos équipes",
   "43d0611b35057dcf": ["Impossible de charger vos équipes : ", ["reason"]],
   "1f3d36cbe04ecd0e": "Nom de la nouvelle équipe",
   "a147d757b5a90333": ["Vous êtes invité à rejoindre ", ["team"]],
+  "1e0de8a34b323f0c": [
+    "Vous possédez cette équipe · ",
+    ["members"],
+    " membres · ",
+    ["boards"],
+    " tableaux"
+  ],
+  "e977193ec43a301d": ["Membre · ", ["members"], " membres · ", ["boards"], " tableaux"],
+  "5a63d1ba8776b34d": "Section de l’équipe",
+  "ca699bfdde9ad6be": "Agents au travail",
+  "317e8f5124d0fe3d": "Cartes terminées cette semaine",
+  "999d979e48a5b976": "En attente d’une personne",
+  "f55d38e79eeeffb5": [["cards"], " cartes · ", ["running"], " en cours"],
+  "7eb2df11ec650f80": "Ouvrir",
   "51571c47309e1d8e": "(vous)",
   "82e51b23022c7c0d": "Propriétaire",
   "cf96c16d2ed21fcc": "Membre",
-  "0e1688e5b533fed4": [["email"], " (invité)"],
   "bff233c11c9462e2": "collegue@example.com",
   "47c07117f552e895": "Inviter par e-mail",
   "cb3e58a526dd67cb": ["Supprimer ", ["team"], " et son tableau pour tout le monde ?"],
+  "754b3dcc741afba7": "Vos équipes",
   "d1ffbd05fd82532d": "Une équipe partage un tableau par dépôt. Chacun travaille dans sa propre copie du dépôt et envoie des cartes à ses propres agents ; l'équipe voit qui a pris une carte et où en est son agent. Le code et les discussions ne quittent jamais votre machine.",
   "eb3e97ac6073c52b": "Invitations",
+  "b74e4f34a4726ca7": "En attente de vous",
   "3bbc932573cfc880": "Chargement des équipes…",
   "76ad765ed3c788e5": "Créer une équipe",
   "c0d1b799a27dcb72": "Connectez-vous à SubShell Connect pour créer une équipe ou accepter une invitation.",
+  "2a3c29b646342f39": "Créer une équipe",
   "c8a8ca9731495a25": "Rejoindre",
-  "78d83393d689e746": "Ouvrir le tableau",
+  "29f0824614831f53": "Vue d’ensemble",
+  "77778bad196b035f": "Membres",
+  "8a135e63b19b5636": "Paramètres",
+  "25ea09cd62637cca": "Tableaux",
+  "6265da629348a039": "Chargement des tableaux…",
+  "a1f8b6a8bdc71fea": "Aucune carte pour l’instant. Ouvrez le tableau d’un projet, choisissez cette équipe et ajoutez la première carte.",
+  "a2155d6f98d9993e": "Pas sur cet ordinateur",
+  "41cdef95ef07d7ac": "Personnes",
+  "6a015bbb383b03fd": "Inviter quelqu’un",
   "1eaa90d750a4d70d": "Quitter",
+  "49bb8442af624e9c": "Invité",
   "d106acbd17b045e4": "Retirer",
   "b95f4196cd74e4c2": "Inviter",
+  "051acc34eaf9d1df": "Activité",
   "a007c994c237676e": "Ils rejoignent l'équipe en se connectant à SubShell Connect avec cette adresse Google puis en ouvrant Équipes.",
   "d94af21398a0ba7b": "Supprimer l'équipe",
+  "d7880e46574ddbc3": "Supprime l’équipe, ses tableaux et son activité pour tout le monde. Cette action est irréversible.",
+  "d8b6799ce34cf5cb": "Quitter l’équipe",
+  "9aa7e0950eb6f2cb": "Vous ne verrez plus ses tableaux. Un propriétaire peut vous réinviter.",
+  "e787e86d0944c5b9": ["Travaille sur ", ["card"]],
+  "b0347a4a2d3ff635": ["Attend une réponse sur ", ["card"]],
+  "a9abccc3f76d306a": ["L’agent a échoué sur ", ["card"]],
+  "196d36658bc307e9": ["A terminé ", ["card"]],
+  "d82a4f0c25766c51": ["A pris ", ["card"]],
   "9e415f0ae5ad30e1": "Mise à jour du fournisseur interrompue",
   "aed147971ae54e39": "Échec de la copie",
   "6f1987ad33d55517": ["Saturation et luminosité de ", ["label"]],
@@ -22672,6 +22931,19 @@
   "0f327733a630d9b3": "Actions de l’entrée",
   "50f85e78ad469bd6": "De quoi il s’agit",
   "b8280dcc9dac7ca8": "Titre",
+  "9b3386463c5ba505": [
+    "Le pilote automatique s’est arrêté après ",
+    ["attempts"],
+    " tentatives échouées et a demandé à un planificateur de retravailler cette carte."
+  ],
+  "38c67dcd544f138b": [
+    "Le pilote automatique a échoué ",
+    ["attempts"],
+    " fois sur ",
+    ["max"],
+    " et va réessayer."
+  ],
+  "42e8a0f13ccb5595": "Quoi construire, où, et comment le vérifier",
   "5f186eebdb7e5ccf": "Le fait, la décision ou le contournement, avec les chemins de fichiers utiles",
   "a38e1ea592180dcf": "Ordre",
   "ac0aa5d12ede894b": "Chargement des exécutions de workflows",
@@ -22761,7 +23033,6 @@
   "4af0894e3bf41cce": "Chargement de l'exécution…",
   "5d8d278ff828102d": "Tous les workflows",
   "3b0f1659172107e4": "Tous les types",
-  "b983f33e0b8e2d68": "Nouvelle entrée",
   "5ed0945642a1c755": "Rien n’est encore enregistré. Les agents ajoutent des entrées en découvrant le projet, ou ajoutez-en une vous-même.",
   "55ccd3515bc69f64": "Aucune entrée ne correspond.",
   "33f61ceb98a7f91d": "Plus anciennes d’abord",

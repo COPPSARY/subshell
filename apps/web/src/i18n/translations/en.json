@@ -9243,9 +9243,13 @@
   "3bbae7c96b6cbfc3": "Open app",
   "6481c522dbe2a6c6": "Could not change autopilot.",
   "6542082dbf08c475": "Cards running at once",
+  "c6393334f5b1ac84": ["up to ", ["count"]],
   "625de2d152f5e7b9": [["count"], " at a time"],
   "40afb47e0dbc94b2": "Autopilot",
   "110c7d821799d64a": "Starts To do cards that have a role once the cards they wait on are done, using the project's default model in the project folder. A finished card moves to Review. A card that fails twice is handed to a planner to rework.",
+  "43434a6d81bc6ed8": "Card details",
+  "a8aa3b4c58441c9f": "Column",
+  "eabd7e9d66a638f7": "Start",
   "016a481c2175139c": "Ideas",
   "e28620d739dabd57": "To do",
   "9f6c523d5c8281ea": "In progress",
@@ -9257,46 +9261,52 @@
   "8bd7c4a230951341": "Board",
   "962ef6f788b3f19c": "Board project",
   "346cadf6447df05a": "Whose board",
-  "ca21270e3b19e30b": "Only me",
+  "be112b3a9c02448b": "Just me",
   "2f46c6ffeb780840": "Issues are up to date.",
   "eaea4e99ea3c132b": [["added"], " added, ", ["moved"], " moved from issues."],
-  "c018002de52478f7": [
-    "Autopilot gave up after ",
-    ["attempts"],
-    " failed tries; edit the card to retry. ",
-    ["reason"]
-  ],
-  "55d27c201477f442": ["Autopilot: ", ["reason"]],
   "794f843e12bfb3c7": "Could not load the board.",
   "39341771533db88f": "Loading board…",
+  "49e0dd73fa7998a7": "Sync issues",
   "0329976d38342cac": "Board view",
   "a7cc482525651d5c": "Capture an idea…",
+  "e958b816eb430933": "Add a card…",
   "1aa8ed6d5ef93be5": "New idea",
-  "a40011077fcdf007": ["Waiting on ", ["cards"]],
-  "6758bb9254e55b59": "Details for the agent",
+  "32135ebcf30f0780": "New card",
+  "8471157100a8ac79": ["Waits on ", ["count"]],
+  "ab0214b0723d1376": "Autopilot gave up",
+  "738dacc725217c86": ["Failed ", ["attempts"], " of ", ["max"]],
   "ba8341d11497781a": "Role",
-  "b643a6ad9466a0f3": "Any role",
+  "d9257d56b13837f6": "Find a card…",
+  "0dc093935ed5e1aa": "Find a card",
+  "f5b9d14fe9a0a7b4": "Change the card to let autopilot start it fresh.",
+  "4e184e447faf2006": "Details for the agent",
+  "882899ce03a4baa3": "Role",
+  "a99143580c2caff5": "Any",
   "81a8067b4922e7f8": "Card actions",
   "21e7e9eb8d7b76c5": ["Move to ", ["column"]],
-  "3e5b634d8229bc5a": "Any role",
+  "250b67409d9e9312": "No cards",
   "1bc0e22e015aff1c": "Waits on",
+  "02f008ad43d198e4": "Cards in To do and later can be picked here.",
+  "d9a484c9076f17ad": "Working on it",
   "fd0a7c2b18ce228b": "Not started",
+  "2fc764a9a4dfd18f": "Team members",
+  "6a49c22382097a03": "Show activity",
   "f1f55521bea76543": "Board",
-  "4c601b6079fe9398": "Only me",
+  "5e4095ed991b1696": "Just me",
   "27db937cba80a4da": "Teams",
   "818fd31203b589aa": "Add a project to start a board.",
   "9548567b28be32fb": "This project has no Git remote, so it cannot share a board. Push it to GitHub or another host first.",
-  "8e41daacd72f6c87": "Columns",
   "185e29153da33222": "Graph",
   "bf8ee537babe09ec": "Sync issues",
-  "19bd1fde961f22c9": "Claimed",
   "663111506a08082c": ["Could not load the team board: ", ["reason"]],
   "5c7e916e0600f868": "Loading team board…",
   "83b0bbe539bba2fc": "A teammate",
-  "69835bcc9534cd9e": "Send to chat",
+  "213202003ebb922e": "Team activity",
+  "cd841add2ef467f5": "Hide activity",
   "caddf9a0e10ab9a3": "Claim",
   "bd88c7183bd05586": "Release",
   "dddeb3c326ddab16": "Free this card",
+  "fcf4bae48804ad47": ["Add a card to ", ["column"]],
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "m ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "m"],
@@ -11999,6 +12009,18 @@
   "a7f7db481296601d": "Installed",
   "010a240f0d18e933": "Versions have not been checked.",
   "ba30007427030d21": "None",
+  "7131f501da3da44c": "Now, with autopilot on",
+  "70855cc5efa25dc0": "When you give it a role",
+  "1838667609ea8d6e": "When the cards it waits on are done",
+  "8117f2c010a3237f": "Cards in To do and later show here, laid out by what they wait on. Ask an agent to plan work, or give cards dependencies when you open them.",
+  "f8be64cf6095d4af": "Ready to start",
+  "8b5d31494c7c992c": "Agent working",
+  "57886ae9c159ba86": "Needs attention",
+  "dfac5907037a2964": "Arrows point to the card that waits.",
+  "ee63ddf89c806071": "Hide done",
+  "1168d0b54232a485": "Failed",
+  "09558fe53e529bb0": "Unblocks",
+  "96bf07bbe7c8897d": "Starts",
   "4c34950054e6bfaf": "Grayscale",
   "4616108b82f69568": "Red / green (protanopia)",
   "1d1ad81fc523bcc6": "Green / red (deuteranopia)",
@@ -12873,6 +12895,8 @@
   "0031633220e30c99": "Loading memory…",
   "761e6c9ce4f8b647": "Search memory…",
   "926cd2a9f18c0e54": "Search memory",
+  "24217a4efe22ecb1": "New entry",
+  "d0ce484f794ecea0": ["All ", ["count"]],
   "19a6b04527769b10": "Missing data URL payload.",
   "b8c60be2df7aa20e": "This inline media could not be decoded.",
   "314c87d544d027f4": ["The file could not be fetched (HTTP ", ["status"], ")."],
@@ -16657,12 +16681,16 @@
   "d12a179efc5bf053": [["platform"], " not available"],
   "66d57dda38bd60f6": "Not set up on this machine.",
   "f5b66c481aa3e4df": "Edit",
+  "4d75e0b16b41490e": "Saved by an agent",
+  "caf38eb9ac2414bf": "Saved by a person",
   "eeeb6efeefa936bb": "Unlink thread",
   "aba29e77e52bca46": "Delete",
-  "066217798e6896ad": "Agent",
-  "35366eab5516d473": "Cards in To do and later show here, laid out by what they wait on. Ask an agent to plan work, or give cards dependencies when you edit them.",
   "a697d09d9d25dd04": "Ready",
-  "ee2e4562ff3c6874": "Waiting",
+  "973fa6305ee1177e": "Saved by agent",
+  "a0caa16422f9a208": "Open card",
+  "d9177524e199af61": "Start here",
+  "4836c2d33cb5b30f": "Last",
+  "64b9dea36a3668d4": "Then",
   "3b20ef0670ae4b0b": "Machine over SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Simlock pool (alpha)",
@@ -21863,29 +21891,250 @@
     ["version"],
     " again from the update button."
   ],
+  "481c4287ed5320ed": "Yesterday",
+  "889977c14ee9b7df": "Someone",
+  "6e978f9ce3bc7ce7": "Loading activity…",
+  "7ebcb0da9c6a3ea8": "Nothing yet. Claims, agent progress and moves on the team's boards show up here.",
+  "d31169ac7f2a33d2": [
+    "You added ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "89fbc9a2495e49b0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " added ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "6122312b762fcbb1": [
+    "You moved ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "a0e62b2ac00acdd2": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " moved ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " to ",
+    {
+      "i": 3,
+      "v": "v"
+    }
+  ],
+  "086f160509a44a90": [
+    "You claimed ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5680e1ec43f8079d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " claimed ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "57d77c3b96ac48e5": [
+    "You released ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d68f7f517a91493": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " released ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "dc34da56543f5ab6": [
+    "You deleted ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5997a53479e3bbfd": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " deleted ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "260514b07b32e3c4": [
+    "Your agent started on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "95fd0de8907d6851": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "'s agent started on ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "5fd7d85f575386ad": [
+    "Your agent needs input on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d8b812d223bed59": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "'s agent needs input on ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "7a26118710689dd8": [
+    "Your agent failed on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b08727b631961de0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "'s agent failed on ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "3e12acb95069b448": [
+    "Your agent finished ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ce52ac14bad5f0b4": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "'s agent finished ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "e302bf477300b44f": "You joined the team",
+  "bd510e1afcc493c0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " joined the team"
+  ],
+  "c5f090fb79790062": "You left the team",
+  "eaa2951c0a780d30": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " left the team"
+  ],
   "394a951013b2c44a": "Teams",
+  "d85e668bebebafa3": "Your teams",
   "43d0611b35057dcf": ["Could not load your teams: ", ["reason"]],
   "1f3d36cbe04ecd0e": "New team name",
   "a147d757b5a90333": ["You're invited to ", ["team"]],
+  "1e0de8a34b323f0c": ["You own this team · ", ["members"], " members · ", ["boards"], " boards"],
+  "e977193ec43a301d": ["Member · ", ["members"], " members · ", ["boards"], " boards"],
+  "5a63d1ba8776b34d": "Team section",
+  "ca699bfdde9ad6be": "Agents working now",
+  "317e8f5124d0fe3d": "Cards finished this week",
+  "999d979e48a5b976": "Waiting on a person",
+  "f55d38e79eeeffb5": [["cards"], " cards · ", ["running"], " in progress"],
+  "7eb2df11ec650f80": "Open",
   "51571c47309e1d8e": "(you)",
   "82e51b23022c7c0d": "Owner",
   "cf96c16d2ed21fcc": "Member",
-  "0e1688e5b533fed4": [["email"], " (invited)"],
   "bff233c11c9462e2": "teammate@example.com",
   "47c07117f552e895": "Invite by email",
   "cb3e58a526dd67cb": ["Delete ", ["team"], " and its board for everyone?"],
+  "754b3dcc741afba7": "Your teams",
   "d1ffbd05fd82532d": "A team shares one board per repository. Everyone works in their own copy of the repo and sends cards to their own agents; teammates see who took a card and how their agent is doing. Code and chats never leave your machine.",
   "eb3e97ac6073c52b": "Invitations",
+  "b74e4f34a4726ca7": "Waiting for you",
   "3bbc932573cfc880": "Loading teams…",
   "76ad765ed3c788e5": "Create team",
   "c0d1b799a27dcb72": "Sign in to SubShell Connect to create a team or accept an invitation.",
+  "2a3c29b646342f39": "Create a team",
   "c8a8ca9731495a25": "Join",
-  "78d83393d689e746": "Open board",
+  "29f0824614831f53": "Overview",
+  "77778bad196b035f": "Members",
+  "8a135e63b19b5636": "Settings",
+  "25ea09cd62637cca": "Boards",
+  "6265da629348a039": "Loading boards…",
+  "a1f8b6a8bdc71fea": "No cards yet. Open a project's board, pick this team, and add the first card.",
+  "a2155d6f98d9993e": "Not on this computer",
+  "41cdef95ef07d7ac": "People",
+  "6a015bbb383b03fd": "Invite someone",
   "1eaa90d750a4d70d": "Leave",
+  "49bb8442af624e9c": "Invited",
   "d106acbd17b045e4": "Withdraw",
   "b95f4196cd74e4c2": "Invite",
+  "051acc34eaf9d1df": "Activity",
   "a007c994c237676e": "They join by signing in to SubShell Connect with that Google address and opening Teams.",
   "d94af21398a0ba7b": "Delete team",
+  "d7880e46574ddbc3": "Removes the team, its boards and its activity for everyone. This cannot be undone.",
+  "d8b6799ce34cf5cb": "Leave team",
+  "9aa7e0950eb6f2cb": "You stop seeing its boards. An owner can invite you again.",
+  "e787e86d0944c5b9": ["Working on ", ["card"]],
+  "b0347a4a2d3ff635": ["Needs input on ", ["card"]],
+  "a9abccc3f76d306a": ["Agent failed on ", ["card"]],
+  "196d36658bc307e9": ["Finished ", ["card"]],
+  "d82a4f0c25766c51": ["Claimed ", ["card"]],
   "9e415f0ae5ad30e1": "Provider update interrupted",
   "aed147971ae54e39": "Failed to copy",
   "6f1987ad33d55517": [["label"], " saturation and brightness"],
@@ -22268,6 +22517,19 @@
   "0f327733a630d9b3": "Entry actions",
   "50f85e78ad469bd6": "What it is about",
   "b8280dcc9dac7ca8": "Title",
+  "9b3386463c5ba505": [
+    "Autopilot stopped after ",
+    ["attempts"],
+    " failed tries and asked a planner to rework this card."
+  ],
+  "38c67dcd544f138b": [
+    "Autopilot failed ",
+    ["attempts"],
+    " of ",
+    ["max"],
+    " tries and will try again."
+  ],
+  "42e8a0f13ccb5595": "What to build, where, and how to check it",
   "5f186eebdb7e5ccf": "The fact, decision or workaround, with file paths where useful",
   "a38e1ea592180dcf": "Order",
   "ac0aa5d12ede894b": "Loading workflow runs",
@@ -22355,7 +22617,6 @@
   "4af0894e3bf41cce": "Loading the run…",
   "5d8d278ff828102d": "All workflows",
   "3b0f1659172107e4": "All kinds",
-  "b983f33e0b8e2d68": "New entry",
   "5ed0945642a1c755": "Nothing saved yet. Agents add entries as they learn the project, or add one yourself.",
   "55ccd3515bc69f64": "No entries match.",
   "33f61ceb98a7f91d": "Oldest first",
