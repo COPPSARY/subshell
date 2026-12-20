@@ -10372,9 +10372,13 @@
   "3bbae7c96b6cbfc3": "Otwórz aplikację",
   "6481c522dbe2a6c6": "Nie udało się zmienić autopilota.",
   "6542082dbf08c475": "Karty uruchomione jednocześnie",
+  "c6393334f5b1ac84": ["do ", ["count"]],
   "625de2d152f5e7b9": [["count"], " naraz"],
   "40afb47e0dbc94b2": "Autopilot",
   "110c7d821799d64a": "Uruchamia karty Do zrobienia z przypisaną rolą, gdy karty, na które czekają, są gotowe, używając domyślnego modelu projektu w folderze projektu. Ukończona karta trafia do Przeglądu. Karta, która nie powiedzie się dwa razy, trafia do planisty do przerobienia.",
+  "43434a6d81bc6ed8": "Szczegóły karty",
+  "a8aa3b4c58441c9f": "Kolumna",
+  "eabd7e9d66a638f7": "Rozpocznij",
   "016a481c2175139c": "Pomysły",
   "e28620d739dabd57": "Do zrobienia",
   "9f6c523d5c8281ea": "W toku",
@@ -10386,46 +10390,52 @@
   "8bd7c4a230951341": "Tablica",
   "962ef6f788b3f19c": "Projekt tablicy",
   "346cadf6447df05a": "Czyja tablica",
-  "ca21270e3b19e30b": "Tylko ja",
+  "be112b3a9c02448b": "Tylko ja",
   "2f46c6ffeb780840": "Zgłoszenia są aktualne.",
   "eaea4e99ea3c132b": ["Ze zgłoszeń: dodano ", ["added"], ", przeniesiono ", ["moved"], "."],
-  "c018002de52478f7": [
-    "Autopilot poddał się po ",
-    ["attempts"],
-    " nieudanych próbach; edytuj kartę, aby spróbować ponownie. ",
-    ["reason"]
-  ],
-  "55d27c201477f442": ["Autopilot: ", ["reason"]],
   "794f843e12bfb3c7": "Nie udało się wczytać tablicy.",
   "39341771533db88f": "Wczytywanie tablicy…",
+  "49e0dd73fa7998a7": "Synchronizuj zgłoszenia",
   "0329976d38342cac": "Widok tablicy",
   "a7cc482525651d5c": "Zapisz pomysł…",
+  "e958b816eb430933": "Dodaj kartę…",
   "1aa8ed6d5ef93be5": "Nowy pomysł",
-  "a40011077fcdf007": ["Czeka na: ", ["cards"]],
-  "6758bb9254e55b59": "Szczegóły dla agenta",
+  "32135ebcf30f0780": "Nowa karta",
+  "8471157100a8ac79": ["Czeka na ", ["count"]],
+  "ab0214b0723d1376": "Autopilot się poddał",
+  "738dacc725217c86": ["Niepowodzenia: ", ["attempts"], " z ", ["max"]],
   "ba8341d11497781a": "Rola",
-  "b643a6ad9466a0f3": "Dowolna rola",
+  "d9257d56b13837f6": "Znajdź kartę…",
+  "0dc093935ed5e1aa": "Znajdź kartę",
+  "f5b9d14fe9a0a7b4": "Zmień kartę, aby autopilot mógł zacząć ją od nowa.",
+  "4e184e447faf2006": "Szczegóły dla agenta",
+  "882899ce03a4baa3": "Rola",
+  "a99143580c2caff5": "Dowolna",
   "81a8067b4922e7f8": "Akcje karty",
   "21e7e9eb8d7b76c5": ["Przenieś do: ", ["column"]],
-  "3e5b634d8229bc5a": "Dowolna rola",
+  "250b67409d9e9312": "Brak kart",
   "1bc0e22e015aff1c": "Czeka na",
+  "02f008ad43d198e4": "Tutaj można wybrać karty od Do zrobienia wzwyż.",
+  "d9a484c9076f17ad": "W trakcie pracy",
   "fd0a7c2b18ce228b": "Nierozpoczęte",
+  "2fc764a9a4dfd18f": "Członkowie zespołu",
+  "6a49c22382097a03": "Pokaż aktywność",
   "f1f55521bea76543": "Tablica",
-  "4c601b6079fe9398": "Tylko ja",
+  "5e4095ed991b1696": "Tylko ja",
   "27db937cba80a4da": "Zespoły",
   "818fd31203b589aa": "Dodaj projekt, aby utworzyć tablicę.",
   "9548567b28be32fb": "Ten projekt nie ma zdalnego repozytorium Git, więc nie może udostępniać tablicy. Najpierw wypchnij go na GitHub lub inny serwis.",
-  "8e41daacd72f6c87": "Kolumny",
   "185e29153da33222": "Graf",
   "bf8ee537babe09ec": "Synchronizuj zgłoszenia",
-  "19bd1fde961f22c9": "Przejęta",
   "663111506a08082c": ["Nie udało się wczytać tablicy zespołu: ", ["reason"]],
   "5c7e916e0600f868": "Wczytywanie tablicy zespołu…",
   "83b0bbe539bba2fc": "Członek zespołu",
-  "69835bcc9534cd9e": "Wyślij do czatu",
+  "213202003ebb922e": "Aktywność zespołu",
+  "cd841add2ef467f5": "Ukryj aktywność",
   "caddf9a0e10ab9a3": "Przejmij",
   "bd88c7183bd05586": "Zwolnij",
   "dddeb3c326ddab16": "Zwolnij tę kartę",
+  "fcf4bae48804ad47": ["Dodaj kartę do ", ["column"]],
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "m ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "m"],
@@ -13272,6 +13282,18 @@
   "a7f7db481296601d": "Zainstalowane",
   "010a240f0d18e933": "Wersje nie zostały sprawdzone.",
   "ba30007427030d21": "Brak",
+  "7131f501da3da44c": "Od razu, gdy autopilot jest włączony",
+  "70855cc5efa25dc0": "Gdy nadasz jej rolę",
+  "1838667609ea8d6e": "Gdy karty, na które czeka, będą gotowe",
+  "8117f2c010a3237f": "Karty od Do zrobienia wzwyż pojawiają się tutaj, ułożone według tego, na co czekają. Poproś agenta o zaplanowanie pracy albo dodaj zależności po otwarciu kart.",
+  "f8be64cf6095d4af": "Gotowe do startu",
+  "8b5d31494c7c992c": "Agent pracuje",
+  "57886ae9c159ba86": "Wymaga uwagi",
+  "dfac5907037a2964": "Strzałki wskazują kartę, która czeka.",
+  "ee63ddf89c806071": "Ukryj gotowe",
+  "1168d0b54232a485": "Niepowodzenie",
+  "09558fe53e529bb0": "Odblokowuje",
+  "96bf07bbe7c8897d": "Startuje",
   "4c34950054e6bfaf": "Skala szarości",
   "4616108b82f69568": "Czerwony / zielony (protanopia)",
   "1d1ad81fc523bcc6": "Zielony / czerwony (deuteranopia)",
@@ -14195,6 +14217,8 @@
   "0031633220e30c99": "Wczytywanie pamięci…",
   "761e6c9ce4f8b647": "Szukaj w pamięci…",
   "926cd2a9f18c0e54": "Szukaj w pamięci",
+  "24217a4efe22ecb1": "Nowy wpis",
+  "d0ce484f794ecea0": ["Wszystkie ", ["count"]],
   "19a6b04527769b10": "Brak ładunku data URL.",
   "b8c60be2df7aa20e": "Nie udało się zdekodować tych osadzonych multimediów.",
   "314c87d544d027f4": ["Nie udało się pobrać pliku (HTTP ", ["status"], ")."],
@@ -18285,12 +18309,16 @@
   "d12a179efc5bf053": [["platform"], " niedostępne"],
   "66d57dda38bd60f6": "Nie skonfigurowano na tym komputerze.",
   "f5b66c481aa3e4df": "Edytuj",
+  "4d75e0b16b41490e": "Zapisane przez agenta",
+  "caf38eb9ac2414bf": "Zapisane przez osobę",
   "eeeb6efeefa936bb": "Odłącz wątek",
   "aba29e77e52bca46": "Usuń",
-  "066217798e6896ad": "Agent",
-  "35366eab5516d473": "Karty od kolumny Do zrobienia dalej pojawiają się tutaj, ułożone według tego, na co czekają. Poproś agenta o zaplanowanie pracy albo dodaj kartom zależności podczas edycji.",
   "a697d09d9d25dd04": "Gotowa",
-  "ee2e4562ff3c6874": "Czeka",
+  "973fa6305ee1177e": "Zapisane przez agenta",
+  "a0caa16422f9a208": "Otwórz kartę",
+  "d9177524e199af61": "Zacznij tutaj",
+  "4836c2d33cb5b30f": "Na końcu",
+  "64b9dea36a3668d4": "Potem",
   "3b20ef0670ae4b0b": "Komputer przez SSH",
   "121ccffacb6b8c6d": "Symulatory Expo",
   "130b55a1410a8030": "Pula Simlock (alfa)",
@@ -23826,29 +23854,259 @@
     ["version"],
     " ponownie z przycisku aktualizacji."
   ],
+  "481c4287ed5320ed": "Wczoraj",
+  "889977c14ee9b7df": "Ktoś",
+  "6e978f9ce3bc7ce7": "Wczytywanie aktywności…",
+  "7ebcb0da9c6a3ea8": "Na razie nic. Tutaj pojawią się przejęcia, postępy agentów i przeniesienia na tablicach zespołu.",
+  "d31169ac7f2a33d2": [
+    "Dodano ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "89fbc9a2495e49b0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " dodaje ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "6122312b762fcbb1": [
+    "Przeniesiono ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " do ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "a0e62b2ac00acdd2": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " przenosi ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " do ",
+    {
+      "i": 3,
+      "v": "v"
+    }
+  ],
+  "086f160509a44a90": [
+    "Przejęto ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5680e1ec43f8079d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " przejmuje ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "57d77c3b96ac48e5": [
+    "Zwolniono ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d68f7f517a91493": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " zwalnia ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "dc34da56543f5ab6": [
+    "Usunięto ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5997a53479e3bbfd": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " usuwa ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "260514b07b32e3c4": [
+    "Twój agent zaczął ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "95fd0de8907d6851": [
+    "Agent użytkownika ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " zaczął ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "5fd7d85f575386ad": [
+    "Twój agent czeka na odpowiedź w ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d8b812d223bed59": [
+    "Agent użytkownika ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " czeka na odpowiedź w ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "7a26118710689dd8": [
+    "Twój agent nie poradził sobie z ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b08727b631961de0": [
+    "Agent użytkownika ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " nie poradził sobie z ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "3e12acb95069b448": [
+    "Twój agent ukończył ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ce52ac14bad5f0b4": [
+    "Agent użytkownika ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ukończył ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "e302bf477300b44f": "Dołączono do zespołu",
+  "bd510e1afcc493c0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " dołącza do zespołu"
+  ],
+  "c5f090fb79790062": "Opuszczono zespół",
+  "eaa2951c0a780d30": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " opuszcza zespół"
+  ],
   "394a951013b2c44a": "Zespoły",
+  "d85e668bebebafa3": "Twoje zespoły",
   "43d0611b35057dcf": ["Nie udało się wczytać zespołów: ", ["reason"]],
   "1f3d36cbe04ecd0e": "Nazwa nowego zespołu",
   "a147d757b5a90333": ["Zaproszenie do zespołu ", ["team"]],
+  "1e0de8a34b323f0c": [
+    "Jesteś właścicielem zespołu · członkowie: ",
+    ["members"],
+    " · tablice: ",
+    ["boards"]
+  ],
+  "e977193ec43a301d": ["Członek · członkowie: ", ["members"], " · tablice: ", ["boards"]],
+  "5a63d1ba8776b34d": "Sekcja zespołu",
+  "ca699bfdde9ad6be": "Agenci pracujący teraz",
+  "317e8f5124d0fe3d": "Karty ukończone w tym tygodniu",
+  "999d979e48a5b976": "Czeka na człowieka",
+  "f55d38e79eeeffb5": ["Karty: ", ["cards"], " · w toku: ", ["running"]],
+  "7eb2df11ec650f80": "Otwórz",
   "51571c47309e1d8e": "(ty)",
   "82e51b23022c7c0d": "Właściciel",
   "cf96c16d2ed21fcc": "Członek",
-  "0e1688e5b533fed4": [["email"], " (zaproszono)"],
   "bff233c11c9462e2": "wspolpracownik@example.com",
   "47c07117f552e895": "Zaproś e-mailem",
   "cb3e58a526dd67cb": ["Usunąć ", ["team"], " i jego tablicę dla wszystkich?"],
+  "754b3dcc741afba7": "Twoje zespoły",
   "d1ffbd05fd82532d": "Zespół współdzieli jedną tablicę na repozytorium. Każdy pracuje we własnej kopii repo i wysyła karty do własnych agentów; zespół widzi, kto wziął kartę i jak radzi sobie jego agent. Kod i czaty nigdy nie opuszczają twojego komputera.",
   "eb3e97ac6073c52b": "Zaproszenia",
+  "b74e4f34a4726ca7": "Czekają na ciebie",
   "3bbc932573cfc880": "Wczytywanie zespołów…",
   "76ad765ed3c788e5": "Utwórz zespół",
   "c0d1b799a27dcb72": "Zaloguj się do SubShell Connect, aby utworzyć zespół lub przyjąć zaproszenie.",
+  "2a3c29b646342f39": "Utwórz zespół",
   "c8a8ca9731495a25": "Dołącz",
-  "78d83393d689e746": "Otwórz tablicę",
+  "29f0824614831f53": "Przegląd",
+  "77778bad196b035f": "Członkowie",
+  "8a135e63b19b5636": "Ustawienia",
+  "25ea09cd62637cca": "Tablice",
+  "6265da629348a039": "Wczytywanie tablic…",
+  "a1f8b6a8bdc71fea": "Brak kart. Otwórz tablicę projektu, wybierz ten zespół i dodaj pierwszą kartę.",
+  "a2155d6f98d9993e": "Brak na tym komputerze",
+  "41cdef95ef07d7ac": "Osoby",
+  "6a015bbb383b03fd": "Zaproś kogoś",
   "1eaa90d750a4d70d": "Opuść",
+  "49bb8442af624e9c": "Zaproszono",
   "d106acbd17b045e4": "Wycofaj",
   "b95f4196cd74e4c2": "Zaproś",
+  "051acc34eaf9d1df": "Aktywność",
   "a007c994c237676e": "Dołączają, logując się do SubShell Connect tym adresem Google i otwierając Zespoły.",
   "d94af21398a0ba7b": "Usuń zespół",
+  "d7880e46574ddbc3": "Usuwa zespół, jego tablice i aktywność dla wszystkich. Tego nie można cofnąć.",
+  "d8b6799ce34cf5cb": "Opuść zespół",
+  "9aa7e0950eb6f2cb": "Przestaniesz widzieć jego tablice. Właściciel może zaprosić cię ponownie.",
+  "e787e86d0944c5b9": ["Pracuje nad ", ["card"]],
+  "b0347a4a2d3ff635": ["Czeka na odpowiedź w ", ["card"]],
+  "a9abccc3f76d306a": ["Agent nie poradził sobie z ", ["card"]],
+  "196d36658bc307e9": ["Ukończono ", ["card"]],
+  "d82a4f0c25766c51": ["Przejęto ", ["card"]],
   "9e415f0ae5ad30e1": "Aktualizacja dostawcy przerwana",
   "aed147971ae54e39": "Nie udało się skopiować",
   "6f1987ad33d55517": ["Nasycenie i jasność: ", ["label"]],
@@ -24234,6 +24492,19 @@
   "0f327733a630d9b3": "Akcje wpisu",
   "50f85e78ad469bd6": "Czego dotyczy",
   "b8280dcc9dac7ca8": "Tytuł",
+  "9b3386463c5ba505": [
+    "Autopilot zatrzymał się po ",
+    ["attempts"],
+    " nieudanych próbach i poprosił planistę o przerobienie tej karty."
+  ],
+  "38c67dcd544f138b": [
+    "Autopilot nie powiódł się ",
+    ["attempts"],
+    " z ",
+    ["max"],
+    " razy i spróbuje ponownie."
+  ],
+  "42e8a0f13ccb5595": "Co zbudować, gdzie i jak to sprawdzić",
   "5f186eebdb7e5ccf": "Fakt, decyzja lub obejście, ze ścieżkami plików, gdy pomagają",
   "a38e1ea592180dcf": "Kolejność",
   "ac0aa5d12ede894b": "Wczytywanie uruchomień workflowów",
@@ -24325,7 +24596,6 @@
   "4af0894e3bf41cce": "Wczytywanie uruchomienia…",
   "5d8d278ff828102d": "Wszystkie workflowy",
   "3b0f1659172107e4": "Wszystkie rodzaje",
-  "b983f33e0b8e2d68": "Nowy wpis",
   "5ed0945642a1c755": "Nic jeszcze nie zapisano. Agenci dodają wpisy, poznając projekt, możesz też dodać wpis samodzielnie.",
   "55ccd3515bc69f64": "Brak pasujących wpisów.",
   "33f61ceb98a7f91d": "Od najstarszych",

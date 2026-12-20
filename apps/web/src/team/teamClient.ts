@@ -50,6 +50,33 @@ export interface TeamCard {
   readonly updated_at: string;
 }
 
+export type TeamActivityKind =
+  | "card_added"
+  | "card_moved"
+  | "card_claimed"
+  | "card_released"
+  | "card_deleted"
+  | "agent_working"
+  | "agent_waiting"
+  | "agent_failed"
+  | "agent_done"
+  | "member_joined"
+  | "member_left";
+
+/** One line of a team's feed, written by the database when cards or members change. */
+export interface TeamActivity {
+  readonly id: number;
+  readonly team_id: string;
+  readonly repo_key: string | null;
+  readonly actor: string | null;
+  readonly actor_name: string | null;
+  readonly kind: TeamActivityKind;
+  readonly card_id: string | null;
+  readonly card_title: string | null;
+  readonly board_column: BoardColumn | null;
+  readonly created_at: string;
+}
+
 export interface TeamClient {
   readonly rest: PostgrestClient;
   readonly realtime: RealtimeClient;

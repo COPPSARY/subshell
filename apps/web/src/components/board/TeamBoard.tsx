@@ -1,54 +1,98 @@
 import { scopeProjectRef } from "@t3tools/client-runtime/environment";
 import type { BoardColumn, EnvironmentId, ProjectId } from "@t3tools/contracts";
 import { boardPromptForCard } from "@t3tools/shared/boardPrompt";
-import { msg, useGT, useMessages } from "gt-react";
+import { useNavigate } from "@tanstack/react-router";
+import { msg, T, useGT, useMessages } from "gt-react";
+import { ActivityIcon, UserPlusIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 
+import { TeamActivityFeed } from "~/components/team/TeamActivityFeed";
+import { memberName, memberPresence } from "~/components/team/team.logic";
+import { PresenceDot, PresencePill } from "~/components/team/TeamPresence";
+import { Button } from "~/components/ui/button";
+import { Toggle } from "~/components/ui/toggle";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
-import { cn } from "~/lib/utils";
-import type { TeamAgentStatus, TeamCard, TeamClient } from "~/team/teamClient";
-import { teamActions, useTeamBoard } from "~/team/teamState";
+import type { Team, TeamAgentStatus, TeamCard, TeamClient, TeamMember } from "~/team/teamClient";
+import { teamActions, useTeamActivity, useTeamBoard } from "~/team/teamState";
 
 import { positionBefore } from "./board.logic";
+import { BoardCardPanel } from "./BoardCardPanel";
 import { BoardColumns, type BoardItem, type BoardItemActions } from "./BoardColumns";
+import type { BoardHeader } from "./BoardPage";
+import { PersonAvatar } from "./boardPresentation";
 import { ThreadStatusLink } from "./ThreadStatusLink";
 
 const AGENT_STATUS_LABELS: Record<TeamAgentStatus | "claimed", string> = {
   working: msg("Working"),
-  waiting: msg("Waiting"),
+  waiting: msg("Needs input"),
   failed: msg("Failed"),
   done: msg("Done"),
-  claimed: msg("Claimed"),
-};
-
-const AGENT_STATUS_DOTS: Record<TeamAgentStatus | "claimed", string> = {
-  working: "bg-sky-500 dark:bg-sky-300/80",
-  waiting: "bg-amber-500 dark:bg-amber-300/90",
-  failed: "bg-red-500 dark:bg-red-300/90",
-  done: "bg-emerald-500 dark:bg-emerald-300/90",
-  claimed: "bg-muted-foreground",
+  claimed: msg("Not started"),
 };
 
 export function TeamBoard({
+  header,
   session,
-  teamId,
+  team,
+  members,
   repoKey,
   environmentId,
   projectId,
   capture,
 }: {
+  readonly header: BoardHeader;
   readonly session: { readonly api: TeamClient; readonly userId: string };
-  readonly teamId: string;
+  readonly team: Team;
+  readonly members: ReadonlyArray<TeamMember>;
   readonly repoKey: string;
   readonly environmentId: EnvironmentId;
   readonly projectId: ProjectId;
   readonly capture: boolean;
 }) {
   const gt = useGT();
-  const board = useTeamBoard(session.api, teamId, repoKey);
+  const navigate = useNavigate();
+  const board = useTeamBoard(session.api, team.id, repoKey);
+  const activity = useTeamActivity(session.api, team.id);
   const newThread = useNewThreadHandler();
   const [error, setError] = useState<string | null>(null);
+  const [showActivity, setShowActivity] = useState(true);
+  const [openId, setOpenId] = useState<string | null>(null);
   const { api, userId } = session;
+  const byUser = new Map(members.map((member) => [member.user_id, member]));
+
+  const trailing = (
+    <>
+      <span className="flex items-center -space-x-1.5" aria-label={gt`Team members`}>
+        {members.slice(0, 6).map((member) => (
+          <Tooltip key={member.user_id}>
+            <TooltipTrigger render={<span className="rounded-full ring-2 ring-background" />}>
+              <PersonAvatar name={memberName(member)} avatarUrl={member.avatar_url} size="md" />
+            </TooltipTrigger>
+            <TooltipPopup>{memberName(member)}</TooltipPopup>
+          </Tooltip>
+        ))}
+      </span>
+      <Button
+        size="compact"
+        variant="outline"
+        onClick={() => void navigate({ to: "/team", search: { team: team.id } })}
+      >
+        <UserPlusIcon />
+        <T>Invite</T>
+      </Button>
+      <Toggle
+        size="compact"
+        variant="outline"
+        pressed={showActivity}
+        onPressedChange={setShowActivity}
+        aria-label={gt`Show activity`}
+      >
+        <ActivityIcon />
+        <T>Activity</T>
+      </Toggle>
+    </>
+  );
 
   const run = (work: Promise<TeamCard | void>) => {
     void work.then(
@@ -62,11 +106,14 @@ export function TeamBoard({
 
   if (board.status !== "ready") {
     return (
-      <p className="p-6 text-muted-foreground text-sm">
-        {board.status === "error"
-          ? gt`Could not load the team board: ${{ reason: board.error ?? "" }}`
-          : gt`Loading team board…`}
-      </p>
+      <>
+        {header(trailing)}
+        <p className="p-6 text-muted-foreground text-sm">
+          {board.status === "error"
+            ? gt`Could not load the team board: ${{ reason: board.error ?? "" }}`
+            : gt`Loading team board…`}
+        </p>
+      </>
     );
   }
 
@@ -85,6 +132,7 @@ export function TeamBoard({
     role: null,
     dependsOn: [],
     waitingOn: [],
+    autopilotFailures: 0,
     autopilotNote: null,
   }));
   const positionIn = (column: BoardColumn, beforeId: string | null, movingId: string | null) =>
@@ -122,6 +170,16 @@ export function TeamBoard({
       const card = byId.get(item.id);
       if (card) void sendToChat(card);
     },
+    create: (column, title) =>
+      run(
+        teamActions.createCard(api, {
+          teamId: team.id,
+          repoKey,
+          column,
+          title,
+          position: positionIn(column, null, null),
+        }),
+      ),
     edit: (id, { title, body }) => run(teamActions.updateCard(api, id, { title, body })),
     dependencyOptions: null,
     unlink: (id) =>
@@ -132,64 +190,106 @@ export function TeamBoard({
     renderStatus: (item) => {
       const card = byId.get(item.id);
       if (!card) return null;
+      const owner = card.claimed_by ? byUser.get(card.claimed_by) : undefined;
+      const name = owner ? memberName(owner) : (card.claimed_name ?? gt`A teammate`);
       const localThread =
         item.linked && card.claimed_thread ? card.claimed_thread.slice(threadPrefix.length) : null;
-      return localThread ? (
-        <MyAgentStatus environmentId={environmentId} threadId={localThread} />
-      ) : (
-        <TeammateStatus card={card} />
+      return (
+        <span className="flex min-w-0 items-center gap-1.5">
+          <PersonAvatar name={name} avatarUrl={owner?.avatar_url ?? null} />
+          {localThread ? (
+            <ThreadStatusLink
+              environmentId={environmentId}
+              threadId={localThread}
+              prefix={gt`You`}
+            />
+          ) : (
+            <TeammateStatus name={card.claimed_by === userId ? gt`You` : name} card={card} />
+          )}
+        </span>
       );
     },
   };
 
+  const presence = memberPresence(members, board.cards).toSorted(
+    (a, b) => Number(b.member.user_id === userId) - Number(a.member.user_id === userId),
+  );
+  const feed = activity.events.filter(
+    (event) => event.repo_key === null || event.repo_key === repoKey,
+  );
+
   return (
     <>
+      {header(trailing)}
+      <div className="flex shrink-0 items-center gap-2 overflow-x-auto px-4 pt-3">
+        {presence.map((entry) => (
+          <PresencePill
+            key={entry.member.user_id}
+            presence={entry}
+            isMe={entry.member.user_id === userId}
+          />
+        ))}
+      </div>
       {error ? (
-        <p role="alert" className="shrink-0 px-4 pt-3 text-destructive-foreground text-xs">
+        <p role="alert" className="shrink-0 px-4 pt-2 text-destructive-foreground text-xs">
           {error}
         </p>
       ) : null}
-      <BoardColumns
-        items={items}
-        actions={actions}
-        onCapture={(title) =>
-          run(
-            teamActions.createCard(api, {
-              teamId,
-              repoKey,
-              column: "ideas",
-              title,
-              position: positionIn("ideas", null, null),
-            }),
-          )
-        }
-        autoFocusCapture={capture}
-      />
+      <div className="flex min-h-0 flex-1">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <BoardColumns
+            items={items}
+            actions={actions}
+            onOpen={setOpenId}
+            autoFocusCapture={capture}
+          />
+        </div>
+        <BoardCardPanel
+          item={items.find((item) => item.id === openId) ?? null}
+          actions={actions}
+          onClose={() => setOpenId(null)}
+        />
+        {showActivity && openId === null ? (
+          <aside
+            aria-label={gt`Team activity`}
+            className="flex w-80 shrink-0 flex-col border-s bg-background"
+          >
+            <div className="flex h-10 shrink-0 items-center gap-2 ps-4 pe-1.5 font-medium text-sm">
+              <T>Activity</T>
+              <div className="flex-1" />
+              <Button
+                size="icon-xs"
+                variant="ghost-muted"
+                aria-label={gt`Hide activity`}
+                onClick={() => setShowActivity(false)}
+              >
+                <XIcon />
+              </Button>
+            </div>
+            <TeamActivityFeed
+              events={feed}
+              loading={activity.status === "loading"}
+              members={members}
+              userId={userId}
+              showBoard={false}
+            />
+          </aside>
+        ) : null}
+      </div>
     </>
   );
 }
 
-function TeammateStatus({ card }: { readonly card: TeamCard }) {
+function TeammateStatus({ name, card }: { readonly name: string; readonly card: TeamCard }) {
   const m = useMessages();
-  const gt = useGT();
   const status = card.agent_status ?? "claimed";
   return (
-    <span className="inline-flex max-w-40 items-center gap-1.5 truncate">
-      <span className={cn("size-1.5 shrink-0 rounded-full", AGENT_STATUS_DOTS[status])} />
+    <span className="inline-flex min-w-0 items-center gap-1.5">
       <span className="truncate">
-        {`${card.claimed_name ?? gt`A teammate`} · ${m(AGENT_STATUS_LABELS[status])}`}
+        <span className="font-medium text-foreground">{name}</span>
+        {` · ${m(AGENT_STATUS_LABELS[status])}`}
       </span>
+      <PresenceDot status={status} />
     </span>
   );
-}
-
-function MyAgentStatus({
-  environmentId,
-  threadId,
-}: {
-  readonly environmentId: EnvironmentId;
-  readonly threadId: string;
-}) {
-  const gt = useGT();
-  return <ThreadStatusLink environmentId={environmentId} threadId={threadId} prefix={gt`You`} />;
 }

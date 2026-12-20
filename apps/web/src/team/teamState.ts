@@ -12,6 +12,7 @@ import { resolveCloudPublicConfig } from "~/cloud/publicConfig";
 import {
   createTeamClient,
   type Team,
+  type TeamActivity,
   type TeamCard,
   type TeamClient,
   type TeamInvite,
@@ -387,4 +388,135 @@ const emptyClaims = () => EMPTY_CLAIMS;
 export function useMyClaimedCards(session: ReturnType<typeof useTeamSession>) {
   const store = session ? claimStoreFor(session.api, session.userId) : null;
   return useSyncExternalStore(store?.subscribe ?? noopSubscribe, store?.getSnapshot ?? emptyClaims);
+}
+
+const FEED_LENGTH = 60;
+
+export interface TeamActivityState {
+  readonly status: "loading" | "ready" | "error";
+  readonly events: ReadonlyArray<TeamActivity>;
+}
+
+const EMPTY_ACTIVITY: TeamActivityState = { status: "loading", events: [] };
+const activityStores = new Map<string, LiveStore<TeamActivityState>>();
+
+function activityStoreFor(api: TeamClient, teamId: string) {
+  let store = activityStores.get(teamId);
+  if (store) return store;
+  store = createLiveStore(EMPTY_ACTIVITY, ({ update }) => {
+    let stopped = false;
+    const load = async () => {
+      const result = await api.rest
+        .from("team_activity")
+        .select("*")
+        .eq("team_id", teamId)
+        .order("created_at", { ascending: false })
+        .limit(FEED_LENGTH);
+      if (stopped) return;
+      update((state) =>
+        result.error
+          ? { ...state, status: "error" }
+          : { status: "ready", events: result.data as TeamActivity[] },
+      );
+    };
+    // The database only ever appends to the feed, so new rows are all there is to follow.
+    const channel = api.realtime.channel(`subshell-activity:${teamId}`).on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "team_activity",
+        filter: `team_id=eq.${teamId}`,
+      },
+      (payload) => {
+        const event = payload.new as TeamActivity;
+        update((state) => ({
+          ...state,
+          events: [event, ...state.events.filter((known) => known.id !== event.id)].slice(
+            0,
+            FEED_LENGTH,
+          ),
+        }));
+      },
+    );
+    void load();
+    joinLive(api, channel, () => void load());
+    return {
+      stop: () => {
+        stopped = true;
+        void api.realtime.removeChannel(channel);
+      },
+      refresh: () => void load(),
+    };
+  });
+  activityStores.set(teamId, store);
+  return store;
+}
+
+const emptyActivity = () => EMPTY_ACTIVITY;
+
+/** A team's recent activity, newest first, kept live while anything shows it. */
+export function useTeamActivity(api: TeamClient | null, teamId: string | null) {
+  const store = api && teamId ? activityStoreFor(api, teamId) : null;
+  return useSyncExternalStore(
+    store?.subscribe ?? noopSubscribe,
+    store?.getSnapshot ?? emptyActivity,
+  );
+}
+
+const teamCardStores = new Map<string, LiveStore<TeamBoardState>>();
+
+/** Every board of a team at once, for the Teams overview. */
+function teamCardStoreFor(api: TeamClient, teamId: string) {
+  let store = teamCardStores.get(teamId);
+  if (store) return store;
+  store = createLiveStore(EMPTY_BOARD, ({ update }) => {
+    let stopped = false;
+    const load = async () => {
+      try {
+        const cards = unwrap(
+          await api.rest
+            .from("team_cards")
+            .select("*")
+            .eq("team_id", teamId)
+            .order("position")
+            .limit(2000),
+        ) as TeamCard[];
+        if (!stopped) update(() => ({ status: "ready", error: null, cards }));
+      } catch (error) {
+        if (!stopped) update((state) => ({ ...state, status: "error", error: String(error) }));
+      }
+    };
+    const channel = api.realtime
+      .channel(`subshell-team-cards:${teamId}`)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "team_cards", filter: `team_id=eq.${teamId}` },
+        (payload) => {
+          if (payload.eventType === "DELETE") {
+            const id = payload.old.id;
+            update((state) => ({ ...state, cards: state.cards.filter((card) => card.id !== id) }));
+            return;
+          }
+          const card = payload.new as unknown as TeamCard;
+          update((state) => ({ ...state, cards: upsertCard(state.cards, card) }));
+        },
+      );
+    void load();
+    joinLive(api, channel, () => void load());
+    return {
+      stop: () => {
+        stopped = true;
+        void api.realtime.removeChannel(channel);
+      },
+      refresh: () => void load(),
+    };
+  });
+  teamCardStores.set(teamId, store);
+  return store;
+}
+
+export function useTeamCards(api: TeamClient | null, teamId: string | null) {
+  const store = api && teamId ? teamCardStoreFor(api, teamId) : null;
+  return useSyncExternalStore(store?.subscribe ?? noopSubscribe, store?.getSnapshot ?? emptyBoard);
 }

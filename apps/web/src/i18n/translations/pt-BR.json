@@ -9426,9 +9426,13 @@
   "3bbae7c96b6cbfc3": "Abrir app",
   "6481c522dbe2a6c6": "Não foi possível alterar o piloto automático.",
   "6542082dbf08c475": "Cartões em execução ao mesmo tempo",
+  "c6393334f5b1ac84": ["até ", ["count"]],
   "625de2d152f5e7b9": [["count"], " por vez"],
   "40afb47e0dbc94b2": "Piloto automático",
   "110c7d821799d64a": "Inicia os cartões A fazer que têm uma função assim que os cartões que eles aguardam ficam prontos, usando o modelo padrão do projeto na pasta do projeto. Um cartão concluído vai para Revisão. Um cartão que falha duas vezes é entregue a um planejador para ser refeito.",
+  "43434a6d81bc6ed8": "Detalhes do cartão",
+  "a8aa3b4c58441c9f": "Coluna",
+  "eabd7e9d66a638f7": "Iniciar",
   "016a481c2175139c": "Ideias",
   "e28620d739dabd57": "A fazer",
   "9f6c523d5c8281ea": "Em andamento",
@@ -9440,46 +9444,52 @@
   "8bd7c4a230951341": "Quadro",
   "962ef6f788b3f19c": "Projeto do quadro",
   "346cadf6447df05a": "De quem é o quadro",
-  "ca21270e3b19e30b": "Só eu",
+  "be112b3a9c02448b": "Só eu",
   "2f46c6ffeb780840": "As issues estão atualizadas.",
   "eaea4e99ea3c132b": [["added"], " adicionadas, ", ["moved"], " movidas a partir das issues."],
-  "c018002de52478f7": [
-    "O piloto automático desistiu após ",
-    ["attempts"],
-    " tentativas com falha; edite o cartão para tentar de novo. ",
-    ["reason"]
-  ],
-  "55d27c201477f442": ["Piloto automático: ", ["reason"]],
   "794f843e12bfb3c7": "Não foi possível carregar o quadro.",
   "39341771533db88f": "Carregando quadro…",
+  "49e0dd73fa7998a7": "Sincronizar issues",
   "0329976d38342cac": "Visualização do quadro",
   "a7cc482525651d5c": "Anotar uma ideia…",
+  "e958b816eb430933": "Adicionar um cartão…",
   "1aa8ed6d5ef93be5": "Nova ideia",
-  "a40011077fcdf007": ["Aguardando ", ["cards"]],
-  "6758bb9254e55b59": "Detalhes para o agente",
+  "32135ebcf30f0780": "Novo cartão",
+  "8471157100a8ac79": ["Aguarda ", ["count"]],
+  "ab0214b0723d1376": "O piloto automático desistiu",
+  "738dacc725217c86": ["Falhou ", ["attempts"], " de ", ["max"]],
   "ba8341d11497781a": "Função",
-  "b643a6ad9466a0f3": "Qualquer função",
+  "d9257d56b13837f6": "Encontrar um cartão…",
+  "0dc093935ed5e1aa": "Encontrar um cartão",
+  "f5b9d14fe9a0a7b4": "Altere o cartão para que o piloto automático o comece de novo.",
+  "4e184e447faf2006": "Detalhes para o agente",
+  "882899ce03a4baa3": "Função",
+  "a99143580c2caff5": "Qualquer",
   "81a8067b4922e7f8": "Ações do cartão",
   "21e7e9eb8d7b76c5": ["Mover para ", ["column"]],
-  "3e5b634d8229bc5a": "Qualquer função",
+  "250b67409d9e9312": "Sem cartões",
   "1bc0e22e015aff1c": "Aguarda",
+  "02f008ad43d198e4": "Aqui é possível escolher cartões de A fazer em diante.",
+  "d9a484c9076f17ad": "Em execução",
   "fd0a7c2b18ce228b": "Não iniciado",
+  "2fc764a9a4dfd18f": "Membros da equipe",
+  "6a49c22382097a03": "Mostrar atividade",
   "f1f55521bea76543": "Quadro",
-  "4c601b6079fe9398": "Só eu",
+  "5e4095ed991b1696": "Só eu",
   "27db937cba80a4da": "Equipes",
   "818fd31203b589aa": "Adicione um projeto para começar um quadro.",
   "9548567b28be32fb": "Este projeto não tem remoto Git, então não pode compartilhar um quadro. Envie-o primeiro para o GitHub ou outro host.",
-  "8e41daacd72f6c87": "Colunas",
   "185e29153da33222": "Grafo",
   "bf8ee537babe09ec": "Sincronizar issues",
-  "19bd1fde961f22c9": "Assumido",
   "663111506a08082c": ["Não foi possível carregar o quadro da equipe: ", ["reason"]],
   "5c7e916e0600f868": "Carregando o quadro da equipe…",
   "83b0bbe539bba2fc": "Um colega",
-  "69835bcc9534cd9e": "Enviar para o chat",
+  "213202003ebb922e": "Atividade da equipe",
+  "cd841add2ef467f5": "Ocultar atividade",
   "caddf9a0e10ab9a3": "Assumir",
   "bd88c7183bd05586": "Liberar",
   "dddeb3c326ddab16": "Liberar este cartão",
+  "fcf4bae48804ad47": ["Adicionar um cartão a ", ["column"]],
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "min ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "min"],
@@ -12227,6 +12237,18 @@
   "a7f7db481296601d": "Instaladas",
   "010a240f0d18e933": "As versões não foram verificadas.",
   "ba30007427030d21": "Nenhum",
+  "7131f501da3da44c": "Agora, com o piloto automático ligado",
+  "70855cc5efa25dc0": "Quando você definir uma função",
+  "1838667609ea8d6e": "Quando os cartões que ele aguarda forem concluídos",
+  "8117f2c010a3237f": "Cartões de A fazer em diante aparecem aqui, organizados pelo que aguardam. Peça a um agente para planejar o trabalho ou defina dependências ao abrir os cartões.",
+  "f8be64cf6095d4af": "Pronto para começar",
+  "8b5d31494c7c992c": "Agente trabalhando",
+  "57886ae9c159ba86": "Precisa de atenção",
+  "dfac5907037a2964": "As setas apontam para o cartão que aguarda.",
+  "ee63ddf89c806071": "Ocultar concluídos",
+  "1168d0b54232a485": "Falhou",
+  "09558fe53e529bb0": "Desbloqueia",
+  "96bf07bbe7c8897d": "Começa",
   "4c34950054e6bfaf": "Escala de cinza",
   "4616108b82f69568": "Vermelho / verde (protanopia)",
   "1d1ad81fc523bcc6": "Verde / vermelho (deuteranopia)",
@@ -13120,6 +13142,8 @@
   "0031633220e30c99": "Carregando memória…",
   "761e6c9ce4f8b647": "Pesquisar na memória…",
   "926cd2a9f18c0e54": "Pesquisar na memória",
+  "24217a4efe22ecb1": "Nova entrada",
+  "d0ce484f794ecea0": ["Todas ", ["count"]],
   "19a6b04527769b10": "Falta o conteúdo da data URL.",
   "b8c60be2df7aa20e": "Não foi possível decodificar esta mídia em linha.",
   "314c87d544d027f4": ["Não foi possível buscar o arquivo (HTTP ", ["status"], ")."],
@@ -16902,12 +16926,16 @@
   "d12a179efc5bf053": [["platform"], " indisponível"],
   "66d57dda38bd60f6": "Não configurado nesta máquina.",
   "f5b66c481aa3e4df": "Editar",
+  "4d75e0b16b41490e": "Salvo por um agente",
+  "caf38eb9ac2414bf": "Salvo por uma pessoa",
   "eeeb6efeefa936bb": "Desvincular conversa",
   "aba29e77e52bca46": "Excluir",
-  "066217798e6896ad": "Agente",
-  "35366eab5516d473": "Os cartões de A fazer em diante aparecem aqui, organizados pelo que aguardam. Peça a um agente para planejar o trabalho ou adicione dependências aos cartões ao editá-los.",
   "a697d09d9d25dd04": "Pronto",
-  "ee2e4562ff3c6874": "Aguardando",
+  "973fa6305ee1177e": "Salvo por agente",
+  "a0caa16422f9a208": "Abrir cartão",
+  "d9177524e199af61": "Comece aqui",
+  "4836c2d33cb5b30f": "Por último",
+  "64b9dea36a3668d4": "Depois",
   "3b20ef0670ae4b0b": "Máquina via SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Pool do Simlock (alfa)",
@@ -22168,29 +22196,260 @@
     ["version"],
     " novamente pelo botão de atualização."
   ],
+  "481c4287ed5320ed": "Ontem",
+  "889977c14ee9b7df": "Alguém",
+  "6e978f9ce3bc7ce7": "Carregando atividade…",
+  "7ebcb0da9c6a3ea8": "Nada ainda. Cartões assumidos, progresso dos agentes e movimentações nos quadros da equipe aparecem aqui.",
+  "d31169ac7f2a33d2": [
+    "Você adicionou ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "89fbc9a2495e49b0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " adicionou ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "6122312b762fcbb1": [
+    "Você moveu ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " para ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "a0e62b2ac00acdd2": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " moveu ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " para ",
+    {
+      "i": 3,
+      "v": "v"
+    }
+  ],
+  "086f160509a44a90": [
+    "Você assumiu ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5680e1ec43f8079d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " assumiu ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "57d77c3b96ac48e5": [
+    "Você liberou ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d68f7f517a91493": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " liberou ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "dc34da56543f5ab6": [
+    "Você excluiu ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5997a53479e3bbfd": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " excluiu ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "260514b07b32e3c4": [
+    "Seu agente começou ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "95fd0de8907d6851": [
+    "O agente de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " começou ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "5fd7d85f575386ad": [
+    "Seu agente precisa de uma resposta em ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d8b812d223bed59": [
+    "O agente de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " precisa de uma resposta em ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "7a26118710689dd8": [
+    "Seu agente falhou em ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b08727b631961de0": [
+    "O agente de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " falhou em ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "3e12acb95069b448": [
+    "Seu agente concluiu ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ce52ac14bad5f0b4": [
+    "O agente de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " concluiu ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "e302bf477300b44f": "Você entrou na equipe",
+  "bd510e1afcc493c0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " entrou na equipe"
+  ],
+  "c5f090fb79790062": "Você saiu da equipe",
+  "eaa2951c0a780d30": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " saiu da equipe"
+  ],
   "394a951013b2c44a": "Equipes",
+  "d85e668bebebafa3": "Suas equipes",
   "43d0611b35057dcf": ["Não foi possível carregar suas equipes: ", ["reason"]],
   "1f3d36cbe04ecd0e": "Nome da nova equipe",
   "a147d757b5a90333": ["Você foi convidado para ", ["team"]],
+  "1e0de8a34b323f0c": [
+    "Você é o dono desta equipe · ",
+    ["members"],
+    " membros · ",
+    ["boards"],
+    " quadros"
+  ],
+  "e977193ec43a301d": ["Membro · ", ["members"], " membros · ", ["boards"], " quadros"],
+  "5a63d1ba8776b34d": "Seção da equipe",
+  "ca699bfdde9ad6be": "Agentes trabalhando agora",
+  "317e8f5124d0fe3d": "Cartões concluídos nesta semana",
+  "999d979e48a5b976": "Aguardando uma pessoa",
+  "f55d38e79eeeffb5": [["cards"], " cartões · ", ["running"], " em andamento"],
+  "7eb2df11ec650f80": "Abrir",
   "51571c47309e1d8e": "(você)",
   "82e51b23022c7c0d": "Proprietário",
   "cf96c16d2ed21fcc": "Membro",
-  "0e1688e5b533fed4": [["email"], " (convidado)"],
   "bff233c11c9462e2": "colega@example.com",
   "47c07117f552e895": "Convidar por e-mail",
   "cb3e58a526dd67cb": ["Excluir ", ["team"], " e seu quadro para todos?"],
+  "754b3dcc741afba7": "Suas equipes",
   "d1ffbd05fd82532d": "Uma equipe compartilha um quadro por repositório. Cada pessoa trabalha na sua própria cópia do repo e envia cartões para os próprios agentes; a equipe vê quem pegou cada cartão e como está o agente. Código e conversas nunca saem da sua máquina.",
   "eb3e97ac6073c52b": "Convites",
+  "b74e4f34a4726ca7": "Aguardando você",
   "3bbc932573cfc880": "Carregando equipes…",
   "76ad765ed3c788e5": "Criar equipe",
   "c0d1b799a27dcb72": "Entre no SubShell Connect para criar uma equipe ou aceitar um convite.",
+  "2a3c29b646342f39": "Criar uma equipe",
   "c8a8ca9731495a25": "Entrar",
-  "78d83393d689e746": "Abrir quadro",
+  "29f0824614831f53": "Visão geral",
+  "77778bad196b035f": "Membros",
+  "8a135e63b19b5636": "Configurações",
+  "25ea09cd62637cca": "Quadros",
+  "6265da629348a039": "Carregando quadros…",
+  "a1f8b6a8bdc71fea": "Nenhum cartão ainda. Abra o quadro de um projeto, escolha esta equipe e adicione o primeiro cartão.",
+  "a2155d6f98d9993e": "Não está neste computador",
+  "41cdef95ef07d7ac": "Pessoas",
+  "6a015bbb383b03fd": "Convidar alguém",
   "1eaa90d750a4d70d": "Sair",
+  "49bb8442af624e9c": "Convidado",
   "d106acbd17b045e4": "Retirar",
   "b95f4196cd74e4c2": "Convidar",
+  "051acc34eaf9d1df": "Atividade",
   "a007c994c237676e": "A pessoa entra fazendo login no SubShell Connect com esse endereço do Google e abrindo Equipes.",
   "d94af21398a0ba7b": "Excluir equipe",
+  "d7880e46574ddbc3": "Remove a equipe, seus quadros e sua atividade para todos. Não pode ser desfeito.",
+  "d8b6799ce34cf5cb": "Sair da equipe",
+  "9aa7e0950eb6f2cb": "Você deixará de ver os quadros dela. Um dono pode convidar você de novo.",
+  "e787e86d0944c5b9": ["Trabalhando em ", ["card"]],
+  "b0347a4a2d3ff635": ["Precisa de resposta em ", ["card"]],
+  "a9abccc3f76d306a": ["O agente falhou em ", ["card"]],
+  "196d36658bc307e9": ["Concluiu ", ["card"]],
+  "d82a4f0c25766c51": ["Assumiu ", ["card"]],
   "9e415f0ae5ad30e1": "Atualização do provedor interrompida",
   "aed147971ae54e39": "Falha ao copiar",
   "6f1987ad33d55517": ["Saturação e brilho de ", ["label"]],
@@ -22577,6 +22836,19 @@
   "0f327733a630d9b3": "Ações da entrada",
   "50f85e78ad469bd6": "Do que se trata",
   "b8280dcc9dac7ca8": "Título",
+  "9b3386463c5ba505": [
+    "O piloto automático parou após ",
+    ["attempts"],
+    " tentativas com falha e pediu a um planejador que refizesse este cartão."
+  ],
+  "38c67dcd544f138b": [
+    "O piloto automático falhou ",
+    ["attempts"],
+    " de ",
+    ["max"],
+    " tentativas e vai tentar de novo."
+  ],
+  "42e8a0f13ccb5595": "O que construir, onde e como verificar",
   "5f186eebdb7e5ccf": "O fato, a decisão ou a solução alternativa, com caminhos de arquivo quando úteis",
   "a38e1ea592180dcf": "Ordem",
   "ac0aa5d12ede894b": "Carregando execuções de workflow",
@@ -22666,7 +22938,6 @@
   "4af0894e3bf41cce": "Carregando a execução…",
   "5d8d278ff828102d": "Todos os workflows",
   "3b0f1659172107e4": "Todos os tipos",
-  "b983f33e0b8e2d68": "Nova entrada",
   "5ed0945642a1c755": "Nada salvo ainda. Os agentes adicionam entradas conforme conhecem o projeto, ou você mesmo pode adicionar uma.",
   "55ccd3515bc69f64": "Nenhuma entrada corresponde.",
   "33f61ceb98a7f91d": "Mais antigos primeiro",

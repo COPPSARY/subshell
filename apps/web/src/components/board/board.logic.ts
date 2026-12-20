@@ -55,7 +55,32 @@ export function waitingOn<C extends GraphCard>(card: C, byId: ReadonlyMap<string
   });
 }
 
-export const GRAPH_NODE = { width: 232, height: 76, gapX: 72, gapY: 16 } as const;
+/** `id` with every card it waits on and every card that waits on it, however far removed. */
+export function dependencyChain(cards: ReadonlyArray<GraphCard>, id: string): ReadonlySet<string> {
+  const dependents = new Map<string, string[]>();
+  for (const card of cards) {
+    for (const dependency of card.dependsOn) {
+      (dependents.get(dependency) ?? dependents.set(dependency, []).get(dependency)!).push(card.id);
+    }
+  }
+  const byId = new Map(cards.map((card) => [card.id, card]));
+  const chain = new Set<string>([id]);
+  const walk = (start: string, next: (current: string) => ReadonlyArray<string>) => {
+    const queue = [start];
+    for (let current = queue.pop(); current !== undefined; current = queue.pop()) {
+      for (const neighbour of next(current)) {
+        if (chain.has(neighbour) || !byId.has(neighbour)) continue;
+        chain.add(neighbour);
+        queue.push(neighbour);
+      }
+    }
+  };
+  walk(id, (current) => byId.get(current)?.dependsOn ?? []);
+  walk(id, (current) => dependents.get(current) ?? []);
+  return chain;
+}
+
+export const GRAPH_NODE = { width: 248, height: 92, gapX: 72, gapY: 16 } as const;
 
 export interface GraphLayout {
   readonly nodes: ReadonlyArray<{ readonly id: string; readonly x: number; readonly y: number }>;
@@ -66,6 +91,8 @@ export interface GraphLayout {
   }>;
   readonly width: number;
   readonly height: number;
+  /** How many dependency steps wide the graph is. */
+  readonly layers: number;
 }
 
 const COLUMN_ORDER: Record<BoardColumn, number> = {
@@ -159,5 +186,6 @@ export function layoutBoardGraph(cards: ReadonlyArray<GraphCard>): GraphLayout {
     edges,
     width: Math.max(0, layers.length * (width + gapX) - gapX),
     height: Math.max(0, tallest * (height + gapY) - gapY),
+    layers: layers.length,
   };
 }

@@ -9472,9 +9472,13 @@
   "3bbae7c96b6cbfc3": "App öffnen",
   "6481c522dbe2a6c6": "Autopilot konnte nicht geändert werden.",
   "6542082dbf08c475": "Gleichzeitig laufende Karten",
+  "c6393334f5b1ac84": ["bis zu ", ["count"]],
   "625de2d152f5e7b9": [["count"], " gleichzeitig"],
   "40afb47e0dbc94b2": "Autopilot",
   "110c7d821799d64a": "Startet To-do-Karten mit einer Rolle, sobald die Karten, auf die sie warten, erledigt sind – mit dem Standardmodell des Projekts im Projektordner. Eine fertige Karte wandert nach Review. Eine Karte, die zweimal scheitert, geht zur Überarbeitung an einen Planer.",
+  "43434a6d81bc6ed8": "Kartendetails",
+  "a8aa3b4c58441c9f": "Spalte",
+  "eabd7e9d66a638f7": "Starten",
   "016a481c2175139c": "Ideen",
   "e28620d739dabd57": "Zu erledigen",
   "9f6c523d5c8281ea": "In Arbeit",
@@ -9486,46 +9490,52 @@
   "8bd7c4a230951341": "Board",
   "962ef6f788b3f19c": "Board-Projekt",
   "346cadf6447df05a": "Wessen Board",
-  "ca21270e3b19e30b": "Nur ich",
+  "be112b3a9c02448b": "Nur ich",
   "2f46c6ffeb780840": "Issues sind aktuell.",
   "eaea4e99ea3c132b": [["added"], " hinzugefügt, ", ["moved"], " aus Issues verschoben."],
-  "c018002de52478f7": [
-    "Autopilot hat nach ",
-    ["attempts"],
-    " fehlgeschlagenen Versuchen aufgegeben; bearbeite die Karte, um es erneut zu versuchen. ",
-    ["reason"]
-  ],
-  "55d27c201477f442": ["Autopilot: ", ["reason"]],
   "794f843e12bfb3c7": "Das Board konnte nicht geladen werden.",
   "39341771533db88f": "Board wird geladen…",
+  "49e0dd73fa7998a7": "Issues synchronisieren",
   "0329976d38342cac": "Board-Ansicht",
   "a7cc482525651d5c": "Idee festhalten…",
+  "e958b816eb430933": "Karte hinzufügen…",
   "1aa8ed6d5ef93be5": "Neue Idee",
-  "a40011077fcdf007": ["Wartet auf ", ["cards"]],
-  "6758bb9254e55b59": "Details für den Agenten",
+  "32135ebcf30f0780": "Neue Karte",
+  "8471157100a8ac79": ["Wartet auf ", ["count"]],
+  "ab0214b0723d1376": "Autopilot hat aufgegeben",
+  "738dacc725217c86": ["Fehlgeschlagen: ", ["attempts"], " von ", ["max"]],
   "ba8341d11497781a": "Rolle",
-  "b643a6ad9466a0f3": "Beliebige Rolle",
+  "d9257d56b13837f6": "Karte suchen…",
+  "0dc093935ed5e1aa": "Karte suchen",
+  "f5b9d14fe9a0a7b4": "Ändere die Karte, damit der Autopilot sie neu starten kann.",
+  "4e184e447faf2006": "Details für den Agenten",
+  "882899ce03a4baa3": "Rolle",
+  "a99143580c2caff5": "Beliebig",
   "81a8067b4922e7f8": "Kartenaktionen",
   "21e7e9eb8d7b76c5": ["Verschieben nach ", ["column"]],
-  "3e5b634d8229bc5a": "Beliebige Rolle",
+  "250b67409d9e9312": "Keine Karten",
   "1bc0e22e015aff1c": "Wartet auf",
+  "02f008ad43d198e4": "Karten ab „Zu erledigen“ können hier ausgewählt werden.",
+  "d9a484c9076f17ad": "Daran wird gearbeitet",
   "fd0a7c2b18ce228b": "Nicht gestartet",
+  "2fc764a9a4dfd18f": "Teammitglieder",
+  "6a49c22382097a03": "Aktivität anzeigen",
   "f1f55521bea76543": "Board",
-  "4c601b6079fe9398": "Nur ich",
+  "5e4095ed991b1696": "Nur ich",
   "27db937cba80a4da": "Teams",
   "818fd31203b589aa": "Füge ein Projekt hinzu, um ein Board zu beginnen.",
   "9548567b28be32fb": "Dieses Projekt hat kein Git-Remote und kann daher kein Board teilen. Pushe es zuerst zu GitHub oder einem anderen Host.",
-  "8e41daacd72f6c87": "Spalten",
   "185e29153da33222": "Graph",
   "bf8ee537babe09ec": "Issues synchronisieren",
-  "19bd1fde961f22c9": "Übernommen",
   "663111506a08082c": ["Team-Board konnte nicht geladen werden: ", ["reason"]],
   "5c7e916e0600f868": "Team-Board wird geladen…",
   "83b0bbe539bba2fc": "Ein Teammitglied",
-  "69835bcc9534cd9e": "An Chat senden",
+  "213202003ebb922e": "Teamaktivität",
+  "cd841add2ef467f5": "Aktivität ausblenden",
   "caddf9a0e10ab9a3": "Übernehmen",
   "bd88c7183bd05586": "Freigeben",
   "dddeb3c326ddab16": "Karte freigeben",
+  "fcf4bae48804ad47": ["Karte zu ", ["column"], " hinzufügen"],
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " Min. ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " Std. ", ["minutes"], " Min."],
@@ -12316,6 +12326,18 @@
   "a7f7db481296601d": "Installiert",
   "010a240f0d18e933": "Die Versionen wurden nicht geprüft.",
   "ba30007427030d21": "Keine",
+  "7131f501da3da44c": "Sofort, wenn der Autopilot an ist",
+  "70855cc5efa25dc0": "Wenn du ihr eine Rolle gibst",
+  "1838667609ea8d6e": "Wenn die Karten, auf die sie wartet, fertig sind",
+  "8117f2c010a3237f": "Karten ab „Zu erledigen“ erscheinen hier, angeordnet danach, worauf sie warten. Lass einen Agenten Arbeit planen oder gib Karten Abhängigkeiten, wenn du sie öffnest.",
+  "f8be64cf6095d4af": "Startbereit",
+  "8b5d31494c7c992c": "Agent arbeitet",
+  "57886ae9c159ba86": "Braucht Aufmerksamkeit",
+  "dfac5907037a2964": "Pfeile zeigen auf die wartende Karte.",
+  "ee63ddf89c806071": "Erledigte ausblenden",
+  "1168d0b54232a485": "Fehlgeschlagen",
+  "09558fe53e529bb0": "Gibt frei",
+  "96bf07bbe7c8897d": "Startet",
   "4c34950054e6bfaf": "Graustufen",
   "4616108b82f69568": "Rot / Grün (Protanopie)",
   "1d1ad81fc523bcc6": "Grün / Rot (Deuteranopie)",
@@ -13213,6 +13235,8 @@
   "0031633220e30c99": "Gedächtnis wird geladen…",
   "761e6c9ce4f8b647": "Gedächtnis durchsuchen…",
   "926cd2a9f18c0e54": "Gedächtnis durchsuchen",
+  "24217a4efe22ecb1": "Neuer Eintrag",
+  "d0ce484f794ecea0": ["Alle ", ["count"]],
   "19a6b04527769b10": "Nutzdaten der Data-URL fehlen.",
   "b8c60be2df7aa20e": "Dieses eingebettete Medium konnte nicht decodiert werden.",
   "314c87d544d027f4": ["Die Datei konnte nicht abgerufen werden (HTTP ", ["status"], ")."],
@@ -16936,12 +16960,16 @@
   "d12a179efc5bf053": [["platform"], " nicht verfügbar"],
   "66d57dda38bd60f6": "Auf diesem Rechner nicht eingerichtet.",
   "f5b66c481aa3e4df": "Bearbeiten",
+  "4d75e0b16b41490e": "Von einem Agenten gespeichert",
+  "caf38eb9ac2414bf": "Von einer Person gespeichert",
   "eeeb6efeefa936bb": "Thread trennen",
   "aba29e77e52bca46": "Löschen",
-  "066217798e6896ad": "Agent",
-  "35366eab5516d473": "Karten ab „Zu erledigen“ erscheinen hier, angeordnet nach dem, worauf sie warten. Bitte einen Agent, Arbeit zu planen, oder gib Karten beim Bearbeiten Abhängigkeiten.",
   "a697d09d9d25dd04": "Bereit",
-  "ee2e4562ff3c6874": "Wartet",
+  "973fa6305ee1177e": "Vom Agenten gespeichert",
+  "a0caa16422f9a208": "Karte öffnen",
+  "d9177524e199af61": "Hier beginnen",
+  "4836c2d33cb5b30f": "Zuletzt",
+  "64b9dea36a3668d4": "Danach",
   "3b20ef0670ae4b0b": "Rechner über SSH",
   "121ccffacb6b8c6d": "Expo-Simulatoren",
   "130b55a1410a8030": "Simlock-Pool (Alpha)",
@@ -22225,29 +22253,276 @@
     ["version"],
     " erneut über die Update-Schaltfläche."
   ],
+  "481c4287ed5320ed": "Gestern",
+  "889977c14ee9b7df": "Jemand",
+  "6e978f9ce3bc7ce7": "Aktivität wird geladen…",
+  "7ebcb0da9c6a3ea8": "Noch nichts. Übernahmen, Agentenfortschritt und Verschiebungen auf den Boards des Teams erscheinen hier.",
+  "d31169ac7f2a33d2": [
+    "Du hast ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hinzugefügt"
+  ],
+  "89fbc9a2495e49b0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hat ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " hinzugefügt"
+  ],
+  "6122312b762fcbb1": [
+    "Du hast ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " nach ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " verschoben"
+  ],
+  "a0e62b2ac00acdd2": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hat ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " nach ",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    " verschoben"
+  ],
+  "086f160509a44a90": [
+    "Du hast ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " übernommen"
+  ],
+  "5680e1ec43f8079d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hat ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " übernommen"
+  ],
+  "57d77c3b96ac48e5": [
+    "Du hast ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " freigegeben"
+  ],
+  "8d68f7f517a91493": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hat ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " freigegeben"
+  ],
+  "dc34da56543f5ab6": [
+    "Du hast ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " gelöscht"
+  ],
+  "5997a53479e3bbfd": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hat ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " gelöscht"
+  ],
+  "260514b07b32e3c4": [
+    "Dein Agent hat mit ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " begonnen"
+  ],
+  "95fd0de8907d6851": [
+    "Der Agent von ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hat mit ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " begonnen"
+  ],
+  "5fd7d85f575386ad": [
+    "Dein Agent braucht eine Eingabe zu ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d8b812d223bed59": [
+    "Der Agent von ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " braucht eine Eingabe zu ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "7a26118710689dd8": [
+    "Dein Agent ist bei ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " gescheitert"
+  ],
+  "b08727b631961de0": [
+    "Der Agent von ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ist bei ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " gescheitert"
+  ],
+  "3e12acb95069b448": [
+    "Dein Agent hat ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " abgeschlossen"
+  ],
+  "ce52ac14bad5f0b4": [
+    "Der Agent von ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hat ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " abgeschlossen"
+  ],
+  "e302bf477300b44f": "Du bist dem Team beigetreten",
+  "bd510e1afcc493c0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ist dem Team beigetreten"
+  ],
+  "c5f090fb79790062": "Du hast das Team verlassen",
+  "eaa2951c0a780d30": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hat das Team verlassen"
+  ],
   "394a951013b2c44a": "Teams",
+  "d85e668bebebafa3": "Deine Teams",
   "43d0611b35057dcf": ["Deine Teams konnten nicht geladen werden: ", ["reason"]],
   "1f3d36cbe04ecd0e": "Name des neuen Teams",
   "a147d757b5a90333": ["Du bist eingeladen zu ", ["team"]],
+  "1e0de8a34b323f0c": [
+    "Du besitzt dieses Team · ",
+    ["members"],
+    " Mitglieder · ",
+    ["boards"],
+    " Boards"
+  ],
+  "e977193ec43a301d": ["Mitglied · ", ["members"], " Mitglieder · ", ["boards"], " Boards"],
+  "5a63d1ba8776b34d": "Teambereich",
+  "ca699bfdde9ad6be": "Agenten arbeiten gerade",
+  "317e8f5124d0fe3d": "Diese Woche erledigte Karten",
+  "999d979e48a5b976": "Wartet auf eine Person",
+  "f55d38e79eeeffb5": [["cards"], " Karten · ", ["running"], " in Arbeit"],
+  "7eb2df11ec650f80": "Öffnen",
   "51571c47309e1d8e": "(du)",
   "82e51b23022c7c0d": "Inhaber",
   "cf96c16d2ed21fcc": "Mitglied",
-  "0e1688e5b533fed4": [["email"], " (eingeladen)"],
   "bff233c11c9462e2": "kollege@example.com",
   "47c07117f552e895": "Per E-Mail einladen",
   "cb3e58a526dd67cb": [["team"], " und sein Board für alle löschen?"],
+  "754b3dcc741afba7": "Deine Teams",
   "d1ffbd05fd82532d": "Ein Team teilt ein Board pro Repository. Alle arbeiten in ihrer eigenen Kopie des Repos und schicken Karten an ihre eigenen Agenten; das Team sieht, wer eine Karte übernommen hat und wie es dem Agenten geht. Code und Chats verlassen nie deinen Rechner.",
   "eb3e97ac6073c52b": "Einladungen",
+  "b74e4f34a4726ca7": "Warten auf dich",
   "3bbc932573cfc880": "Teams werden geladen…",
   "76ad765ed3c788e5": "Team erstellen",
   "c0d1b799a27dcb72": "Melde dich bei SubShell Connect an, um ein Team zu erstellen oder eine Einladung anzunehmen.",
+  "2a3c29b646342f39": "Team erstellen",
   "c8a8ca9731495a25": "Beitreten",
-  "78d83393d689e746": "Board öffnen",
+  "29f0824614831f53": "Übersicht",
+  "77778bad196b035f": "Mitglieder",
+  "8a135e63b19b5636": "Einstellungen",
+  "25ea09cd62637cca": "Boards",
+  "6265da629348a039": "Boards werden geladen…",
+  "a1f8b6a8bdc71fea": "Noch keine Karten. Öffne das Board eines Projekts, wähle dieses Team und füge die erste Karte hinzu.",
+  "a2155d6f98d9993e": "Nicht auf diesem Computer",
+  "41cdef95ef07d7ac": "Personen",
+  "6a015bbb383b03fd": "Jemanden einladen",
   "1eaa90d750a4d70d": "Verlassen",
+  "49bb8442af624e9c": "Eingeladen",
   "d106acbd17b045e4": "Zurückziehen",
   "b95f4196cd74e4c2": "Einladen",
+  "051acc34eaf9d1df": "Aktivität",
   "a007c994c237676e": "Sie treten bei, indem sie sich mit dieser Google-Adresse bei SubShell Connect anmelden und Teams öffnen.",
   "d94af21398a0ba7b": "Team löschen",
+  "d7880e46574ddbc3": "Entfernt das Team, seine Boards und seine Aktivität für alle. Das kann nicht rückgängig gemacht werden.",
+  "d8b6799ce34cf5cb": "Team verlassen",
+  "9aa7e0950eb6f2cb": "Du siehst seine Boards nicht mehr. Ein Owner kann dich erneut einladen.",
+  "e787e86d0944c5b9": ["Arbeitet an ", ["card"]],
+  "b0347a4a2d3ff635": ["Braucht Eingabe zu ", ["card"]],
+  "a9abccc3f76d306a": ["Agent gescheitert bei ", ["card"]],
+  "196d36658bc307e9": [["card"], " abgeschlossen"],
+  "d82a4f0c25766c51": [["card"], " übernommen"],
   "9e415f0ae5ad30e1": "Anbieter-Update unterbrochen",
   "aed147971ae54e39": "Kopieren fehlgeschlagen",
   "6f1987ad33d55517": ["Sättigung und Helligkeit von ", ["label"]],
@@ -22633,6 +22908,19 @@
   "0f327733a630d9b3": "Eintragsaktionen",
   "50f85e78ad469bd6": "Worum es geht",
   "b8280dcc9dac7ca8": "Titel",
+  "9b3386463c5ba505": [
+    "Der Autopilot hat nach ",
+    ["attempts"],
+    " fehlgeschlagenen Versuchen aufgehört und eine Planung gebeten, diese Karte zu überarbeiten."
+  ],
+  "38c67dcd544f138b": [
+    "Der Autopilot ist bei ",
+    ["attempts"],
+    " von ",
+    ["max"],
+    " Versuchen gescheitert und versucht es erneut."
+  ],
+  "42e8a0f13ccb5595": "Was gebaut werden soll, wo und wie man es prüft",
   "5f186eebdb7e5ccf": "Der Fakt, die Entscheidung oder der Workaround, wo hilfreich mit Dateipfaden",
   "a38e1ea592180dcf": "Reihenfolge",
   "ac0aa5d12ede894b": "Workflow-Läufe werden geladen",
@@ -22720,7 +23008,6 @@
   "4af0894e3bf41cce": "Lauf wird geladen…",
   "5d8d278ff828102d": "Alle Workflows",
   "3b0f1659172107e4": "Alle Arten",
-  "b983f33e0b8e2d68": "Neuer Eintrag",
   "5ed0945642a1c755": "Noch nichts gespeichert. Agents fügen Einträge hinzu, während sie das Projekt kennenlernen, oder du fügst selbst einen hinzu.",
   "55ccd3515bc69f64": "Keine Einträge gefunden.",
   "33f61ceb98a7f91d": "Älteste zuerst",

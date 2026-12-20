@@ -9342,9 +9342,13 @@
   "3bbae7c96b6cbfc3": "Öppna app",
   "6481c522dbe2a6c6": "Det gick inte att ändra autopiloten.",
   "6542082dbf08c475": "Kort som körs samtidigt",
+  "c6393334f5b1ac84": ["upp till ", ["count"]],
   "625de2d152f5e7b9": [["count"], " åt gången"],
   "40afb47e0dbc94b2": "Autopilot",
   "110c7d821799d64a": "Startar Att göra-kort som har en roll när korten de väntar på är klara, med projektets standardmodell i projektmappen. Ett färdigt kort flyttas till Granskning. Ett kort som misslyckas två gånger lämnas till en planerare för omarbetning.",
+  "43434a6d81bc6ed8": "Kortdetaljer",
+  "a8aa3b4c58441c9f": "Kolumn",
+  "eabd7e9d66a638f7": "Starta",
   "016a481c2175139c": "Idéer",
   "e28620d739dabd57": "Att göra",
   "9f6c523d5c8281ea": "Pågår",
@@ -9356,46 +9360,52 @@
   "8bd7c4a230951341": "Tavla",
   "962ef6f788b3f19c": "Tavlans projekt",
   "346cadf6447df05a": "Vems tavla",
-  "ca21270e3b19e30b": "Bara jag",
+  "be112b3a9c02448b": "Bara jag",
   "2f46c6ffeb780840": "Ärendena är uppdaterade.",
   "eaea4e99ea3c132b": [["added"], " tillagda, ", ["moved"], " flyttade från ärenden."],
-  "c018002de52478f7": [
-    "Autopiloten gav upp efter ",
-    ["attempts"],
-    " misslyckade försök; redigera kortet för att försöka igen. ",
-    ["reason"]
-  ],
-  "55d27c201477f442": ["Autopilot: ", ["reason"]],
   "794f843e12bfb3c7": "Det gick inte att läsa in tavlan.",
   "39341771533db88f": "Läser in tavlan…",
+  "49e0dd73fa7998a7": "Synka ärenden",
   "0329976d38342cac": "Tavelvy",
   "a7cc482525651d5c": "Anteckna en idé…",
+  "e958b816eb430933": "Lägg till ett kort…",
   "1aa8ed6d5ef93be5": "Ny idé",
-  "a40011077fcdf007": ["Väntar på ", ["cards"]],
-  "6758bb9254e55b59": "Detaljer för agenten",
+  "32135ebcf30f0780": "Nytt kort",
+  "8471157100a8ac79": ["Väntar på ", ["count"]],
+  "ab0214b0723d1376": "Autopiloten gav upp",
+  "738dacc725217c86": ["Misslyckades ", ["attempts"], " av ", ["max"]],
   "ba8341d11497781a": "Roll",
-  "b643a6ad9466a0f3": "Valfri roll",
+  "d9257d56b13837f6": "Hitta ett kort…",
+  "0dc093935ed5e1aa": "Hitta ett kort",
+  "f5b9d14fe9a0a7b4": "Ändra kortet så att autopiloten kan börja om med det.",
+  "4e184e447faf2006": "Detaljer för agenten",
+  "882899ce03a4baa3": "Roll",
+  "a99143580c2caff5": "Valfri",
   "81a8067b4922e7f8": "Kortåtgärder",
   "21e7e9eb8d7b76c5": ["Flytta till ", ["column"]],
-  "3e5b634d8229bc5a": "Valfri roll",
+  "250b67409d9e9312": "Inga kort",
   "1bc0e22e015aff1c": "Väntar på",
+  "02f008ad43d198e4": "Kort från Att göra och framåt kan väljas här.",
+  "d9a484c9076f17ad": "Arbetas på",
   "fd0a7c2b18ce228b": "Inte påbörjad",
+  "2fc764a9a4dfd18f": "Teammedlemmar",
+  "6a49c22382097a03": "Visa aktivitet",
   "f1f55521bea76543": "Tavla",
-  "4c601b6079fe9398": "Bara jag",
+  "5e4095ed991b1696": "Bara jag",
   "27db937cba80a4da": "Team",
   "818fd31203b589aa": "Lägg till ett projekt för att starta en tavla.",
   "9548567b28be32fb": "Det här projektet saknar Git-fjärrförråd och kan därför inte dela en tavla. Pusha det till GitHub eller en annan värd först.",
-  "8e41daacd72f6c87": "Kolumner",
   "185e29153da33222": "Graf",
   "bf8ee537babe09ec": "Synka ärenden",
-  "19bd1fde961f22c9": "Tagen",
   "663111506a08082c": ["Kunde inte läsa in teamets tavla: ", ["reason"]],
   "5c7e916e0600f868": "Läser in teamets tavla…",
   "83b0bbe539bba2fc": "En teammedlem",
-  "69835bcc9534cd9e": "Skicka till chatten",
+  "213202003ebb922e": "Teamaktivitet",
+  "cd841add2ef467f5": "Dölj aktivitet",
   "caddf9a0e10ab9a3": "Ta",
   "bd88c7183bd05586": "Släpp",
   "dddeb3c326ddab16": "Frigör kortet",
+  "fcf4bae48804ad47": ["Lägg till ett kort i ", ["column"]],
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " min ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " h ", ["minutes"], " min"],
@@ -12139,6 +12149,18 @@
   "a7f7db481296601d": "Installerade",
   "010a240f0d18e933": "Versionerna har inte kontrollerats.",
   "ba30007427030d21": "Ingen",
+  "7131f501da3da44c": "Nu, med autopiloten på",
+  "70855cc5efa25dc0": "När du ger det en roll",
+  "1838667609ea8d6e": "När korten det väntar på är klara",
+  "8117f2c010a3237f": "Kort från Att göra och framåt visas här, ordnade efter vad de väntar på. Be en agent planera arbetet, eller ge korten beroenden när du öppnar dem.",
+  "f8be64cf6095d4af": "Redo att starta",
+  "8b5d31494c7c992c": "Agenten arbetar",
+  "57886ae9c159ba86": "Behöver uppmärksamhet",
+  "dfac5907037a2964": "Pilarna pekar på kortet som väntar.",
+  "ee63ddf89c806071": "Dölj klara",
+  "1168d0b54232a485": "Misslyckades",
+  "09558fe53e529bb0": "Låser upp",
+  "96bf07bbe7c8897d": "Startar",
   "4c34950054e6bfaf": "Gråskala",
   "4616108b82f69568": "Röd/grön (protanopi)",
   "1d1ad81fc523bcc6": "Grön/röd (deuteranopi)",
@@ -13025,6 +13047,8 @@
   "0031633220e30c99": "Läser in minnet…",
   "761e6c9ce4f8b647": "Sök i minnet…",
   "926cd2a9f18c0e54": "Sök i minnet",
+  "24217a4efe22ecb1": "Ny post",
+  "d0ce484f794ecea0": ["Alla ", ["count"]],
   "19a6b04527769b10": "Data-URL:ens innehåll saknas.",
   "b8c60be2df7aa20e": "Det här inbäddade mediet kunde inte avkodas.",
   "314c87d544d027f4": ["Filen kunde inte hämtas (HTTP ", ["status"], ")."],
@@ -16779,12 +16803,16 @@
   "d12a179efc5bf053": [["platform"], " inte tillgänglig"],
   "66d57dda38bd60f6": "Inte konfigurerad på den här datorn.",
   "f5b66c481aa3e4df": "Redigera",
+  "4d75e0b16b41490e": "Sparad av en agent",
+  "caf38eb9ac2414bf": "Sparad av en person",
   "eeeb6efeefa936bb": "Koppla bort tråden",
   "aba29e77e52bca46": "Ta bort",
-  "066217798e6896ad": "Agent",
-  "35366eab5516d473": "Kort från Att göra och framåt visas här, ordnade efter vad de väntar på. Be en agent planera arbetet, eller ge korten beroenden när du redigerar dem.",
   "a697d09d9d25dd04": "Redo",
-  "ee2e4562ff3c6874": "Väntar",
+  "973fa6305ee1177e": "Sparad av agent",
+  "a0caa16422f9a208": "Öppna kort",
+  "d9177524e199af61": "Börja här",
+  "4836c2d33cb5b30f": "Sist",
+  "64b9dea36a3668d4": "Sedan",
   "3b20ef0670ae4b0b": "Dator via SSH",
   "121ccffacb6b8c6d": "Expo-simulatorer",
   "130b55a1410a8030": "Simlock-pool (alfa)",
@@ -22025,29 +22053,256 @@
     ["version"],
     " igen med uppdateringsknappen."
   ],
+  "481c4287ed5320ed": "Igår",
+  "889977c14ee9b7df": "Någon",
+  "6e978f9ce3bc7ce7": "Läser in aktivitet…",
+  "7ebcb0da9c6a3ea8": "Inget än. Tagna kort, agenternas framsteg och flyttar på teamets tavlor visas här.",
+  "d31169ac7f2a33d2": [
+    "Du lade till ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "89fbc9a2495e49b0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " lade till ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "6122312b762fcbb1": [
+    "Du flyttade ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " till ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "a0e62b2ac00acdd2": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " flyttade ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " till ",
+    {
+      "i": 3,
+      "v": "v"
+    }
+  ],
+  "086f160509a44a90": [
+    "Du tog ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5680e1ec43f8079d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " tog ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "57d77c3b96ac48e5": [
+    "Du släppte ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d68f7f517a91493": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " släppte ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "dc34da56543f5ab6": [
+    "Du tog bort ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5997a53479e3bbfd": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " tog bort ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "260514b07b32e3c4": [
+    "Din agent började på ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "95fd0de8907d6851": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "s agent började på ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "5fd7d85f575386ad": [
+    "Din agent behöver svar på ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d8b812d223bed59": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "s agent behöver svar på ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "7a26118710689dd8": [
+    "Din agent misslyckades med ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b08727b631961de0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "s agent misslyckades med ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "3e12acb95069b448": [
+    "Din agent slutförde ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ce52ac14bad5f0b4": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "s agent slutförde ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "e302bf477300b44f": "Du gick med i teamet",
+  "bd510e1afcc493c0": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " gick med i teamet"
+  ],
+  "c5f090fb79790062": "Du lämnade teamet",
+  "eaa2951c0a780d30": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " lämnade teamet"
+  ],
   "394a951013b2c44a": "Team",
+  "d85e668bebebafa3": "Dina team",
   "43d0611b35057dcf": ["Kunde inte läsa in dina team: ", ["reason"]],
   "1f3d36cbe04ecd0e": "Namn på nytt team",
   "a147d757b5a90333": ["Du är inbjuden till ", ["team"]],
+  "1e0de8a34b323f0c": [
+    "Du äger det här teamet · ",
+    ["members"],
+    " medlemmar · ",
+    ["boards"],
+    " tavlor"
+  ],
+  "e977193ec43a301d": ["Medlem · ", ["members"], " medlemmar · ", ["boards"], " tavlor"],
+  "5a63d1ba8776b34d": "Teamavsnitt",
+  "ca699bfdde9ad6be": "Agenter som arbetar nu",
+  "317e8f5124d0fe3d": "Kort klara den här veckan",
+  "999d979e48a5b976": "Väntar på en person",
+  "f55d38e79eeeffb5": [["cards"], " kort · ", ["running"], " pågår"],
+  "7eb2df11ec650f80": "Öppna",
   "51571c47309e1d8e": "(du)",
   "82e51b23022c7c0d": "Ägare",
   "cf96c16d2ed21fcc": "Medlem",
-  "0e1688e5b533fed4": [["email"], " (inbjuden)"],
   "bff233c11c9462e2": "kollega@example.com",
   "47c07117f552e895": "Bjud in via e-post",
   "cb3e58a526dd67cb": ["Ta bort ", ["team"], " och dess tavla för alla?"],
+  "754b3dcc741afba7": "Dina team",
   "d1ffbd05fd82532d": "Ett team delar en tavla per förråd. Alla arbetar i sin egen kopia av förrådet och skickar kort till sina egna agenter; teamet ser vem som tagit ett kort och hur agenten ligger till. Kod och chattar lämnar aldrig din dator.",
   "eb3e97ac6073c52b": "Inbjudningar",
+  "b74e4f34a4726ca7": "Väntar på dig",
   "3bbc932573cfc880": "Läser in team…",
   "76ad765ed3c788e5": "Skapa team",
   "c0d1b799a27dcb72": "Logga in på SubShell Connect för att skapa ett team eller tacka ja till en inbjudan.",
+  "2a3c29b646342f39": "Skapa ett team",
   "c8a8ca9731495a25": "Gå med",
-  "78d83393d689e746": "Öppna tavla",
+  "29f0824614831f53": "Översikt",
+  "77778bad196b035f": "Medlemmar",
+  "8a135e63b19b5636": "Inställningar",
+  "25ea09cd62637cca": "Tavlor",
+  "6265da629348a039": "Läser in tavlor…",
+  "a1f8b6a8bdc71fea": "Inga kort än. Öppna ett projekts tavla, välj det här teamet och lägg till det första kortet.",
+  "a2155d6f98d9993e": "Inte på den här datorn",
+  "41cdef95ef07d7ac": "Personer",
+  "6a015bbb383b03fd": "Bjud in någon",
   "1eaa90d750a4d70d": "Lämna",
+  "49bb8442af624e9c": "Inbjuden",
   "d106acbd17b045e4": "Dra tillbaka",
   "b95f4196cd74e4c2": "Bjud in",
+  "051acc34eaf9d1df": "Aktivitet",
   "a007c994c237676e": "De går med genom att logga in på SubShell Connect med den Google-adressen och öppna Team.",
   "d94af21398a0ba7b": "Ta bort team",
+  "d7880e46574ddbc3": "Tar bort teamet, dess tavlor och aktivitet för alla. Det går inte att ångra.",
+  "d8b6799ce34cf5cb": "Lämna teamet",
+  "9aa7e0950eb6f2cb": "Du slutar se dess tavlor. En ägare kan bjuda in dig igen.",
+  "e787e86d0944c5b9": ["Arbetar på ", ["card"]],
+  "b0347a4a2d3ff635": ["Behöver svar på ", ["card"]],
+  "a9abccc3f76d306a": ["Agenten misslyckades med ", ["card"]],
+  "196d36658bc307e9": ["Slutförde ", ["card"]],
+  "d82a4f0c25766c51": ["Tog ", ["card"]],
   "9e415f0ae5ad30e1": "Leverantörsuppdateringen avbröts",
   "aed147971ae54e39": "Kunde inte kopiera",
   "6f1987ad33d55517": ["Mättnad och ljusstyrka för ", ["label"]],
@@ -22409,6 +22664,19 @@
   "0f327733a630d9b3": "Åtgärder för posten",
   "50f85e78ad469bd6": "Vad det handlar om",
   "b8280dcc9dac7ca8": "Titel",
+  "9b3386463c5ba505": [
+    "Autopiloten slutade efter ",
+    ["attempts"],
+    " misslyckade försök och bad en planerare att arbeta om kortet."
+  ],
+  "38c67dcd544f138b": [
+    "Autopiloten misslyckades ",
+    ["attempts"],
+    " av ",
+    ["max"],
+    " gånger och försöker igen."
+  ],
+  "42e8a0f13ccb5595": "Vad som ska byggas, var och hur det kontrolleras",
   "5f186eebdb7e5ccf": "Faktumet, beslutet eller lösningen, med filsökvägar där det hjälper",
   "a38e1ea592180dcf": "Ordning",
   "ac0aa5d12ede894b": "Läser in arbetsflödeskörningar",
@@ -22496,7 +22764,6 @@
   "4af0894e3bf41cce": "Läser in körningen…",
   "5d8d278ff828102d": "Alla arbetsflöden",
   "3b0f1659172107e4": "Alla typer",
-  "b983f33e0b8e2d68": "Ny post",
   "5ed0945642a1c755": "Inget sparat ännu. Agenter lägger till poster när de lär sig projektet, eller så lägger du till en själv.",
   "55ccd3515bc69f64": "Inga poster matchar.",
   "33f61ceb98a7f91d": "Äldsta först",
