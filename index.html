@@ -130,7 +130,6 @@ header nav a:hover,footer a:hover,.fine a:hover{color:var(--ink)}
 .road .top svg{color:var(--lit)}
 .road .top b{margin-left:auto;padding:3px 10px;border:1px solid #2b3331;border-radius:99px;color:var(--soft);font-size:14px;font-weight:500;white-space:nowrap}
 .road .top b.next{border-color:#1c7a55;background:#0d3b2a;color:#a9f3d1}
-.road .top b.built{border-color:#2f7f5f;color:#a9f3d1}
 .road li{display:flex;gap:10px;color:#c6cbc9}
 .road li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:#2f7f5f}
 .road .marks{display:flex;gap:8px;flex-wrap:wrap}
@@ -200,7 +199,7 @@ footer small{flex-basis:100%;font-size:14px}
   <section class="feats" id="available">
     <div class="wrap">
       <h2>What you get today.</h2>
-      <p class="lead">All of this is in SubShell 0.2.0, available now for Windows, macOS and Linux.</p>
+      <p class="lead">All of this is in SubShell 0.3.0, available now for Windows, macOS and Linux.</p>
       <div class="group">
         <div class="ghead"><small>01 · Plan</small><h3>Plan the work together.</h3><p>Collect ideas and issues on one board, share it with your team and decide who takes what.</p></div>
         <div class="bento">
@@ -216,7 +215,7 @@ footer small{flex-basis:100%;font-size:14px}
         </article>
         <article class="card w2">
           <div class="art" aria-hidden="true"><ul class="ui"><li class="on"><i class="av" style="--c:#3be39a">S</i><span>Sokha</span><em>Working</em></li><li><i class="av" style="--c:#8b95f0">D</i><span>Dara</span><em>Waiting</em></li><li><i class="av" style="--c:#f6b84e">B</i><span>Bopha</span><em>Done</em></li><li class="wait"><svg aria-hidden="true"><use href="#i-Plus"/></svg><span>Invite by Google email</span></li></ul></div>
-          <div class="cap"><svg aria-hidden="true"><use href="#i-Users"/></svg><div><h3>Teams.</h3> <p>Sign in with Google and invite your team. Everyone on the same repo shares one live board, claims cards and sends them to their own AI.</p></div></div>
+          <div class="cap"><svg aria-hidden="true"><use href="#i-Users"/></svg><div><h3>Teams.</h3> <p>Sign in with Google and invite your team. Everyone on the same repo shares one live board, claims cards, sends them to their own AI and follows along in a live activity feed.</p></div></div>
         </article>
         <article class="card w3">
           <div class="art" aria-hidden="true"><ul class="ui"><li class="head wait"><svg aria-hidden="true"><use href="#b-github"/></svg><span>Sync issues</span></li><li class="on"><span class="ok"><svg aria-hidden="true"><use href="#i-CircleDot"/></svg></span><span>#12 Login fails on Safari</span><em>To do</em></li><li><span class="ok"><svg aria-hidden="true"><use href="#i-CircleDot"/></svg></span><span>#15 Order emails</span><em>To do</em></li><li><span class="wait"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></span><span>#9 Onboarding copy</span><em>Done</em></li></ul></div>
@@ -225,6 +224,14 @@ footer small{flex-basis:100%;font-size:14px}
         <article class="card w3">
           <div class="art" aria-hidden="true"><ul class="steps"><li><b class="wait"><svg aria-hidden="true"><use href="#i-Send"/></svg></b><span>Send to chat</span></li><li><b class="live"></b><span>In progress · Working</span></li><li><b class="ok"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></b><span>Completed</span></li></ul></div>
           <div class="cap"><svg aria-hidden="true"><use href="#i-Send"/></svg><div><h3>Send to chat.</h3> <p>Turn a card into a new chat in one click. The card moves to In progress and shows the chat's live status.</p></div></div>
+        </article>
+        <article class="card w3">
+          <div class="art" aria-hidden="true"><ul class="ui"><li class="on"><svg aria-hidden="true"><use href="#i-Brain"/></svg><span>Teams live in Supabase</span><em>Decision</em></li><li><svg aria-hidden="true"><use href="#i-Brain"/></svg><span>Run checks with vp run check</span><em>Convention</em></li><li><svg aria-hidden="true"><use href="#i-Brain"/></svg><span>Login loops on Safari 17</span><em>Bug</em></li><li class="wait"><svg aria-hidden="true"><use href="#i-Bot"/></svg><span>Saved by an agent</span></li></ul></div>
+          <div class="cap"><svg aria-hidden="true"><use href="#i-Brain"/></svg><div><h3>Project memory.</h3> <p>Notes on architecture, schema, APIs, conventions, decisions and known bugs. Agents search them before exploring and save what they learn.</p></div></div>
+        </article>
+        <article class="card w3">
+          <div class="art" aria-hidden="true"><ul class="steps"><li><b class="ok"><svg aria-hidden="true"><use href="#i-CircleCheck"/></svg></b><span>Plan checkout · Planner</span></li><li><b class="live"></b><span>Build Stripe flow · Builder working</span></li><li><b class="wait"><svg aria-hidden="true"><use href="#i-Hourglass"/></svg></b><span>Test payments · waits on Build</span></li></ul></div>
+          <div class="cap"><svg aria-hidden="true"><use href="#i-Network"/></svg><div><h3>Autopilot and roles.</h3> <p>Give cards a role and the cards they wait on, or let a planner split the work. Autopilot starts ready cards, retries failures and shows it all on a live graph.</p></div></div>
         </article>
         </div>
       </div>
@@ -297,14 +304,6 @@ footer small{flex-basis:100%;font-size:14px}
       <p class="lead">Our vision is one workspace that takes an idea all the way to verified, deployed software. This is the plan, in no fixed order.</p>
       <div class="road">
         <article>
-          <div class="top"><svg aria-hidden="true"><use href="#i-Brain"/></svg><h3>Project memory</h3><b class="built">In next release</b></div>
-          <ul><li>Editable notes on architecture, schema, APIs, conventions, decisions and known bugs</li><li>Agents search memory before exploring and save what they learn</li><li>Less re-exploring the repo, fewer wasted tokens</li></ul>
-        </article>
-        <article>
-          <div class="top"><svg aria-hidden="true"><use href="#i-Network"/></svg><h3>Smarter orchestration</h3><b class="built">In next release</b></div>
-          <ul><li>Cards with roles and the cards they wait on, planned in one step</li><li>Autopilot starts ready cards, retries a failed one and asks a planner to rework it</li><li>A live graph of who is doing what</li></ul>
-        </article>
-        <article>
           <div class="top"><svg aria-hidden="true"><use href="#i-Rocket"/></svg><h3>Deployments</h3><b class="next">Next</b></div>
           <div class="marks"><span><svg aria-hidden="true"><use href="#i-Train"/></svg>Railway</span><span><svg aria-hidden="true"><use href="#i-Server"/></svg>Render</span><span><svg aria-hidden="true"><use href="#b-vercel"/></svg>Vercel</span></div>
           <ul><li>Connect accounts and see projects, services and environments</li><li>Deploy, redeploy, restart and roll back</li><li>Build logs, deployment history and environment variables in one place</li></ul>
@@ -340,12 +339,12 @@ footer small{flex-basis:100%;font-size:14px}
 
   <section class="get" id="download">
     <div class="wrap">
-      <h2>Download SubShell 0.2.0.</h2>
+      <h2>Download SubShell 0.3.0.</h2>
       <p>For Windows, macOS on Apple Silicon and Linux. You also need at least one coding agent installed, such as Claude Code, Codex or Cursor.</p>
       <div class="acts">
-        <a class="btn quiet" data-os="win" href="https://github.com/COPPSARY/subshell/releases/download/v0.2.0/SubShell-0.2.0-x64.exe"><svg aria-hidden="true"><use href="#b-windows"/></svg>Windows</a><a class="btn quiet" data-os="mac" href="https://github.com/COPPSARY/subshell/releases/download/v0.2.0/SubShell-0.2.0-arm64.dmg"><svg aria-hidden="true"><use href="#b-apple"/></svg>macOS</a><a class="btn quiet" data-os="linux" href="https://github.com/COPPSARY/subshell/releases/download/v0.2.0/SubShell-0.2.0-x86_64.AppImage"><svg aria-hidden="true"><use href="#b-linux"/></svg>Linux</a>
+        <a class="btn quiet" data-os="win" href="https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-x64.exe"><svg aria-hidden="true"><use href="#b-windows"/></svg>Windows</a><a class="btn quiet" data-os="mac" href="https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-arm64.dmg"><svg aria-hidden="true"><use href="#b-apple"/></svg>macOS</a><a class="btn quiet" data-os="linux" href="https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-x86_64.AppImage"><svg aria-hidden="true"><use href="#b-linux"/></svg>Linux</a>
       </div>
-      <p class="fine">These are test builds that are not signed yet, so your system may warn you the first time. <a href="download.html">Install steps</a> · <a href="https://github.com/COPPSARY/subshell/releases/tag/v0.2.0">Release notes</a></p>
+      <p class="fine">These are test builds that are not signed yet, so your system may warn you the first time. <a href="download.html">Install steps</a> · <a href="https://github.com/COPPSARY/subshell/releases/tag/v0.3.0">Release notes</a></p>
     </div>
   </section>
 </main>
@@ -361,7 +360,7 @@ footer small{flex-basis:100%;font-size:14px}
   const all = { win: ["Windows", "b-windows", "x64.exe"], mac: ["macOS", "b-apple", "arm64.dmg"], linux: ["Linux", "b-linux", "x86_64.AppImage"] };
   const [name, icon, file] = all[os];
   const dl = document.getElementById("dl");
-  dl.href = "https://github.com/COPPSARY/subshell/releases/download/v0.2.0/SubShell-0.2.0-" + file;
+  dl.href = "https://github.com/COPPSARY/subshell/releases/download/v0.3.0/SubShell-0.3.0-" + file;
   dl.querySelector("use").setAttribute("href", "#" + icon);
   dl.querySelector("span").textContent = "Download for " + name;
   const others = Object.keys(all).filter((k) => k !== os).map((k) => all[k][0]).join(" and ");
