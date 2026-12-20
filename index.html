@@ -130,6 +130,7 @@ header nav a:hover,footer a:hover,.fine a:hover{color:var(--ink)}
 .road .top svg{color:var(--lit)}
 .road .top b{margin-left:auto;padding:3px 10px;border:1px solid #2b3331;border-radius:99px;color:var(--soft);font-size:14px;font-weight:500;white-space:nowrap}
 .road .top b.next{border-color:#1c7a55;background:#0d3b2a;color:#a9f3d1}
+.road .top b.built{border-color:#2f7f5f;color:#a9f3d1}
 .road li{display:flex;gap:10px;color:#c6cbc9}
 .road li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:#2f7f5f}
 .road .marks{display:flex;gap:8px;flex-wrap:wrap}
@@ -296,6 +297,14 @@ footer small{flex-basis:100%;font-size:14px}
       <p class="lead">Our vision is one workspace that takes an idea all the way to verified, deployed software. This is the plan, in no fixed order.</p>
       <div class="road">
         <article>
+          <div class="top"><svg aria-hidden="true"><use href="#i-Brain"/></svg><h3>Project memory</h3><b class="built">In next release</b></div>
+          <ul><li>Editable notes on architecture, schema, APIs, conventions, decisions and known bugs</li><li>Agents search memory before exploring and save what they learn</li><li>Less re-exploring the repo, fewer wasted tokens</li></ul>
+        </article>
+        <article>
+          <div class="top"><svg aria-hidden="true"><use href="#i-Network"/></svg><h3>Smarter orchestration</h3><b class="built">In next release</b></div>
+          <ul><li>Cards with roles and the cards they wait on, planned in one step</li><li>Autopilot starts ready cards, retries a failed one and asks a planner to rework it</li><li>A live graph of who is doing what</li></ul>
+        </article>
+        <article>
           <div class="top"><svg aria-hidden="true"><use href="#i-Rocket"/></svg><h3>Deployments</h3><b class="next">Next</b></div>
           <div class="marks"><span><svg aria-hidden="true"><use href="#i-Train"/></svg>Railway</span><span><svg aria-hidden="true"><use href="#i-Server"/></svg>Render</span><span><svg aria-hidden="true"><use href="#b-vercel"/></svg>Vercel</span></div>
           <ul><li>Connect accounts and see projects, services and environments</li><li>Deploy, redeploy, restart and roll back</li><li>Build logs, deployment history and environment variables in one place</li></ul>
@@ -303,14 +312,6 @@ footer small{flex-basis:100%;font-size:14px}
         <article>
           <div class="top"><svg aria-hidden="true"><use href="#i-Bot"/></svg><h3>AI DevOps</h3><b class="next">Next</b></div>
           <ul><li>“Deploy my branch to staging, test it and get production ready”</li><li>Agents read failed build logs, fix the error and redeploy</li><li>Health checks and approval before anything sensitive</li></ul>
-        </article>
-        <article>
-          <div class="top"><svg aria-hidden="true"><use href="#i-Brain"/></svg><h3>Project memory</h3><b>Planned</b></div>
-          <ul><li>Editable knowledge about architecture, schema, APIs and conventions</li><li>Decision records and known bugs agents can look up</li><li>Less re-exploring the repo, fewer wasted tokens</li></ul>
-        </article>
-        <article>
-          <div class="top"><svg aria-hidden="true"><use href="#i-Network"/></svg><h3>Smarter orchestration</h3><b>Planned</b></div>
-          <ul><li>Task planning with dependencies and specialised roles</li><li>Automatic reassignment, failure recovery and replanning</li><li>A live graph of who is doing what</li></ul>
         </article>
         <article>
           <div class="top"><svg aria-hidden="true"><use href="#i-FlaskConical"/></svg><h3>Testing and proof</h3><b>Planned</b></div>
